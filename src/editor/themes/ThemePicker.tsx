@@ -1,10 +1,13 @@
 import { t } from "../../design/language";
+import { useShop } from "../../state/index";
 import { THEMES } from "../../state/themeChoice";
 import { chooseTheme, useTheme } from ".";
 
 /** Native list: tells both names and the current one to keyboard, touch and screen readers. */
 export function ThemePicker() {
   const theme = useTheme((e) => e.theme);
+  const isLocked = useShop((shop) => shop.lockTheme);
+  if (isLocked) return null;
   return (
     <label className="editor-theme-picker" title={t("Tema da tela")}>
       <svg className="editor-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

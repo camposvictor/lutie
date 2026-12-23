@@ -30,6 +30,11 @@ describe("theme choice", () => {
     stubStorage({ [KEY]: "neon" });
     expect(readInitialTheme("?tema=neon", DEFAULT_SHOP)).toBe(DEFAULT_SHOP.defaultTheme);
   });
+  it("a shop that locks the theme ignores the address and the saved choice", () => {
+    stubStorage({ [KEY]: "original" });
+    const shop = { ...DEFAULT_SHOP, defaultTheme: "silk", lockTheme: true } as const;
+    expect(readInitialTheme("?tema=original", shop)).toBe("silk");
+  });
   it("still works with storage blocked", () => {
     vi.stubGlobal("localStorage", undefined);
     expect(saveTheme(KEY, "silk")).toBe(false);

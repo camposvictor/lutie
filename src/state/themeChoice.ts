@@ -32,8 +32,12 @@ export function saveTheme(key: string, theme: ThemeId): boolean {
 /** `?tema=` outranks the saved choice, without replacing it. */
 export const readInitialTheme = (
   search: string,
-  shop: Pick<Shop, "defaultTheme" | "themeStorageKey">,
-): ThemeId =>
-  parseTheme(new URLSearchParams(search).get("tema")) ??
-  readTheme(shop.themeStorageKey) ??
-  shop.defaultTheme;
+  shop: Pick<Shop, "defaultTheme" | "themeStorageKey" | "lockTheme">,
+): ThemeId => {
+  if (shop.lockTheme) return shop.defaultTheme;
+  return (
+    parseTheme(new URLSearchParams(search).get("tema")) ??
+    readTheme(shop.themeStorageKey) ??
+    shop.defaultTheme
+  );
+};

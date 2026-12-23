@@ -48,6 +48,8 @@ export interface Shop {
   /** The full mode is always available at `?customizacao=completa`. */
   colorMode: ColorMode;
   defaultTheme: ThemeId;
+  /** Always `defaultTheme`: no picker, and `?tema=` and a saved choice do not count. */
+  lockTheme?: boolean;
   /** Where the browser keeps the chosen theme. */
   themeStorageKey: string;
   imageFileName: string;
