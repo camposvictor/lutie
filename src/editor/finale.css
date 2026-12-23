@@ -622,6 +622,9 @@
     }
   }
 }
+.editor-copy-summary a {
+  color: inherit;
+}
 .editor-copy-summary {
   align-self: center;
   display: grid;
