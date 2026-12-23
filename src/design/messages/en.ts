@@ -204,6 +204,8 @@ export const EN = {
   Idioma: "Language",
   Tema: "Theme",
   "Tema da tela": "Screen theme",
+  Cartaz: "Poster",
+  Palco: "Stage",
   Exemplos: "Examples",
   "Exemplos prontos": "Ready-made examples",
   "Escolha um exemplo e mude o que quiser depois.":

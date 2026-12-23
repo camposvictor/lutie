@@ -15,7 +15,7 @@ export const DEFAULT_DESIGN: Design = {
   engravedName: "",
 };
 
-/** The guitar the site opens with when there is no link or saved design. */
+/** What a shop opens with when it does not choose its own `initialDesign`. */
 export const INITIAL_DESIGN: Design = {
   ...DEFAULT_DESIGN,
   body: "les-paul",

@@ -2,7 +2,9 @@
  * Everything that changes from one shop to another, as data. A shop passes its own `Shop` to
  * `mountEditor`; this site uses `DEFAULT_SHOP`.
  */
+import { PRESETS } from "./catalog/presets";
 import type { LanguageId } from "./language";
+import type { Design } from "./types";
 
 /** Values in reais. */
 export interface PriceTable {
@@ -47,6 +49,8 @@ export interface Shop {
   prices: PriceTable | null;
   /** The full mode is always available at `?customizacao=completa`. */
   colorMode: ColorMode;
+  /** What opens without a link or a saved guitar. Left out: `INITIAL_DESIGN`. */
+  initialDesign?: Design;
   defaultTheme: ThemeId;
   /** Always `defaultTheme`: no picker, and `?tema=` and a saved choice do not count. */
   lockTheme?: boolean;
@@ -65,6 +69,7 @@ export const DEFAULT_SHOP: Shop = {
   currency: "BRL",
   prices: null,
   colorMode: "full",
+  initialDesign: PRESETS.find(({ id }) => id === "arcade")?.design,
   defaultTheme: "original",
   themeStorageKey: "lutie:theme",
   imageFileName: "guitarra-lutie.png",

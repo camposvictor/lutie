@@ -178,7 +178,7 @@ export const ES: Readonly<Record<keyof typeof EN, string>> = {
   "Como os detalhes": "Como detalles",
   "Como a principal": "Como el principal",
   "Com LED": "Con LED",
-  "Cores do jogo": "Cinco colores",
+  "Cores do jogo": "5 colores",
   "Outra cor": "Otro color",
   "Cinco cores": "Cinco colores",
   "Cinco cores do jogo": "Los cinco colores del juego",
@@ -209,6 +209,8 @@ export const ES: Readonly<Record<keyof typeof EN, string>> = {
   Idioma: "Idioma",
   Tema: "Tema",
   "Tema da tela": "Tema de la pantalla",
+  Cartaz: "Cartel",
+  Palco: "Escenario",
   Exemplos: "Ejemplos",
   "Exemplos prontos": "Ejemplos listos",
   "Escolha um exemplo e mude o que quiser depois.":

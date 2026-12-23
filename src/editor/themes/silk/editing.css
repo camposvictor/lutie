@@ -54,6 +54,17 @@
     letter-spacing: 0.012em;
     text-transform: uppercase;
   }
+  .editor-flag,
+  .editor-language-menu,
+  .editor-language-menu > button {
+    border-radius: 0;
+  }
+  .editor-language-menu {
+    border: 2px solid var(--silk-ink);
+    background: var(--silk-cream);
+    color: var(--silk-ink);
+    box-shadow: none;
+  }
   .editor-examples-toggle[aria-expanded="true"] {
     border: 0 solid;
     border-image: var(--plate-black) var(--silk-plate);
@@ -397,8 +408,9 @@
   }
   /* In any language, the name stops before the stamp. */
   @media (max-width: 899px) and (min-height: 601px) and (orientation: portrait) {
-    .editor-fill {
+    .editor-body-kind .editor-fill {
       min-width: 102px;
+      padding-right: 28px;
     }
   }
   /* No room for the stamp beside the list or the neck: the plate alone marks the chosen one. */
@@ -424,7 +436,42 @@
       letter-spacing: 0;
     }
   }
+  @media (min-width: 900px) and (min-height: 521px) {
+    .editor-fret-modes .editor-model {
+      gap: 6px;
+      padding: 0 16px 0 2px;
+    }
+  }
+  /* Fifteen names in a row. */
+  @media (min-width: 900px) and (max-width: 1260px) {
+    .editor-part > span {
+      font-size: 12.5px;
+      letter-spacing: 0;
+    }
+  }
   @media (max-width: 349px) {
+    .editor-body-kind .editor-fills {
+      grid-template-columns: auto auto;
+      justify-content: start;
+    }
+    .editor-steps:has(> .editor-step:nth-of-type(6)) .editor-step > span {
+      font-size: 11.5px;
+    }
+    .editor-body-kind .editor-fill {
+      min-width: 0;
+      padding-right: 3px;
+    }
+    .editor-body-kind .editor-fill::after {
+      content: none;
+    }
+    .editor-body-kind .editor-fill b {
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+    .editor-targets .editor-target {
+      padding-right: 26px;
+      padding-left: 8px;
+    }
     :is(.editor-tools .editor-button, .editor-theme-label) {
       font-size: 17px;
     }

@@ -9,8 +9,8 @@ Fixes and improvements are welcome. For large changes, open an issue first.
 3. Open the pull request saying what changed and how you tested it.
 
 Code, comments and tests are in English. Commits and pull requests can be in English or Portuguese.
-Text on screen is written in Portuguese in the component, with its English and Spanish versions in
-`src/design/messages`. If you do not speak one of them, write what you can and say so in the pull
+Text on screen is written in Portuguese in the component, with its translations in
+`src/design/messages`. If you do not speak one of the languages, write what you can and say so in the pull
 request.
 
 ## License of contributions

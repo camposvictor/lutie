@@ -22,9 +22,9 @@ export function ThemePicker() {
         value={theme}
         onChange={(e) => chooseTheme(e.target.value)}
       >
-        {THEMES.map((t) => (
-          <option key={t.id} value={t.id}>
-            {t.name}
+        {THEMES.map(({ id, name }) => (
+          <option key={id} value={id}>
+            {t(name)}
           </option>
         ))}
       </select>

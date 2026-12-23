@@ -71,3 +71,9 @@ test("carries its own name and the licenses of what it uses", async ({ app, page
   expect(await licenses.text()).toContain("three.js authors");
   expect((await page.request.get("./models/LICENSE.txt")).ok()).toBe(true);
 });
+
+test("opens on the black and white XPlorer with the colors of the game", async ({ app }) => {
+  await app.open();
+  await app.expectStep("Corpo");
+  await app.expectGuitar("Guitarra XPlorer, primária Branco e secundária Preto", "cinco cores");
+});

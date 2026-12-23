@@ -1,9 +1,12 @@
 import type { Shop, ThemeId } from "../design/shop";
 
-/** The visuals of the site. No React here: pages outside the editor share this choice. */
+/**
+ * The visuals of the site. No React here: pages outside the editor share this choice. The ids are in
+ * links and in what browsers saved; the names go through `t`.
+ */
 export const THEMES = [
-  { id: "silk", name: "Silk" },
-  { id: "original", name: "Original" },
+  { id: "silk", name: "Cartaz" },
+  { id: "original", name: "Palco" },
 ] as const satisfies readonly { id: ThemeId; name: string }[];
 export type { ThemeId };
 

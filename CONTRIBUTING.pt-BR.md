@@ -9,7 +9,7 @@ Correções e melhorias são bem-vindas. Para mudanças grandes, abra uma issue 
 3. Abra o pull request contando o que mudou e como você testou.
 
 Código, comentários e testes em inglês. Commits e pull requests em inglês ou português. Os textos da
-tela são escritos em português no componente, com as versões em inglês e espanhol em
+tela são escritos em português no componente, com as traduções em
 `src/design/messages`. Se não souber um dos idiomas, escreva como conseguir e avise no pull request.
 
 ## Licença das contribuições

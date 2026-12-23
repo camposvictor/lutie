@@ -37,13 +37,14 @@ no computador e no celular e não pede cadastro.
 | Botões do braço | As cinco cores do jogo, uma cor só ou translúcidos com LED |
 | Nome | Até 15 letras no braço; o cavaquinho não tem espaço para ele |
 
-A tela tem dois temas, Original e Silk, e fala inglês, português e espanhol. O idioma segue o do
-navegador, e quem não tem nenhum dos três vê em inglês. Dá para trocar no topo da página ou pelo
-endereço, com `?lang=en`, `?lang=pt` ou `?lang=es`.
+A tela tem dois temas, Palco e Cartaz, e fala seis idiomas: 🇺🇸 inglês, 🇧🇷 português, 🇪🇸 espanhol,
+🇫🇷 francês, 🇩🇪 alemão e 🇮🇹 italiano. O idioma segue o do navegador, e quem não tem nenhum deles vê em
+inglês. Dá para trocar pela bandeira na tela ou pelo endereço, com `?lang=` e `en`, `pt`, `es`, `fr`,
+`de` ou `it`.
 
-| Original | Silk |
+| Palco | Cartaz |
 |---|---|
-| ![Tela final no tema Original](docs/images/final-original.jpg) | ![Tela final no tema Silk](docs/images/final-silk.jpg) |
+| ![Tela final no tema Palco](docs/images/final-stage.jpg) | ![Tela final no tema Cartaz](docs/images/final-poster.jpg) |
 
 O Lutiê não vende guitarras e não gera arquivos para impressão. Para imprimir, baixe os originais na
 página do autor dos modelos.
@@ -83,8 +84,9 @@ Para publicar em outro lugar, rode `SITE_URL=https://seu-endereco/ pnpm build` e
 
 As frases estão em português nos componentes, dentro de `t("...")`. As traduções ficam em
 [`src/design/messages`](src/design/messages). Para um idioma novo, copie `en.ts`, traduza os valores
-e acrescente o idioma à lista de [`language.ts`](src/design/language.ts). O `pnpm check` acusa frase
-faltando ou sobrando.
+e acrescente o idioma em [`language.ts`](src/design/language.ts) e a bandeira em
+[`Flag.tsx`](src/editor/Flag.tsx). O `pnpm check` acusa frase faltando ou sobrando. Se um destes é o
+seu idioma e algo soa estranho, a correção é muito bem-vinda.
 
 ## Como uma loja adapta
 
@@ -97,7 +99,7 @@ mountEditor(root, { shop, finalAction, catalog, drawings });
 
 | Opção | O que muda | Onde está o tipo |
 |---|---|---|
-| `shop` | Nome, idioma, logo, link da marca, link "Sobre o projeto", contatos, preços, modo de cores, tema e nome da imagem | `src/design/shop.ts` |
+| `shop` | Nome, idioma, logo, link da marca, link "Sobre o projeto", contatos, preços, modo de cores, guitarra de abertura, tema e nome da imagem | `src/design/shop.ts` |
 | `finalAction` | O que a pessoa faz com a guitarra pronta; o padrão copia o resumo e compartilha | `src/editor/finalAction.ts` |
 | `catalog` | Corpos, headstocks, nomes e exemplos da loja | `src/design/catalog/extend.ts` |
 | `drawings` | Desenhos desses modelos nos botões e nas miniaturas | `src/editor/silhouettes.ts` |

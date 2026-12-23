@@ -14,6 +14,7 @@ export const TEST_SHOP: Shop = {
   ...DEFAULT_SHOP,
   name: "Loja de Teste",
   aboutUrl: undefined,
+  initialDesign: undefined,
   language: "pt-BR",
   prices: TEST_PRICES,
   colorMode: "two-colors",

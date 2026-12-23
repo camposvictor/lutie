@@ -22,18 +22,21 @@ const getBrowserWindow = (): BrowserWindow | null =>
   typeof window === "undefined" ? null : window;
 
 /** An invalid link opens the default guitar, not the saved one, so the notice makes sense. */
-export function readStartup(win: BrowserWindow | null = getBrowserWindow()): Startup {
+export function readStartup(
+  win: BrowserWindow | null = getBrowserWindow(),
+  initial: Design = INITIAL_DESIGN,
+): Startup {
   const linkText = win ? readFragment(win.location.hash) : null;
   if (linkText !== null) {
     const design = decodeDesign(linkText);
     return design
       ? { design, source: "link", isLinkInvalid: false }
-      : { design: INITIAL_DESIGN, source: "default", isLinkInvalid: true };
+      : { design: initial, source: "default", isLinkInvalid: true };
   }
   const saved = win ? readLocalDesign(win) : null;
   return saved
     ? { design: saved, source: "local", isLinkInvalid: false }
-    : { design: INITIAL_DESIGN, source: "default", isLinkInvalid: false };
+    : { design: initial, source: "default", isLinkInvalid: false };
 }
 
 /** Saves the guitar on this device, for people who reopen the URL without the link. */

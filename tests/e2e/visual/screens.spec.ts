@@ -24,7 +24,7 @@ const finish = async (app: Configurator) => {
 };
 
 const SCREENS: readonly Screen[] = [
-  { name: "01-les-paul-led-default" },
+  { name: "01-default" },
   { name: "02-stratocaster-body-step", code: "1.00.6-1.011" },
   {
     name: "03-xplorer-notes-part-colours-parts-step",

@@ -3,10 +3,13 @@ import { expect, test } from "../configurator.ts";
 
 const CODE = "1.33.6-0.311.2b-b5.Um9jaw";
 /** Words and letters that only show up when a sentence was left without translation. */
-const PORTUGUESE = /[ãõç]|\b(Cor|Corpo|Cores|Peças?|Botões|Nome|Voltar|Sem|Com|braço|sua|uma)\b/;
+const PORTUGUESE = /[ãõ]|\b(Cor|Cores|Peças?|Botões|Voltar|Sem|Com|cabeça|braço|sua|uma)\b/;
 const NAV = {
   en: { label: "Steps", steps: ["Body", "Headstock", "Colors", "Parts", "Frets", "Name"] },
   es: { label: "Pasos", steps: ["Cuerpo", "Pala", "Colores", "Piezas", "Botones", "Nombre"] },
+  fr: { label: "Étapes", steps: ["Corps", "Tête", "Couleurs", "Pièces", "Touches", "Nom"] },
+  de: { label: "Schritte", steps: ["Korpus", "Kopfplatte", "Farben", "Teile", "Tasten", "Name"] },
+  it: { label: "Passaggi", steps: ["Corpo", "Paletta", "Colori", "Pezzi", "Tasti", "Nome"] },
 };
 
 for (const [language, { label, steps }] of Object.entries(NAV))
@@ -18,10 +21,9 @@ for (const [language, { label, steps }] of Object.entries(NAV))
     const readPage = () =>
       page.evaluate(() => {
         const attributes = ["aria-label", "title", "placeholder"];
-        const labels = [...document.querySelectorAll("#root *")]
-          // Each language is listed under its own name.
-          .filter((el) => el.tagName !== "OPTION")
-          .flatMap((el) => attributes.map((name) => el.getAttribute(name) ?? ""));
+        const labels = [...document.querySelectorAll("#root *")].flatMap((el) =>
+          attributes.map((name) => el.getAttribute(name) ?? ""),
+        );
         return [document.title, document.body.innerText, ...labels].filter(Boolean).join("\n");
       });
     const check = async (where: string) =>
@@ -30,10 +32,16 @@ for (const [language, { label, steps }] of Object.entries(NAV))
       await nav.getByRole("button", { name: step, exact: true }).click();
       await check(step);
     }
-    await page.getByRole("button", { name: /^(Examples|Ejemplos)$/ }).click();
+    await page
+      .getByRole("button", { name: /^(Examples|Ejemplos|Exemples|Beispiele|Esempi)$/ })
+      .click();
     await check("examples");
-    await page.getByRole("button", { name: /^(Finish|Finalizar)$/ }).click();
-    const details = page.getByRole("button", { name: /^(See details|Ver detalles)$/ });
+    await page
+      .getByRole("button", { name: /^(Finish|Finalizar|Terminer|Fertig|Concludi)$/ })
+      .click();
+    const details = page.getByRole("button", {
+      name: /^(See details|Ver detalles|Voir les détails|Details ansehen|Vedi i dettagli)$/,
+    });
     await expect(details).toBeVisible();
     await app.settle();
     await check("final screen");
@@ -44,7 +52,9 @@ for (const [language, { label, steps }] of Object.entries(NAV))
 test("switches while editing, keeps the guitar and remembers the choice", async ({ app, page }) => {
   await app.open("1.33.6-0.311");
   await app.goTo("Cores");
-  await app.header.getByLabel("Idioma").selectOption("en");
+  await app.header.getByRole("button", { name: "Idioma: Português" }).click();
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Deutsch" })).toBeHidden();
   const nav = page.getByRole("navigation", { name: "Steps" });
   await expect(nav.getByRole("button", { name: "Colors", exact: true })).toHaveAttribute(
     "aria-current",
@@ -60,7 +70,7 @@ test("switches while editing, keeps the guitar and remembers the choice", async 
 });
 
 test.describe("a visitor whose language the site does not have", () => {
-  test.use({ locale: "fr-FR" });
+  test.use({ locale: "ja-JP" });
   test("gets English", async ({ page, app }) => {
     await page.goto("./");
     await expect(page.getByRole("navigation", { name: "Steps" })).toBeVisible({ timeout: 90_000 });

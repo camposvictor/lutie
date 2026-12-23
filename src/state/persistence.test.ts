@@ -57,6 +57,7 @@ describe("readStartup", () => {
     });
     expect(readStartup(createFakeWindow().win)).toMatchObject({ source: "default" });
     expect(readStartup(null).design).toEqual(INITIAL_DESIGN);
+    expect(readStartup(null, DEFAULT_DESIGN).design).toEqual(DEFAULT_DESIGN);
   });
 
   it("an invalid link opens the default guitar and flags the notice", () => {

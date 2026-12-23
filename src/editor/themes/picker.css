@@ -58,11 +58,10 @@
     color: transparent;
   }
 }
-/* The row of a phone has no room for the names of both lists: next to the globe, only icons. */
-.editor .editor-tools > .editor-language-picker ~ .editor-theme-picker > .editor-theme-label {
+/* The row of a phone has no room for more names: next to the flag, only icons. */
+.editor .editor-tools > .editor-language-menu ~ .editor-theme-picker > .editor-theme-label {
   display: none;
 }
-.editor .editor-tools > .editor-language-picker ~ .editor-theme-picker > .editor-icon,
-.editor .editor-tools > .editor-language-picker > .editor-icon {
+.editor .editor-tools > .editor-language-menu ~ .editor-theme-picker > .editor-icon {
   display: block;
 }

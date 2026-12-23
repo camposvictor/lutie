@@ -9,7 +9,7 @@ test("starts on the default theme, switches while editing and remembers the choi
   await app.open("1.33.6-0.311");
   await expect(picker(app)).toHaveValue("original");
   await app.goTo("Cores");
-  await picker(app).selectOption("Silk");
+  await picker(app).selectOption("Cartaz");
   await app.expectStep("Cores");
   await app.expectGuitar("Guitarra Warlock");
   await page.reload();
@@ -17,7 +17,7 @@ test("starts on the default theme, switches while editing and remembers the choi
   await expect(picker(app)).toHaveValue("silk");
 });
 
-test("the summary works in Silk, and the theme can change between two finales", async ({
+test("the summary works in the poster theme, and the theme can change between two finales", async ({
   app,
   page,
 }) => {
@@ -28,7 +28,7 @@ test("the summary works in Silk, and the theme can change between two finales", 
   await page.getByRole("button", { name: "Voltar e mudar" }).click();
   await app.expectStep("Corpo");
   await app.settle();
-  await picker(app).selectOption("Original");
+  await picker(app).selectOption("Palco");
   await app.finish();
   await expect(app.summary.getByText("R$ 1154", { exact: true })).toBeVisible();
 });

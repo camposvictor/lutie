@@ -39,13 +39,14 @@ free, works on computers and phones, and needs no account.
 | Frets | The game's five colors, a single color, or translucent with LEDs |
 | Name | Up to 15 letters on the neck; the Mini has no room for it |
 
-The screen has two themes, Original and Silk, and speaks English, Portuguese and Spanish. It follows
-your browser's language and falls back to English. Change it at the top of the page or in the address,
-with `?lang=en`, `?lang=pt` or `?lang=es`.
+The screen has two themes, Stage and Poster, and speaks six languages: 🇺🇸 English, 🇧🇷 Portuguese,
+🇪🇸 Spanish, 🇫🇷 French, 🇩🇪 German and 🇮🇹 Italian. It follows your browser's language and falls back to
+English. Change it with the flag on the screen or in the address, with `?lang=` and `en`, `pt`, `es`,
+`fr`, `de` or `it`.
 
-| Original | Silk |
+| Stage | Poster |
 |---|---|
-| ![Final screen in the Original theme](docs/images/final-original.jpg) | ![Final screen in the Silk theme](docs/images/final-silk.jpg) |
+| ![Final screen in the Stage theme](docs/images/final-stage.jpg) | ![Final screen in the Poster theme](docs/images/final-poster.jpg) |
 
 Lutiê does not sell guitars and does not create files for printing. To print one, download the
 originals from the page of the models' author.
@@ -85,8 +86,9 @@ lets search engines in and creates the preview that social networks show for the
 
 Sentences are written in Portuguese in the components, inside `t("...")`, and the translations live in
 [`src/design/messages`](src/design/messages). For a new language, copy `en.ts`, translate the values
-and add the language to the list in [`language.ts`](src/design/language.ts). `pnpm check` reports
-missing and unused sentences.
+and add the language to [`language.ts`](src/design/language.ts) and its flag to
+[`Flag.tsx`](src/editor/Flag.tsx). `pnpm check` reports missing and unused sentences. If you are a
+native speaker and something sounds odd, corrections are very welcome.
 
 ## Adapting it for a shop
 
@@ -99,7 +101,7 @@ mountEditor(root, { shop, finalAction, catalog, drawings });
 
 | Option | What it changes | Where its type is |
 |---|---|---|
-| `shop` | Name, language, logo, brand link, project link, contacts, prices, color mode, theme and picture name | `src/design/shop.ts` |
+| `shop` | Name, language, logo, brand link, project link, contacts, prices, color mode, opening guitar, theme and picture name | `src/design/shop.ts` |
 | `finalAction` | What people do with the finished guitar; by default, copy the summary and share | `src/editor/finalAction.ts` |
 | `catalog` | The shop's bodies, headstocks, names and examples | `src/design/catalog/extend.ts` |
 | `drawings` | Drawings of those models on buttons and thumbnails | `src/editor/silhouettes.ts` |

@@ -1,35 +1,80 @@
-import { LANGUAGES, parseLanguage, t } from "../design/language";
+import { useId, useRef, type ToggleEvent } from "react";
+import { LANGUAGES, t, type LanguageId } from "../design/language";
 import { chooseLanguage, useLanguage, useShop } from "../state/index";
 import { useRecolorNotice } from "./editorLogic";
+import { Flag } from "./Flag";
+import "./language.css";
 
-/** Only on a site that leaves the language to the visitor. A native list, like the theme's. */
+const SCREEN_MARGIN = 8;
+
+/**
+ * Only on a site that leaves the language to the visitor. A native list cannot show flags; the
+ * popover closes by itself with Escape, a tap outside or the choice.
+ */
 export function LanguagePicker() {
   const { language } = useLanguage();
   const isOffered = useShop((shop) => shop.language === "visitor");
+  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const menuId = useId();
   if (!isOffered) return null;
+
+  /** A popover is placed against the screen, not against its button. */
+  function place(e: ToggleEvent<HTMLDivElement>) {
+    if (e.newState !== "open" || !button.current) return;
+    const anchor = button.current.getBoundingClientRect();
+    const { offsetWidth, offsetHeight, style } = e.currentTarget;
+    const isInLowerHalf = anchor.top > innerHeight / 2;
+    const left = Math.min(anchor.left, innerWidth - offsetWidth - SCREEN_MARGIN);
+    const top = isInLowerHalf ? anchor.top - offsetHeight - 6 : anchor.bottom + 6;
+    style.left = `${Math.max(SCREEN_MARGIN, left)}px`;
+    style.top = `${Math.max(SCREEN_MARGIN, top)}px`;
+    addEventListener("resize", () => menu.current?.hidePopover(), { once: true });
+  }
+
+  function choose(next: LanguageId) {
+    // Already written, in the previous language.
+    useRecolorNotice.setState({ text: null });
+    chooseLanguage(next);
+    menu.current?.hidePopover();
+  }
+
+  const current = LANGUAGES.find(({ id }) => id === language)?.name ?? "";
   return (
-    <label className="editor-theme-picker editor-language-picker" title={t("Idioma")}>
-      <svg className="editor-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="8" />
-        <path d="M4 12h16M12 4c-5 5-5 11 0 16M12 4c5 5 5 11 0 16" />
-      </svg>
-      <select
+    <>
+      <button
+        ref={button}
+        type="button"
+        className="editor-button editor-language-picker"
+        aria-label={`${t("Idioma")}: ${current}`}
+        title={t("Idioma")}
+        popoverTarget={menuId}
+      >
+        <Flag language={language} />
+        <span className="editor-label">{current}</span>
+      </button>
+      <div
+        ref={menu}
+        id={menuId}
+        popover="auto"
+        className="editor-language-menu"
+        role="group"
         aria-label={t("Idioma")}
-        value={language}
-        onChange={(e) => {
-          const next = parseLanguage(e.target.value);
-          if (!next) return;
-          // Already written, in the previous language.
-          useRecolorNotice.setState({ text: null });
-          chooseLanguage(next);
-        }}
+        onToggle={place}
       >
         {LANGUAGES.map(({ id, name }) => (
-          <option key={id} value={id} lang={id}>
+          <button
+            key={id}
+            type="button"
+            lang={id}
+            aria-current={id === language || undefined}
+            onClick={() => choose(id)}
+          >
+            <Flag language={id} />
             {name}
-          </option>
+          </button>
         ))}
-      </select>
-    </label>
+      </div>
+    </>
   );
 }

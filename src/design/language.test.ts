@@ -9,8 +9,11 @@ import {
 } from "./catalog/index";
 import { DEFAULT_DESIGN } from "./defaults";
 import { parseLanguage, setLanguage, t, translateName } from "./language";
+import { DE } from "./messages/de";
 import { EN } from "./messages/en";
 import { ES } from "./messages/es";
+import { FR } from "./messages/fr";
+import { IT } from "./messages/it";
 import { buildSummaryText, describeGuitar } from "./summary";
 
 afterEach(() => setLanguage("pt-BR"));
@@ -27,7 +30,7 @@ describe("languages", () => {
   });
 
   it("keeps the same values in every translation", () => {
-    for (const messages of [EN, ES])
+    for (const messages of [EN, ES, FR, DE, IT])
       for (const [message, translation] of Object.entries(messages)) {
         expect(translation.trim(), message).not.toBe("");
         expect(placeholders(translation), message).toEqual(placeholders(message));
@@ -51,14 +54,10 @@ describe("languages", () => {
   });
 
   it("recognises the browser's way of writing a language", () => {
-    expect(["pt", "pt-PT", "PT-br", "en-GB", "es_419"].map(parseLanguage)).toEqual([
-      "pt-BR",
-      "pt-BR",
-      "pt-BR",
-      "en",
-      "es",
-    ]);
-    expect([null, "", "fr", "constructor"].map(parseLanguage)).toEqual([null, null, null, null]);
+    expect(
+      ["pt", "pt-PT", "PT-br", "en-GB", "es_419", "fr-CA", "de-AT", "it"].map(parseLanguage),
+    ).toEqual(["pt-BR", "pt-BR", "pt-BR", "en", "es", "fr", "de", "it"]);
+    expect([null, "", "ja", "constructor"].map(parseLanguage)).toEqual([null, null, null, null]);
   });
 
   it("writes the whole summary in the chosen language", () => {

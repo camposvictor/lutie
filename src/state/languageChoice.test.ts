@@ -21,8 +21,8 @@ describe("language choice", () => {
   });
 
   it("follows the browser, and speaks English when it has none of its languages", () => {
-    expect(detectLanguage("", ["fr-FR", "es-MX", "pt-BR"])).toBe("es");
-    expect(detectLanguage("", ["fr-FR", "ja"])).toBe("en");
+    expect(detectLanguage("", ["ja-JP", "es-MX", "pt-BR"])).toBe("es");
+    expect(detectLanguage("", ["ko-KR", "ja"])).toBe("en");
     expect(detectLanguage("", [])).toBe("en");
   });
 

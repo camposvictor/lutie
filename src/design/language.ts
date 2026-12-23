@@ -2,16 +2,22 @@
  * The interface is written in pt-BR, in the component that shows it, and `t` swaps each sentence for
  * the visitor's language. The sentence itself is the key: src/design/messages has the others.
  */
+import { DE } from "./messages/de";
 import { EN } from "./messages/en";
 import { ES } from "./messages/es";
+import { FR } from "./messages/fr";
+import { IT } from "./messages/it";
 
 export type Message = keyof typeof EN;
 
-/** `name` in the language itself. */
+/** `name` in the language itself. Each one has a flag in src/editor/Flag.tsx. */
 export const LANGUAGES = [
   { id: "en", name: "English" },
   { id: "pt-BR", name: "Português" },
   { id: "es", name: "Español" },
+  { id: "fr", name: "Français" },
+  { id: "de", name: "Deutsch" },
+  { id: "it", name: "Italiano" },
 ] as const;
 export type LanguageId = (typeof LANGUAGES)[number]["id"];
 
@@ -19,6 +25,9 @@ const MESSAGES: Record<LanguageId, Readonly<Record<string, string>> | null> = {
   "pt-BR": null,
   en: EN,
   es: ES,
+  fr: FR,
+  de: DE,
+  it: IT,
 };
 
 /** Without a choice, the language the text is written in: what a shop and a server get. */

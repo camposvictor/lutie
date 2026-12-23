@@ -10,11 +10,12 @@ Vite, React, TypeScript, three.js through react-three-fiber, zustand. Hosted on 
 - Code, comments, file names, test titles and CSS classes: English.
 - Commit messages: pt-BR. Outside contributors may write them in English.
 - Text the customer sees and `aria-label`s: pt-BR, with correct accents. The text lives in the
-  component that shows it, inside `t("...")`; the sentence is the key of its English and Spanish
-  versions in `src/design/messages`. A new sentence without them does not compile. Names from the
+  component that shows it, inside `t("...")`; the sentence is the key of its
+  translations in `src/design/messages`. A new sentence without them does not compile. Names from the
   catalog go through `translateName`. Read both while rendering, never in a module constant.
 - The site follows the visitor's browser and falls back to English. A shop that does not set
-  `language` stays in pt-BR, without the picker.
+  `language` stays in pt-BR, without the picker, and one that does not set `initialDesign` opens on
+  `INITIAL_DESIGN`.
 
 ## Commands
 

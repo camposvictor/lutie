@@ -1,0 +1,57 @@
+/* The flag of the current language, and the list it opens. */
+.editor-flag {
+  flex: none;
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+  /* Some flags have white at the edge. */
+  outline: 1px solid rgb(0 0 0 / 0.28);
+  outline-offset: -1px;
+}
+.editor-language-menu {
+  position: fixed;
+  inset: auto;
+  min-width: 176px;
+  margin: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #17191c;
+  box-shadow: 0 10px 34px rgb(0 0 0 / 0.3);
+  font-weight: 600;
+}
+.editor-language-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px 0 10px;
+  border-radius: 8px;
+  text-align: left;
+}
+.editor-language-menu > button[aria-current] {
+  background: rgb(23 25 28 / 0.1);
+}
+@media (hover: hover) {
+  .editor-language-menu > button:not([aria-current]):hover {
+    background: rgb(23 25 28 / 0.05);
+  }
+}
+.editor-language-menu > button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+@media (max-width: 899px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .editor .editor-language-picker > .editor-label {
+    display: none;
+  }
+}
+/* Two columns where a single one would not fit. */
+@media (max-height: 360px) {
+  .editor-language-menu:popover-open {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
