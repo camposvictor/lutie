@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BODIES, HEADSTOCKS, extendCatalog, type CatalogExtension } from "../design/catalog/index";
 import type { Shop } from "../design/shop";
 import { preloadModels } from "../models/availability";
-import { startDesign, startLanguage, useDesign, useShop } from "../state/index";
+import { startDesign, startLanguage, startShop, useDesign } from "../state/index";
 import { copySummaryAction } from "./CopySummaryAction";
 import Editor from "./Editor";
 import type { FinalAction } from "./finalAction";
@@ -29,7 +29,7 @@ export interface EditorOptions {
 /** Once per page. The models of a shop's own catalog go in a layer: see vite.shared.ts. */
 export function mountEditor(root: HTMLElement, options: EditorOptions): void {
   const { shop, finalAction = copySummaryAction, catalog = {}, drawings = {} } = options;
-  useShop.setState(shop);
+  startShop(shop);
   startLanguage(shop);
   extendCatalog(catalog);
   extendDrawings(drawings);

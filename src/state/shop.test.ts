@@ -1,8 +1,15 @@
 import { afterEach, expect, it } from "vitest";
 import { TEST_PRICES, TEST_SHOP } from "../design/testShop";
-import { updatePrices, useShop } from "./shop";
+import { startShop, updatePrices, useShop } from "./shop";
 
 afterEach(() => useShop.setState(useShop.getInitialState()));
+
+it("does not lend this site's language and project link to a shop that leaves them out", () => {
+  const { language: _language, aboutUrl: _aboutUrl, ...shop } = TEST_SHOP;
+  startShop(shop);
+  expect(useShop.getState().language).toBeUndefined();
+  expect(useShop.getState().aboutUrl).toBeUndefined();
+});
 
 it("changes only the given prices", () => {
   useShop.setState(TEST_SHOP);

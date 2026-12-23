@@ -395,6 +395,12 @@
       letter-spacing: 0;
     }
   }
+  /* In any language, the name stops before the stamp. */
+  @media (max-width: 899px) and (min-height: 601px) and (orientation: portrait) {
+    .editor-fill {
+      min-width: 102px;
+    }
+  }
   /* No room for the stamp beside the list or the neck: the plate alone marks the chosen one. */
   @media (min-width: 1180px) and (max-width: 1399px),
     (min-width: 480px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
