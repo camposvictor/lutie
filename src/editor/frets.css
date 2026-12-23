@@ -1,0 +1,299 @@
+/* Neck frets: drawings, states and micro-animations. */
+.editor-fret-drawing {
+  flex: none;
+  width: 52px;
+  height: 28px;
+  overflow: visible;
+}
+.editor-fret-drawing path {
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.2s;
+  transition-delay: calc(var(--i, 0) * 25ms);
+}
+.editor-fret-key {
+  transition: transform 0.18s var(--ease-smooth);
+}
+.editor-fret-light {
+  opacity: 0;
+  transition: opacity 0.14s ease-out;
+  transition-delay: calc(var(--i) * 25ms);
+}
+.editor-fret-light[data-lit] {
+  opacity: 1;
+}
+.editor-fret-halo {
+  opacity: 0.42;
+}
+/*
+ * Dashed outline for an empty slot: on a white guitar, color alone doesn't tell a slot from a
+ * painted fret.
+ */
+.editor-fret-slot {
+  fill: none;
+  stroke: var(--hairline);
+  stroke-dasharray: 10 7;
+}
+.editor-fret-drawing .editor-fret-paint {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.26s var(--ease-smooth),
+    fill 0.2s;
+  transition-delay: calc(var(--i) * 25ms);
+}
+/* While not chosen, only the first one has color: the others wait for it. */
+.editor-model[aria-pressed="false"] .editor-fret-key:not(:first-child) .editor-fret-paint {
+  transform: scaleY(0);
+}
+
+/* The chosen option's bold text already has its space reserved: nothing shifts sideways. */
+.editor-fret-name::after {
+  content: attr(data-name);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+}
+
+/* The lower area */
+.editor-fret-panel {
+  flex: none;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--veil);
+}
+.editor-fret-content {
+  height: 100%;
+  display: grid;
+  align-items: center;
+}
+.editor-fret-content[data-entering] {
+  animation: editor-fret-enter 0.18s var(--ease-smooth);
+}
+@keyframes editor-fret-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.editor-fret-panel i {
+  flex: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 26%, transparent);
+}
+.editor-fret-inherited,
+.editor-fret-switch {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.editor-fret-panel b {
+  font-weight: 700;
+}
+.editor-fret-inherited i {
+  width: 38px;
+  height: 34px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.editor-fret-inherited :is(b, small) {
+  display: block;
+}
+.editor-fret-inherited small {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.editor-fret-notes {
+  margin: 0;
+  padding: 0 12px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.2;
+}
+.editor-fret-notes li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.editor-fret-notes i {
+  width: 30px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+/* The switch */
+.editor .editor-fret-switch {
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 10px;
+}
+.editor-fret-switch i {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--hairline);
+  transition:
+    background 0.18s,
+    box-shadow 0.18s;
+}
+.editor-fret-switch i::after {
+  content: "";
+  position: absolute;
+  inset: 4px auto auto 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.9, 0.25, 1.15),
+    background 0.18s;
+}
+.editor-fret-switch[aria-checked="true"] i {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.editor-fret-switch[aria-checked="true"] i::after {
+  transform: translateX(22px);
+  background: #fedc00;
+}
+/* Inset, so the focus outline doesn't touch the options above. */
+.editor .editor-fret-switch:focus-visible {
+  outline-offset: -4px;
+}
+/* As wide as the longest word: the switch doesn't move when its state changes. */
+.editor-fret-switch span {
+  width: 9ch;
+  text-align: left;
+}
+.editor-fret-switch:active i::after {
+  scale: 0.86;
+}
+
+/* Hovering shows what the option does; keyboard focus shows the same. */
+@media (hover: hover) {
+  .editor-model:hover .editor-fret-key {
+    transform: translateY(-5px);
+  }
+  .editor-model:hover .editor-fret-note {
+    transform: translateY(6px);
+  }
+  .editor-fret-switch:hover i {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+}
+.editor-model:focus-visible .editor-fret-key {
+  transform: translateY(-5px);
+}
+.editor-model:focus-visible .editor-fret-note {
+  transform: translateY(6px);
+}
+.editor-model:active .editor-fret-key {
+  transform: translateY(8px);
+  transition-duration: 0.09s;
+}
+
+/* Chosen: the five press down in sequence, as if being played. */
+.editor-model[data-tapped] .editor-fret-key {
+  animation: editor-fret-play 0.28s var(--ease-smooth) calc(var(--i) * 25ms);
+}
+@keyframes editor-fret-play {
+  40% {
+    transform: translateY(8px);
+  }
+}
+.editor-model[data-tapped] .editor-fret-note {
+  animation: editor-fret-fall 0.3s var(--ease-smooth) calc(var(--i) * 25ms) backwards;
+}
+@keyframes editor-fret-fall {
+  from {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+}
+.editor-model[data-tapped] .editor-fret-light[data-lit] {
+  animation: editor-fret-light-up 0.26s ease-out calc(var(--i) * 25ms) backwards;
+}
+@keyframes editor-fret-light-up {
+  from {
+    opacity: 0;
+  }
+}
+
+.editor {
+  .editor-fret-panel .editor-swatches {
+    margin-inline: 0;
+  }
+  .editor-tray[data-step="frets"] .editor-fret-modes {
+    flex: none;
+  }
+
+  /* 44 + 4 + 48: adds up to the 96px of the short tray. */
+  @media (max-height: 799px) and (min-width: 961px),
+    (max-height: 799px) and (min-width: 900px) and (min-height: 521px) {
+    .editor-tray .editor-fret-modes .editor-model {
+      height: 44px;
+    }
+  }
+  /* 44 + 4 + 44 + 4 + 90: the 186px on phones. */
+  @media (max-width: 899px),
+    (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-tray .editor-fret-modes .editor-model {
+      height: 44px;
+    }
+    .editor-fret-drawing {
+      width: 50px;
+      height: 27px;
+    }
+    .editor-fret-panel {
+      height: 90px;
+    }
+    .editor-fret-inherited,
+    .editor-fret-switch {
+      font-size: 15px;
+    }
+    .editor-fret-inherited i {
+      width: 50px;
+      height: 44px;
+    }
+    .editor-fret-notes {
+      padding: 0 4px;
+      font-size: 13px;
+    }
+    .editor-fret-notes li {
+      flex-direction: column;
+      gap: 6px;
+    }
+    .editor-fret-notes i {
+      width: 40px;
+      height: 34px;
+      border-radius: 8px;
+    }
+  }
+}
+
+/* In portrait the guitar stays whole and does not pass behind. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .editor-fret-panel {
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor-tray[data-step="frets"] :is(*, *::after) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .editor-model:is(:hover, :focus-visible, :active) .editor-fret-key {
+    transform: none;
+  }
+}

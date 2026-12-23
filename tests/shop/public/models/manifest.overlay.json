@@ -1,0 +1,100 @@
+{
+  "modelSets": {
+    "body-lua": {
+      "file": "body-warlock.glb",
+      "bytes": 229304,
+      "triangles": 27483,
+      "approximate": false,
+      "bounds": {
+        "min": [-99.99, -186.79, -37.03],
+        "max": [105.94, 118.06, -5.03]
+      },
+      "meshes": [
+        {
+          "name": "warlock-front-left",
+          "group": "bodyFront",
+          "printAxis": [0, 0, -1],
+          "bedNormal": [0, 0, 1]
+        },
+        {
+          "name": "warlock-front-right",
+          "group": "bodyFront",
+          "printAxis": [0, 0, -1],
+          "bedNormal": [0, 0, 1]
+        },
+        {
+          "name": "warlock-back-left",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        },
+        {
+          "name": "warlock-back-right",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        },
+        {
+          "name": "warlock-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        },
+        {
+          "name": "warlock-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        },
+        {
+          "name": "warlock-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        },
+        {
+          "name": "warlock-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        }
+      ]
+    },
+    "body-lua-hollow": {
+      "file": "body-warlock-hollow.glb",
+      "bytes": 162276,
+      "triangles": 20319,
+      "approximate": false,
+      "bounds": {
+        "min": [-99.99, -186.79, -34.03],
+        "max": [105.94, 118.06, -8.03]
+      },
+      "meshes": [
+        {
+          "name": "warlock-hollow-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        },
+        {
+          "name": "warlock-hollow-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        },
+        {
+          "name": "warlock-hollow-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        },
+        {
+          "name": "warlock-hollow-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [0, 0, 1],
+          "bedNormal": [0, 0, -1]
+        }
+      ]
+    }
+  }
+}

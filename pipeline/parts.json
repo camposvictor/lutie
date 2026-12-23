@@ -1,0 +1,1488 @@
+{
+  "kit": "Polybar Max - Unified Solderless Kit Build",
+  "lower": {
+    "warlock": {
+      "mm": 1.1,
+      "reason": "placas e asas foram registradas altas demais: só 1,1 mm abaixo as asas encaixam na luva sem se cruzarem",
+      "fixed": {
+        "warlock-sleeve-lower": [999, -999, 999]
+      }
+    },
+    "marceline": {
+      "mm": 12,
+      "reason": "ajuste nosso: corpo e whammy ficam 12 mm abaixo do oficial, com o fundo do rasgo ainda colado à tampa. No verso, as janelas seguem alinhadas ao braço",
+      "fixed": {
+        "marceline-front-left": [22.5, -93.5, -90],
+        "marceline-front-right": [22.5, -93.5, -90],
+        "marceline-back-left": [14, -88.5, 25],
+        "marceline-back-right": [14, -88.5, 25],
+        "marceline-sleeve-lower": [999, -92, 999]
+      }
+    }
+  },
+  "modelSets": {
+    "base": [
+      {
+        "name": "neck-front-frets",
+        "stl": "Housing Parts/Housing - Fret, Top.stl",
+        "group": "neckFront",
+        "templateComponent": 9
+      },
+      {
+        "name": "neck-front-extension",
+        "stl": "Housing Parts/Housing - Long Extension, Top.stl",
+        "group": "neckFront",
+        "templateComponent": 6
+      },
+      {
+        "name": "neck-front-strum",
+        "stl": "Housing Parts/Housing - Strum, Top.stl",
+        "group": "controlPlate",
+        "templateComponent": 5
+      },
+      {
+        "name": "neck-back-frets",
+        "stl": "Housing Parts/Housing - Fret, Bottom.stl",
+        "group": "neckBack",
+        "templateComponent": 9
+      },
+      {
+        "name": "neck-back-extension",
+        "stl": "Housing Parts/Housing - Long Extension, Bottom.stl",
+        "group": "neckBack",
+        "templateComponent": 6
+      },
+      {
+        "name": "neck-back-strum",
+        "stl": "Housing Parts/Housing - Strum, Bottom.stl",
+        "group": "neckBack",
+        "templateComponent": 8
+      },
+      {
+        "name": "switch-plate",
+        "stl": "Back Plates/Back Plate - Switch.stl",
+        "group": "neckBack",
+        "templateComponent": 29,
+        "fit": {
+          "rotateZ": 180,
+          "center": [0, -2.45],
+          "zMin": -28.95,
+          "reason": "guia, passo 10: covinha voltada para os frets; rasgo medido na carcaça"
+        }
+      },
+      {
+        "name": "battery-plate",
+        "stl": "Back Plates/Back Plate - Battery.stl",
+        "group": "neckBack",
+        "templateComponent": 30,
+        "fit": {
+          "center": [0, 45.87],
+          "zMin": -28.95,
+          "reason": "rasgo medido na carcaça"
+        }
+      },
+      {
+        "name": "flat-plate-extension",
+        "stl": "Back Plates/Back Plate - Flat.stl",
+        "group": "neckBack",
+        "templateComponent": 31,
+        "fit": {
+          "center": [0, 154.95],
+          "zMin": -28.95,
+          "reason": "rasgo medido na carcaça"
+        }
+      },
+      {
+        "name": "flat-plate-frets",
+        "stl": "Back Plates/Back Plate - Flat.stl",
+        "group": "neckBack",
+        "templateComponent": 32,
+        "fit": {
+          "center": [0, 311.83],
+          "zMin": -28.95,
+          "reason": "rasgo medido na carcaça"
+        }
+      },
+      {
+        "name": "flat-cap",
+        "stl": "Housing Parts/Housing Caps/Housing Cap - Top.stl",
+        "group": "tuners",
+        "templateComponent": 10
+      },
+      {
+        "name": "bottom-cap",
+        "stl": "Housing Parts/Housing Caps/Housing Cap - Bottom, USB-C.stl",
+        "group": "bottomCap",
+        "templateComponent": 7
+      },
+      {
+        "name": "joystick-bezel",
+        "stl": "Input Parts/Joystick Parts/Joystick Chassis.stl",
+        "group": "joystickBezel",
+        "templateComponent": 13
+      },
+      {
+        "name": "joystick",
+        "stl": "Input Parts/Joystick Parts/Joystick Cap Option A.stl",
+        "group": "controls",
+        "templateComponent": 27
+      },
+      {
+        "name": "strum-bar-bezel",
+        "untrimmed": true,
+        "stl": "Input Parts/Strum Bar/Strum Bar Chassis.stl",
+        "group": "strumBarBezel",
+        "templateComponent": 12
+      },
+      {
+        "name": "strum-bar",
+        "untrimmed": true,
+        "stl": "Input Parts/Strum Bar/Strum Bar.stl",
+        "group": "strumBar",
+        "templateComponent": 28
+      },
+      {
+        "name": "button-bezel",
+        "stl": "Input Parts/Action Buttons/Action Button Chassis.stl",
+        "kit": "Polybar Max - DIY PCB Build",
+        "group": "buttonBezel",
+        "templateComponent": 11
+      },
+      {
+        "name": "upper-button",
+        "stl": "Input Parts/Action Buttons/Action Button.stl",
+        "kit": "Polybar Max - DIY PCB Build",
+        "group": "controls",
+        "templateComponent": 21
+      },
+      {
+        "name": "lower-button",
+        "stl": "Input Parts/Action Buttons/Action Button.stl",
+        "kit": "Polybar Max - DIY PCB Build",
+        "group": "controls",
+        "templateComponent": 34
+      },
+      {
+        "name": "fret-0",
+        "untrimmed": true,
+        "stl": "Input Parts/Standard Fret Parts/Fret.stl",
+        "group": "frets",
+        "fret": 0,
+        "templateComponent": 18
+      },
+      {
+        "name": "fret-1",
+        "untrimmed": true,
+        "stl": "Input Parts/Standard Fret Parts/Fret.stl",
+        "group": "frets",
+        "fret": 1,
+        "templateComponent": 17
+      },
+      {
+        "name": "fret-2",
+        "untrimmed": true,
+        "stl": "Input Parts/Standard Fret Parts/Fret.stl",
+        "group": "frets",
+        "fret": 2,
+        "templateComponent": 16
+      },
+      {
+        "name": "fret-3",
+        "untrimmed": true,
+        "stl": "Input Parts/Standard Fret Parts/Fret.stl",
+        "group": "frets",
+        "fret": 3,
+        "templateComponent": 15
+      },
+      {
+        "name": "fret-4",
+        "untrimmed": true,
+        "stl": "Input Parts/Standard Fret Parts/Fret.stl",
+        "group": "frets",
+        "fret": 4,
+        "templateComponent": 14
+      }
+    ],
+    "body-stratocaster": [
+      {
+        "name": "body-front-left",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Plate - Left Front.stl",
+        "group": "bodyFront",
+        "templateComponent": 0
+      },
+      {
+        "name": "body-front-right",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Plate - Right Front.stl",
+        "group": "bodyFront",
+        "templateComponent": 35
+      },
+      {
+        "name": "body-back-left",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Plate - Left Back.stl",
+        "group": "bodyOutline",
+        "templateComponent": 0
+      },
+      {
+        "name": "body-back-right",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Plate - Right Back.stl",
+        "group": "bodyOutline",
+        "templateComponent": 35
+      },
+      {
+        "name": "wing-left",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Wing - Left.stl",
+        "group": "bodyOutline",
+        "templateComponent": 0
+      },
+      {
+        "name": "wing-right",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Wing - Right.stl",
+        "group": "bodyOutline",
+        "templateComponent": 35
+      },
+      {
+        "name": "sleeve-upper",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Sleeve - Upper.stl",
+        "group": "bodyOutline",
+        "templateComponent": 3
+      },
+      {
+        "name": "sleeve-lower",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Sleeve - Lower.stl",
+        "group": "bodyOutline",
+        "templateComponent": 2
+      }
+    ],
+    "headstock-stratocaster": [
+      {
+        "name": "headstock",
+        "stl": "Guitar Frames/Headstocks/Maverick Headstock.stl",
+        "group": "headstockFront",
+        "templateComponent": 1
+      },
+      {
+        "name": "headstock-cap",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Housing Cap - Headstock.stl",
+        "group": "tuners",
+        "templateComponent": 10
+      },
+      {
+        "name": "tuner-1",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "templateComponent": 4
+      },
+      {
+        "name": "tuner-2",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "templateComponent": 19
+      },
+      {
+        "name": "tuner-3",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "templateComponent": 20
+      },
+      {
+        "name": "tuner-4",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "templateComponent": 36
+      },
+      {
+        "name": "tuner-5",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "templateComponent": 37
+      },
+      {
+        "name": "tuner-6",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "templateComponent": 38
+      }
+    ],
+    "whammy": [
+      {
+        "name": "whammy-bezel",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Standard.stl",
+        "group": "whammyBezel",
+        "templateComponent": 39
+      },
+      {
+        "name": "whammy-bar",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Bar.stl",
+        "group": "controls",
+        "templateComponent": 41
+      },
+      {
+        "name": "whammy-core",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Core.stl",
+        "group": "controls",
+        "templateComponent": 40
+      }
+    ],
+    "no-whammy": [
+      {
+        "name": "whammy-plate",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Fill Plate.stl",
+        "group": "bodyFront",
+        "templateComponent": 39,
+        "fit": {
+          "zMin": -15.03,
+          "reason": "aba apoiada na placa do corpo, como a moldura do whammy"
+        }
+      }
+    ],
+    "body-xplorer": [
+      {
+        "name": "xplorer-front-left",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Plate - Left Front.stl",
+        "group": "bodyFront",
+        "reference": "body-front-left",
+        "region": "channel",
+        "alignY": "max"
+      },
+      {
+        "name": "xplorer-front-right",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Plate - Right Front.stl",
+        "group": "bodyFront",
+        "reference": "body-front-right",
+        "region": "channel-and-whammy",
+        "alignY": "max"
+      },
+      {
+        "name": "xplorer-back-left",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Plate - Left Back.stl",
+        "group": "bodyOutline",
+        "reference": "body-back-left",
+        "region": "channel"
+      },
+      {
+        "name": "xplorer-back-right",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Plate - Right Back.stl",
+        "group": "bodyOutline",
+        "reference": "body-back-right",
+        "region": "channel"
+      },
+      {
+        "name": "xplorer-wing-left",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Wing - Left.stl",
+        "group": "bodyOutline",
+        "touches": ["xplorer-front-left", "xplorer-back-left"],
+        "side": "left"
+      },
+      {
+        "name": "xplorer-wing-right",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Wing - Right.stl",
+        "group": "bodyOutline",
+        "touches": ["xplorer-front-right", "xplorer-back-right"],
+        "side": "right"
+      },
+      {
+        "name": "xplorer-sleeve-upper",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Sleeve - Upper.stl",
+        "group": "bodyOutline",
+        "reference": "sleeve-upper",
+        "region": "all",
+        "slideUntil": [
+          "xplorer-wing-left",
+          "xplorer-wing-right",
+          "xplorer-back-left",
+          "xplorer-back-right"
+        ]
+      },
+      {
+        "name": "xplorer-sleeve-lower",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Sleeve - Lower.stl",
+        "group": "bodyOutline",
+        "reference": "sleeve-lower",
+        "region": "all",
+        "fit": {
+          "yMax": -25.24,
+          "reason": "a lingueta termina no mesmo ponto em todos os corpos"
+        }
+      }
+    ],
+    "headstock-xplorer": [
+      {
+        "name": "xplorer-headstock",
+        "stl": "Guitar Frames/Headstocks/Nomad Headstock.stl",
+        "group": "headstockFront",
+        "reference": "headstock",
+        "region": "headstock-foot"
+      },
+      {
+        "name": "xplorer-headstock-cap",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Housing Cap - Headstock.stl",
+        "group": "tuners",
+        "copyOf": "headstock-cap"
+      },
+      {
+        "name": "xplorer-tuner-1",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-20.17, 429.12, -0.125]
+        }
+      },
+      {
+        "name": "xplorer-tuner-2",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-9.52, 443.38, -0.125]
+        }
+      },
+      {
+        "name": "xplorer-tuner-3",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [1.12, 457.65, -0.125]
+        }
+      },
+      {
+        "name": "xplorer-tuner-4",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [11.77, 471.92, -0.125]
+        }
+      },
+      {
+        "name": "xplorer-tuner-5",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [22.42, 486.18, -0.125]
+        }
+      },
+      {
+        "name": "xplorer-tuner-6",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [33.07, 500.44, -0.125]
+        }
+      }
+    ],
+    "body-les-paul": [
+      {
+        "name": "les-paul-front-left",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Plate - Left Front.stl",
+        "group": "bodyFront",
+        "reference": "body-front-left",
+        "region": "channel",
+        "alignY": "max"
+      },
+      {
+        "name": "les-paul-front-right",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Plate - Right Front.stl",
+        "group": "bodyFront",
+        "reference": "body-front-right",
+        "region": "channel-and-whammy",
+        "alignY": "max"
+      },
+      {
+        "name": "les-paul-back-left",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Plate - Left Back.stl",
+        "group": "bodyOutline",
+        "reference": "body-back-left",
+        "region": "channel"
+      },
+      {
+        "name": "les-paul-back-right",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Plate - Right Back.stl",
+        "group": "bodyOutline",
+        "reference": "body-back-right",
+        "region": "channel"
+      },
+      {
+        "name": "les-paul-wing-left",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Wing - Left.stl",
+        "group": "bodyOutline",
+        "touches": ["les-paul-front-left", "les-paul-back-left"],
+        "side": "left"
+      },
+      {
+        "name": "les-paul-wing-right",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Wing - Right.stl",
+        "group": "bodyOutline",
+        "touches": ["les-paul-front-right", "les-paul-back-right"],
+        "side": "right"
+      },
+      {
+        "name": "les-paul-sleeve-upper",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Sleeve - Upper.stl",
+        "group": "bodyOutline",
+        "reference": "sleeve-upper",
+        "region": "all",
+        "slideUntil": [
+          "les-paul-wing-left",
+          "les-paul-wing-right",
+          "les-paul-back-left",
+          "les-paul-back-right"
+        ]
+      },
+      {
+        "name": "les-paul-sleeve-lower",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Sleeve - Lower.stl",
+        "group": "bodyOutline",
+        "reference": "sleeve-lower",
+        "region": "all",
+        "fit": {
+          "yMax": -25.24,
+          "reason": "a lingueta termina no mesmo ponto em todos os corpos"
+        }
+      }
+    ],
+    "headstock-les-paul": [
+      {
+        "name": "les-paul-headstock",
+        "stl": "Guitar Frames/Headstocks/Renegade Headstock.stl",
+        "group": "headstockFront",
+        "reference": "headstock",
+        "region": "headstock-foot",
+        "fit": {
+          "centerX": 0,
+          "reason": "headstock simétrico: centrado no braço"
+        }
+      },
+      {
+        "name": "les-paul-headstock-cap",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Housing Cap - Headstock.stl",
+        "group": "tuners",
+        "copyOf": "headstock-cap"
+      },
+      {
+        "name": "les-paul-tuner-1",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-20.5, 482.51, -0.125]
+        }
+      },
+      {
+        "name": "les-paul-tuner-2",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-15.25, 455.29, -0.125]
+        }
+      },
+      {
+        "name": "les-paul-tuner-3",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-18.08, 427.73, -0.125]
+        }
+      },
+      {
+        "name": "les-paul-tuner-4",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [20.5, 482.51, -0.125]
+        }
+      },
+      {
+        "name": "les-paul-tuner-5",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [15.25, 455.29, -0.125]
+        }
+      },
+      {
+        "name": "les-paul-tuner-6",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [18.08, 427.73, -0.125]
+        }
+      }
+    ],
+    "body-warlock": [
+      {
+        "name": "warlock-front-left",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Plate - Left Front.stl",
+        "group": "bodyFront",
+        "reference": "body-front-left",
+        "region": "channel",
+        "alignY": "max"
+      },
+      {
+        "name": "warlock-front-right",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Plate - Right Front.stl",
+        "group": "bodyFront",
+        "reference": "body-front-right",
+        "region": "channel-and-whammy",
+        "alignY": "max"
+      },
+      {
+        "name": "warlock-back-left",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Plate - Left Back.stl",
+        "group": "bodyOutline",
+        "reference": "body-back-left",
+        "region": "channel"
+      },
+      {
+        "name": "warlock-back-right",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Plate - Right Back.stl",
+        "group": "bodyOutline",
+        "reference": "body-back-right",
+        "region": "channel"
+      },
+      {
+        "name": "warlock-wing-left",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Wing - Left.stl",
+        "group": "bodyOutline",
+        "touches": ["warlock-front-left", "warlock-back-left"],
+        "side": "left"
+      },
+      {
+        "name": "warlock-wing-right",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Wing - Right.stl",
+        "group": "bodyOutline",
+        "touches": ["warlock-front-right", "warlock-back-right"],
+        "side": "right"
+      },
+      {
+        "name": "warlock-sleeve-upper",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Sleeve - Upper.stl",
+        "group": "bodyOutline",
+        "reference": "sleeve-upper",
+        "region": "all",
+        "slideUntil": [
+          "warlock-wing-left",
+          "warlock-wing-right",
+          "warlock-back-left",
+          "warlock-back-right"
+        ]
+      },
+      {
+        "name": "warlock-sleeve-lower",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Sleeve - Lower.stl",
+        "group": "bodyOutline",
+        "reference": "sleeve-lower",
+        "region": "all",
+        "fit": {
+          "yMax": -25.24,
+          "reason": "a lingueta termina no mesmo ponto em todos os corpos"
+        }
+      }
+    ],
+    "headstock-warlock": [
+      {
+        "name": "warlock-headstock",
+        "stl": "Guitar Frames/Headstocks/Wizard Headstock.stl",
+        "group": "headstockFront",
+        "reference": "headstock",
+        "region": "headstock-foot",
+        "fit": {
+          "centerX": 0,
+          "reason": "headstock simétrico: centrado no braço"
+        }
+      },
+      {
+        "name": "warlock-headstock-cap",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Housing Cap - Headstock.stl",
+        "group": "tuners",
+        "copyOf": "headstock-cap"
+      },
+      {
+        "name": "warlock-tuner-1",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-11, 479.29, -0.125]
+        }
+      },
+      {
+        "name": "warlock-tuner-2",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-11, 455.29, -0.125]
+        }
+      },
+      {
+        "name": "warlock-tuner-3",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-16, 432.29, -0.125]
+        }
+      },
+      {
+        "name": "warlock-tuner-4",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [11, 479.29, -0.125]
+        }
+      },
+      {
+        "name": "warlock-tuner-5",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [11, 455.29, -0.125]
+        }
+      },
+      {
+        "name": "warlock-tuner-6",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [16, 432.29, -0.125]
+        }
+      }
+    ],
+    "body-marceline": [
+      {
+        "name": "marceline-front-left",
+        "stl": "Parts Build Frame (Polybar Max)/vampire-plate-left-front.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyFront",
+        "reference": "body-front-left",
+        "region": "channel",
+        "alignY": "center"
+      },
+      {
+        "name": "marceline-front-right",
+        "stl": "Parts Build Frame (Polybar Max)/vampire-plate-right-front.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyFront",
+        "reference": "body-front-right",
+        "region": "channel-and-whammy",
+        "alignY": "center"
+      },
+      {
+        "name": "marceline-back-left",
+        "stl": "Parts Build Frame (Polybar Max)/vampire-plate-left-back.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "reference": "body-back-left",
+        "region": "channel"
+      },
+      {
+        "name": "marceline-back-right",
+        "stl": "Parts Build Frame (Polybar Max)/vampire-plate-right-back.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "reference": "body-back-right",
+        "region": "channel"
+      },
+      {
+        "name": "marceline-wing-left",
+        "stl": "Parts Build Frame (Polybar Max)/vampire-wing-left.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "touches": ["marceline-front-left", "marceline-back-left"],
+        "side": "left"
+      },
+      {
+        "name": "marceline-wing-right",
+        "stl": "Parts Build Frame (Polybar Max)/vampire-wing-right.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "touches": ["marceline-front-right", "marceline-back-right"],
+        "side": "right"
+      },
+      {
+        "name": "marceline-sleeve-upper",
+        "stl": "Parts Build Frame (Polybar Max)/vampire-sleeve-upper.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "reference": "sleeve-upper",
+        "region": "all",
+        "slideUntil": [
+          "marceline-wing-left",
+          "marceline-wing-right",
+          "marceline-back-left",
+          "marceline-back-right"
+        ]
+      },
+      {
+        "name": "marceline-sleeve-lower",
+        "stl": "Parts Build Frame (Polybar Max)/vampire-sleeve-lower.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "reference": "sleeve-lower",
+        "region": "all",
+        "fit": {
+          "yMax": -25.24,
+          "reason": "a lingueta termina no mesmo ponto em todos os corpos"
+        }
+      }
+    ],
+    "headstock-marceline": [
+      {
+        "name": "marceline-headstock",
+        "stl": "Headstock Parts/vampire-headstock.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "headstockFront",
+        "reference": "headstock",
+        "region": "headstock-foot",
+        "fit": {
+          "centerX": 0,
+          "reason": "headstock simétrico: centrado no braço"
+        }
+      },
+      {
+        "name": "marceline-headstock-cap",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Housing Cap - Headstock.stl",
+        "group": "tuners",
+        "copyOf": "headstock-cap"
+      },
+      {
+        "name": "marceline-tuner-1",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-13.52, 478.34, -0.125]
+        }
+      },
+      {
+        "name": "marceline-tuner-2",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [-21.52, 439.34, -0.125]
+        }
+      },
+      {
+        "name": "marceline-tuner-3",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [13.52, 478.34, -0.125]
+        }
+      },
+      {
+        "name": "marceline-tuner-4",
+        "stl": "Guitar Frames/Headstocks/Headstock Parts/Tuner Peg.stl",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.0, -1.0, 0.0],
+            [-1.0, 0.0, 0.0],
+            [0.0, 0.0, -1.0]
+          ],
+          "center": [21.52, 439.34, -0.125]
+        }
+      },
+      {
+        "name": "marceline-x",
+        "stl": "Headstock Parts/vampire-headstock-x.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [1, 0, 0],
+            [0, -1, 0],
+            [0, 0, -1]
+          ],
+          "center": [0, 418.81, -2.14]
+        }
+      },
+      {
+        "name": "marceline-tuner-tab-1",
+        "stl": "Headstock Parts/vampire-headstock-tuner-tab.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.258819, 0.965926, 0],
+            [0.965926, -0.258819, 0],
+            [0, 0, -1]
+          ],
+          "center": [-32.53, 483.44, -15.39]
+        }
+      },
+      {
+        "name": "marceline-tuner-tab-2",
+        "stl": "Headstock Parts/vampire-headstock-tuner-tab.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.258819, 0.965926, 0],
+            [0.965926, -0.258819, 0],
+            [0, 0, -1]
+          ],
+          "center": [-40.52, 444.38, -15.39]
+        }
+      },
+      {
+        "name": "marceline-tuner-tab-3",
+        "stl": "Headstock Parts/vampire-headstock-tuner-tab.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.258819, -0.965926, 0],
+            [-0.965926, -0.258819, 0],
+            [0, 0, -1]
+          ],
+          "center": [32.53, 483.44, -15.39]
+        }
+      },
+      {
+        "name": "marceline-tuner-tab-4",
+        "stl": "Headstock Parts/vampire-headstock-tuner-tab.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "tuners",
+        "pose": {
+          "rotation": [
+            [0.258819, -0.965926, 0],
+            [-0.965926, -0.258819, 0],
+            [0, 0, -1]
+          ],
+          "center": [40.52, 444.38, -15.39]
+        }
+      }
+    ],
+    "whammy-xplorer": [
+      {
+        "name": "xplorer-whammy-bezel",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Standard.stl",
+        "group": "whammyBezel",
+        "reference": "whammy-bezel"
+      },
+      {
+        "name": "xplorer-whammy-bar",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Bar.stl",
+        "group": "controls",
+        "reference": "whammy-bar"
+      },
+      {
+        "name": "xplorer-whammy-core",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Core.stl",
+        "group": "controls",
+        "reference": "whammy-core"
+      }
+    ],
+    "no-whammy-xplorer": [
+      {
+        "name": "xplorer-whammy-plate",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Fill Plate.stl",
+        "group": "bodyFront",
+        "reference": "whammy-plate"
+      }
+    ],
+    "whammy-les-paul": [
+      {
+        "name": "les-paul-whammy-bezel",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Standard.stl",
+        "group": "whammyBezel",
+        "reference": "whammy-bezel"
+      },
+      {
+        "name": "les-paul-whammy-bar",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Bar.stl",
+        "group": "controls",
+        "reference": "whammy-bar"
+      },
+      {
+        "name": "les-paul-whammy-core",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Core.stl",
+        "group": "controls",
+        "reference": "whammy-core"
+      }
+    ],
+    "no-whammy-les-paul": [
+      {
+        "name": "les-paul-whammy-plate",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Fill Plate.stl",
+        "group": "bodyFront",
+        "reference": "whammy-plate"
+      }
+    ],
+    "whammy-warlock": [
+      {
+        "name": "warlock-whammy-bezel",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Standard.stl",
+        "group": "whammyBezel",
+        "reference": "whammy-bezel"
+      },
+      {
+        "name": "warlock-whammy-bar",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Bar.stl",
+        "group": "controls",
+        "reference": "whammy-bar"
+      },
+      {
+        "name": "warlock-whammy-core",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Core.stl",
+        "group": "controls",
+        "reference": "whammy-core"
+      }
+    ],
+    "no-whammy-warlock": [
+      {
+        "name": "warlock-whammy-plate",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Fill Plate.stl",
+        "group": "bodyFront",
+        "reference": "whammy-plate"
+      }
+    ],
+    "whammy-marceline": [
+      {
+        "name": "marceline-whammy-bezel",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Standard.stl",
+        "group": "whammyBezel",
+        "reference": "whammy-bezel"
+      },
+      {
+        "name": "marceline-whammy-bar",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Bar.stl",
+        "group": "controls",
+        "reference": "whammy-bar"
+      },
+      {
+        "name": "marceline-whammy-core",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Core.stl",
+        "group": "controls",
+        "reference": "whammy-core"
+      }
+    ],
+    "no-whammy-marceline": [
+      {
+        "name": "marceline-whammy-plate",
+        "stl": "Guitar Frames/Frame Parts/Whammy Bar Parts/Whammy Chassis - Fill Plate.stl",
+        "group": "bodyFront",
+        "reference": "whammy-plate"
+      }
+    ],
+    "body-stratocaster-hollow": [
+      {
+        "stl": "Guitar Frames/Maverick Frame/Maverick Wing - Left.stl",
+        "group": "bodyOutline",
+        "name": "stratocaster-hollow-wing-left",
+        "copyOf": "wing-left"
+      },
+      {
+        "stl": "Guitar Frames/Maverick Frame/Maverick Wing - Right.stl",
+        "group": "bodyOutline",
+        "name": "stratocaster-hollow-wing-right",
+        "copyOf": "wing-right"
+      },
+      {
+        "stl": "Guitar Frames/Maverick Frame/Maverick Sleeve - Upper.stl",
+        "group": "bodyOutline",
+        "name": "stratocaster-hollow-sleeve-upper",
+        "copyOf": "sleeve-upper"
+      },
+      {
+        "stl": "Guitar Frames/Maverick Frame/Maverick Sleeve - Lower.stl",
+        "group": "bodyOutline",
+        "name": "stratocaster-hollow-sleeve-lower",
+        "copyOf": "sleeve-lower"
+      }
+    ],
+    "body-xplorer-hollow": [
+      {
+        "stl": "Guitar Frames/Nomad Frame/Nomad Wing - Left.stl",
+        "group": "bodyOutline",
+        "name": "xplorer-hollow-wing-left",
+        "copyOf": "xplorer-wing-left"
+      },
+      {
+        "stl": "Guitar Frames/Nomad Frame/Nomad Wing - Right.stl",
+        "group": "bodyOutline",
+        "name": "xplorer-hollow-wing-right",
+        "copyOf": "xplorer-wing-right"
+      },
+      {
+        "stl": "Guitar Frames/Nomad Frame/Nomad Sleeve - Upper.stl",
+        "group": "bodyOutline",
+        "name": "xplorer-hollow-sleeve-upper",
+        "copyOf": "xplorer-sleeve-upper"
+      },
+      {
+        "stl": "Guitar Frames/Nomad Frame/Nomad Sleeve - Lower.stl",
+        "group": "bodyOutline",
+        "name": "xplorer-hollow-sleeve-lower",
+        "copyOf": "xplorer-sleeve-lower"
+      }
+    ],
+    "body-les-paul-hollow": [
+      {
+        "stl": "Guitar Frames/Renegade Frame/Renegade Wing - Left.stl",
+        "group": "bodyOutline",
+        "name": "les-paul-hollow-wing-left",
+        "copyOf": "les-paul-wing-left"
+      },
+      {
+        "stl": "Guitar Frames/Renegade Frame/Renegade Wing - Right.stl",
+        "group": "bodyOutline",
+        "name": "les-paul-hollow-wing-right",
+        "copyOf": "les-paul-wing-right"
+      },
+      {
+        "stl": "Guitar Frames/Renegade Frame/Renegade Sleeve - Upper.stl",
+        "group": "bodyOutline",
+        "name": "les-paul-hollow-sleeve-upper",
+        "copyOf": "les-paul-sleeve-upper"
+      },
+      {
+        "stl": "Guitar Frames/Renegade Frame/Renegade Sleeve - Lower.stl",
+        "group": "bodyOutline",
+        "name": "les-paul-hollow-sleeve-lower",
+        "copyOf": "les-paul-sleeve-lower"
+      }
+    ],
+    "body-warlock-hollow": [
+      {
+        "stl": "Guitar Frames/Wizard Frame/Wizard Wing - Left.stl",
+        "group": "bodyOutline",
+        "name": "warlock-hollow-wing-left",
+        "copyOf": "warlock-wing-left"
+      },
+      {
+        "stl": "Guitar Frames/Wizard Frame/Wizard Wing - Right.stl",
+        "group": "bodyOutline",
+        "name": "warlock-hollow-wing-right",
+        "copyOf": "warlock-wing-right"
+      },
+      {
+        "stl": "Guitar Frames/Wizard Frame/Wizard Sleeve - Upper.stl",
+        "group": "bodyOutline",
+        "name": "warlock-hollow-sleeve-upper",
+        "copyOf": "warlock-sleeve-upper"
+      },
+      {
+        "stl": "Guitar Frames/Wizard Frame/Wizard Sleeve - Lower.stl",
+        "group": "bodyOutline",
+        "name": "warlock-hollow-sleeve-lower",
+        "copyOf": "warlock-sleeve-lower"
+      }
+    ],
+    "body-marceline-hollow": [
+      {
+        "stl": "Parts Build Frame (Polybar Max)/vampire-wing-left.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "name": "marceline-hollow-wing-left",
+        "copyOf": "marceline-wing-left"
+      },
+      {
+        "stl": "Parts Build Frame (Polybar Max)/vampire-wing-right.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "name": "marceline-hollow-wing-right",
+        "copyOf": "marceline-wing-right"
+      },
+      {
+        "stl": "Parts Build Frame (Polybar Max)/vampire-sleeve-upper.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "name": "marceline-hollow-sleeve-upper",
+        "copyOf": "marceline-sleeve-upper"
+      },
+      {
+        "stl": "Parts Build Frame (Polybar Max)/vampire-sleeve-lower.stl",
+        "kit": "../../../corpos-extra/Vampire/extraido-model-files",
+        "group": "bodyOutline",
+        "name": "marceline-hollow-sleeve-lower",
+        "copyOf": "marceline-sleeve-lower"
+      }
+    ],
+    "body-stratocaster-mini": [
+      {
+        "name": "stratocaster-mini-front-left",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Plate - Left Front.stl",
+        "group": "bodyFront"
+      },
+      {
+        "name": "stratocaster-mini-front-right",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Plate - Right Front.stl",
+        "group": "bodyFront"
+      },
+      {
+        "name": "stratocaster-mini-front-center",
+        "group": "bodyFront",
+        "printDirection": [0, 0, -1],
+        "bridge": {
+          "halves": ["stratocaster-mini-front-left", "stratocaster-mini-front-right"],
+          "frame": "stratocaster-mini-frame",
+          "yMax": -91.5,
+          "reason": "the official front is two halves that stop at x = 19; this strip closes the gap behind the lower cap"
+        }
+      },
+      {
+        "name": "stratocaster-mini-back",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Plate - Back.stl",
+        "group": "bodyOutline"
+      },
+      {
+        "name": "stratocaster-mini-frame",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Hollow Frame.stl",
+        "group": "bodyOutline"
+      }
+    ],
+    "body-xplorer-mini": [
+      {
+        "name": "xplorer-mini-front-left",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Plate - Left Front.stl",
+        "group": "bodyFront"
+      },
+      {
+        "name": "xplorer-mini-front-right",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Plate - Right Front.stl",
+        "group": "bodyFront"
+      },
+      {
+        "name": "xplorer-mini-front-center",
+        "group": "bodyFront",
+        "printDirection": [0, 0, -1],
+        "bridge": {
+          "halves": ["xplorer-mini-front-left", "xplorer-mini-front-right"],
+          "frame": "xplorer-mini-frame",
+          "yMax": -91.5,
+          "reason": "the official front is two halves that stop at x = 19; this strip closes the gap behind the lower cap"
+        }
+      },
+      {
+        "name": "xplorer-mini-back",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Plate - Back.stl",
+        "group": "bodyOutline"
+      },
+      {
+        "name": "xplorer-mini-frame",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Hollow Frame.stl",
+        "group": "bodyOutline"
+      }
+    ],
+    "body-les-paul-mini": [
+      {
+        "name": "les-paul-mini-front-left",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Plate - Left Front.stl",
+        "group": "bodyFront"
+      },
+      {
+        "name": "les-paul-mini-front-right",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Plate - Right Front.stl",
+        "group": "bodyFront"
+      },
+      {
+        "name": "les-paul-mini-front-center",
+        "group": "bodyFront",
+        "printDirection": [0, 0, -1],
+        "bridge": {
+          "halves": ["les-paul-mini-front-left", "les-paul-mini-front-right"],
+          "frame": "les-paul-mini-frame",
+          "yMax": -91.5,
+          "reason": "the official front is two halves that stop at x = 19; this strip closes the gap behind the lower cap"
+        }
+      },
+      {
+        "name": "les-paul-mini-back",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Plate - Back.stl",
+        "group": "bodyOutline"
+      },
+      {
+        "name": "les-paul-mini-frame",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Hollow Frame.stl",
+        "group": "bodyOutline"
+      }
+    ],
+    "body-warlock-mini": [
+      {
+        "name": "warlock-mini-front-left",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Plate - Left Front.stl",
+        "group": "bodyFront",
+        "printDirection": [0, 0, -1]
+      },
+      {
+        "name": "warlock-mini-front-right",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Plate - Right Front.stl",
+        "group": "bodyFront",
+        "printDirection": [0, 0, -1]
+      },
+      {
+        "name": "warlock-mini-front-center",
+        "group": "bodyFront",
+        "printDirection": [0, 0, -1],
+        "bridge": {
+          "halves": ["warlock-mini-front-left", "warlock-mini-front-right"],
+          "frame": "warlock-mini-frame",
+          "yMax": -91.5,
+          "reason": "the official front is two halves that stop at x = 19; this strip closes the gap behind the lower cap"
+        }
+      },
+      {
+        "name": "warlock-mini-back",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Plate - Back.stl",
+        "group": "bodyOutline"
+      },
+      {
+        "name": "warlock-mini-frame",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Hollow Frame.stl",
+        "group": "bodyOutline"
+      }
+    ],
+    "body-stratocaster-mini-hollow": [
+      {
+        "name": "stratocaster-mini-hollow-frame",
+        "copyOf": "stratocaster-mini-frame",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Maverick Frame/Maverick Hollow Frame.stl",
+        "group": "bodyOutline"
+      }
+    ],
+    "body-xplorer-mini-hollow": [
+      {
+        "name": "xplorer-mini-hollow-frame",
+        "copyOf": "xplorer-mini-frame",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Nomad Frame/Nomad Hollow Frame.stl",
+        "group": "bodyOutline"
+      }
+    ],
+    "body-les-paul-mini-hollow": [
+      {
+        "name": "les-paul-mini-hollow-frame",
+        "copyOf": "les-paul-mini-frame",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Renegade Frame/Renegade Hollow Frame.stl",
+        "group": "bodyOutline"
+      }
+    ],
+    "body-warlock-mini-hollow": [
+      {
+        "name": "warlock-mini-hollow-frame",
+        "copyOf": "warlock-mini-frame",
+        "kit": "../b. Polybar Mini Builds/Polybar Mini - Unified Solderless Kit Build",
+        "stl": "Guitar Frames/Wizard Frame/Wizard Hollow Frame.stl",
+        "group": "bodyOutline"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": ["node", "vite/client"], "allowImportingTsExtensions": true },
+  "include": ["pipeline", "vite.config.ts", "vite.shared.ts", "vite.shared.test.ts", "src/architecture.test.ts"],
+  "exclude": []
+}

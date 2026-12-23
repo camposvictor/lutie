@@ -1,0 +1,21 @@
+/* Silk: black, cream and a single ink. */
+@font-face {
+  font-family: "Silk Poster";
+  src: url("/fonts/silk/silk-poster-black-latin.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+.editor[data-visual="silk"] {
+  --silk-ink: #0e0f12;
+  --silk-ink-muted: #202226;
+  --silk-cream: #fff0d6;
+  --silk-cream-muted: #cdc3b4;
+  --silk-accent: #d5281b;
+  /* Finale: the black paper and the poster lettering. */
+  --silk-black: #0e0f12;
+  --silk-poster-font: "Silk Poster", "Arial Narrow", sans-serif;
+  --silk-error: #ff8a7d;
+  --silk-corner: 0px;
+  --silk-border: 2px;
+  --silk-plate: 22 fill / 22px / 6px stretch;
+}

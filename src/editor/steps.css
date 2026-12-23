@@ -1,0 +1,348 @@
+/* Step bar: drawings, states and micro-animations. */
+
+/* Drawings: the hairline has the same on-screen thickness at any scale. */
+.step-drawing :is(path, text) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.25px;
+  stroke-linejoin: round;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+}
+.step-drawing .step-missing {
+  stroke: currentColor;
+  stroke-dasharray: 2.5 2.5;
+}
+.step-drawing text {
+  font:
+    800 19px "Fira Sans Engraved",
+    "Editor Sans",
+    sans-serif;
+  text-anchor: middle;
+}
+.step-marker,
+.step-notice {
+  display: none;
+}
+
+.editor {
+  .editor-steps {
+    --step-gap: 2px;
+    isolation: isolate;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  /* `.editor-steps >` adds the specificity needed to beat toolbar.css, which loads later. */
+  .editor-steps > .editor-step {
+    position: relative;
+    --gesture: none;
+    --press-scale: 0.88;
+    /* 1 on mouse hover or keyboard focus; the resting gestures are multiples of it. */
+    --engaged: 0;
+    transition: none;
+  }
+  .editor-steps > .editor-step > .step-drawing {
+    width: 36px;
+    height: 28px;
+    transition: transform 0.16s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  }
+  .editor-steps > .editor-step:active > .step-drawing {
+    transition-duration: 0.08s;
+  }
+  .editor-steps > .editor-step:focus-visible {
+    --engaged: 1;
+    outline-offset: -2px;
+  }
+  @media (hover: hover) {
+    .editor-steps > .editor-step:hover {
+      --engaged: 1;
+    }
+    .editor-steps > .editor-step:not([aria-current]):hover {
+      background: none;
+    }
+  }
+  .editor-steps > .editor-step[aria-current] {
+    background: none;
+  }
+
+  /*
+   * There is a single marker and it slides: the grid's first cell, offset by multiples of its own
+   * width.
+   */
+  .step-marker {
+    display: block;
+    position: absolute;
+    inset: 0;
+    grid-area: 1 / 1 / 2 / 2;
+    z-index: -1;
+    border-radius: 10px;
+    background: var(--veil);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    transform: translateX(calc(var(--current-step) * (100% + var(--step-gap))));
+    transition:
+      transform 0.24s var(--ease-smooth),
+      opacity 0.16s;
+  }
+  .step-marker[data-outside] {
+    opacity: 0;
+  }
+
+  /*
+   * Something changed outside the open tab: a dot appears next to the drawing and goes away by
+   * itself.
+   */
+  .step-notice {
+    display: block;
+    position: absolute;
+    top: 5px;
+    left: calc(50% + 19px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+    opacity: 0;
+  }
+  [data-gesture="changed"] .step-notice {
+    animation: step-notice 1.2s var(--ease-smooth);
+  }
+
+  /* Gestures: on hover, the part offers itself; when chosen, it makes the full movement once. */
+  .step-drawing g[class^="step-"] {
+    transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  }
+
+  /* Body: hanging by the neck, it swings. */
+  .step-body {
+    transform-origin: 18px 1px;
+    transform: rotate(calc(var(--engaged) * -7deg));
+  }
+  [data-gesture] .step-body {
+    animation: step-swing 0.42s ease-out;
+  }
+
+  /* Headstock: slides off the neck, along its axis, and snaps in. */
+  .step-headstock {
+    transform: translate(calc(var(--engaged) * 1.9px), calc(var(--engaged) * -0.7px));
+  }
+  [data-gesture] .step-headstock {
+    animation: step-snap 0.34s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  }
+
+  /* Colors: the drops move apart; when chosen, they drip. */
+  .step-drop-1 {
+    transform-origin: 12px 26px;
+    transform: translateX(calc(var(--engaged) * -1.5px));
+  }
+  .step-drop-2 {
+    transform-origin: 25px 26px;
+    transform: translateX(calc(var(--engaged) * 1.5px));
+  }
+  [data-gesture] :is(.step-drop-1, .step-drop-2) {
+    animation: step-drip 0.36s ease-out;
+  }
+  [data-gesture] .step-drop-2 {
+    animation-delay: 25ms;
+  }
+
+  /* Parts: the guitar comes apart and back together. */
+  .step-part-1 {
+    --x: -1.5px;
+    --y: 0px;
+  }
+  .step-part-2 {
+    --x: 1.5px;
+    --y: -1.2px;
+  }
+  .step-part-3 {
+    --x: 1.5px;
+    --y: 1.2px;
+  }
+  :is(.step-part-1, .step-part-2, .step-part-3) {
+    transform: translate(calc(var(--engaged) * var(--x)), calc(var(--engaged) * var(--y)));
+  }
+  [data-gesture] :is(.step-part-1, .step-part-2, .step-part-3) {
+    animation: step-assemble 0.36s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  }
+
+  /* Frets: press down one after another, like a strummed chord. */
+  .step-fret {
+    transform-origin: calc(5.45px + var(--i) * 6.1px) 14px;
+  }
+  .editor-step:is([data-gesture], :focus-visible) .step-fret {
+    animation: step-press 0.2s ease-out calc(var(--i) * 25ms);
+  }
+  @media (hover: hover) {
+    .editor-steps > .editor-step:hover .step-fret {
+      animation: step-press 0.2s ease-out calc(var(--i) * 25ms);
+    }
+  }
+
+  /* Name: the letter is stamped onto the neck. */
+  .step-letter {
+    transform-origin: 18px 14px;
+    transform: translateY(calc(var(--engaged) * -1px)) scale(calc(1 + var(--engaged) * 0.12));
+  }
+  [data-gesture] .step-letter {
+    animation: step-stamp 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  }
+
+  @media (max-width: 899px),
+    (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-steps {
+      --step-gap: 0px;
+    }
+    .editor-steps > .editor-step > .step-drawing {
+      width: 34px;
+      height: 26px;
+    }
+    .step-notice {
+      top: 3px;
+      left: calc(50% + 15px);
+    }
+  }
+
+  /* Top tools: the icon hints at what the button does. */
+  .editor-tools .editor-icon,
+  .editor-tools .editor-icon path {
+    transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  }
+  .editor-tools > button {
+    --engaged: 0;
+    --pressed: 0;
+  }
+  .editor-tools > button:focus-visible {
+    --engaged: 1;
+  }
+  @media (hover: hover) {
+    .editor-tools > button:hover {
+      --engaged: 1;
+    }
+  }
+  .editor-tools > button:active {
+    --pressed: 1;
+  }
+  .editor-tools > button[aria-disabled="true"] {
+    --engaged: 0;
+    --pressed: 0;
+  }
+  .editor-tools > button:active .editor-icon {
+    transition-duration: 0.08s;
+  }
+
+  /* Flip: half a turn on each change of side; the drawing looks the same upside down. */
+  .editor-flip .editor-icon {
+    --turn: 0deg;
+    transform: rotate(calc(var(--turn) + var(--engaged) * 35deg));
+    transition-duration: 0.32s;
+  }
+  &[data-back-view] .editor-flip .editor-icon {
+    --turn: 180deg;
+  }
+
+  /* Undo and redo: a nudge in the direction of the arrow. */
+  .editor-icon-button .editor-icon[data-icon="undo"] {
+    transform: translateX(calc(var(--engaged) * -2px + var(--pressed) * -3px));
+  }
+  .editor-icon-button .editor-icon[data-icon="redo"] {
+    transform: translateX(calc(var(--engaged) * 2px + var(--pressed) * 3px));
+  }
+
+  /* Examples: the four squares move apart, and stay that way while the list is open. */
+  .editor-examples-toggle[aria-expanded="true"] {
+    --engaged: 1;
+  }
+  .editor-examples-toggle .editor-icon path {
+    transform: translate(calc(var(--engaged) * var(--x)), calc(var(--engaged) * var(--y)));
+  }
+  .editor-examples-toggle path:nth-child(odd) {
+    --x: -1.2px;
+  }
+  .editor-examples-toggle path:nth-child(even) {
+    --x: 1.2px;
+  }
+  .editor-examples-toggle path:nth-child(-n + 2) {
+    --y: -1.2px;
+  }
+  .editor-examples-toggle path:nth-child(n + 3) {
+    --y: 1.2px;
+  }
+
+  /* Reduced motion: only the state change; the notice dot appears and disappears abruptly. */
+  @media (prefers-reduced-motion: reduce) {
+    :is(.editor-step, .editor-tools > button) {
+      --engaged: 0 !important;
+      --pressed: 0 !important;
+      --press-scale: 1;
+    }
+    [data-gesture="changed"] .step-notice {
+      opacity: 1;
+    }
+  }
+}
+
+@keyframes step-notice {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  15%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes step-swing {
+  30% {
+    transform: rotate(-11deg);
+  }
+  62% {
+    transform: rotate(6deg);
+  }
+  84% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes step-snap {
+  0% {
+    transform: translate(4.7px, -1.7px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes step-drip {
+  0% {
+    transform: translateY(-5px) scale(0.94, 1.06);
+  }
+  45% {
+    transform: scale(1.1, 0.86);
+  }
+  75% {
+    transform: scale(0.98, 1.04);
+  }
+}
+@keyframes step-assemble {
+  0% {
+    transform: translate(calc(var(--x) * 2.2), calc(var(--y) * 2.2));
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes step-press {
+  45% {
+    transform: scale(0.72);
+  }
+}
+@keyframes step-stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) rotate(-9deg) scale(1.4);
+  }
+  100% {
+    transform: none;
+  }
+}

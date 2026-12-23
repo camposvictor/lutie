@@ -1,0 +1,853 @@
+{
+  "deviations": {
+    "battery-plate": {
+      "part": {
+        "mean": 0.258,
+        "p95": 0.674
+      }
+    },
+    "body-back-left": {
+      "part": {
+        "mean": 0.191,
+        "p95": 2.084
+      }
+    },
+    "body-back-right": {
+      "part": {
+        "mean": 0.164,
+        "p95": 1.625
+      }
+    },
+    "body-front-left": {
+      "part": {
+        "mean": 0.175,
+        "p95": 1.769
+      }
+    },
+    "body-front-right": {
+      "part": {
+        "mean": 0.168,
+        "p95": 1.61
+      }
+    },
+    "bottom-cap": {
+      "part": {
+        "mean": 0.116,
+        "p95": 0.983
+      }
+    },
+    "button-bezel": {
+      "part": {
+        "mean": 0.001,
+        "p95": 0.004
+      }
+    },
+    "flat-cap": {
+      "part": {
+        "mean": 0.615,
+        "p95": 5.052
+      }
+    },
+    "flat-plate-extension": {
+      "part": {
+        "mean": 0.226,
+        "p95": 0.439
+      }
+    },
+    "flat-plate-frets": {
+      "part": {
+        "mean": 0.225,
+        "p95": 0.441
+      }
+    },
+    "fret-0": {
+      "part": {
+        "mean": 0.937,
+        "p95": 4.921
+      }
+    },
+    "fret-1": {
+      "part": {
+        "mean": 0.937,
+        "p95": 4.921
+      }
+    },
+    "fret-2": {
+      "part": {
+        "mean": 0.937,
+        "p95": 4.921
+      }
+    },
+    "fret-3": {
+      "part": {
+        "mean": 0.937,
+        "p95": 4.921
+      }
+    },
+    "fret-4": {
+      "part": {
+        "mean": 0.937,
+        "p95": 4.921
+      }
+    },
+    "headstock": {
+      "part": {
+        "mean": 0.002,
+        "p95": 0.004
+      }
+    },
+    "headstock-cap": {
+      "part": {
+        "mean": 0.0,
+        "p95": 0.002
+      }
+    },
+    "joystick": {
+      "part": {
+        "mean": 0.034,
+        "p95": 0.116
+      }
+    },
+    "joystick-bezel": {
+      "part": {
+        "mean": 0.001,
+        "p95": 0.004
+      }
+    },
+    "lower-button": {
+      "part": {
+        "mean": 0.002,
+        "p95": 0.005
+      }
+    },
+    "neck-back-extension": {
+      "part": {
+        "mean": 0.012,
+        "p95": 0.041
+      }
+    },
+    "neck-back-frets": {
+      "part": {
+        "mean": 0.204,
+        "p95": 1.525
+      }
+    },
+    "neck-back-strum": {
+      "part": {
+        "mean": 0.061,
+        "p95": 0.236
+      }
+    },
+    "neck-front-extension": {
+      "part": {
+        "mean": 0.003,
+        "p95": 0.012
+      }
+    },
+    "neck-front-frets": {
+      "part": {
+        "mean": 0.033,
+        "p95": 0.032
+      }
+    },
+    "neck-front-strum": {
+      "part": {
+        "mean": 0.107,
+        "p95": 0.128
+      }
+    },
+    "sleeve-lower": {
+      "part": {
+        "mean": 1.692,
+        "p95": 15.928
+      }
+    },
+    "sleeve-upper": {
+      "part": {
+        "mean": 0.005,
+        "p95": 0.003
+      }
+    },
+    "strum-bar": {
+      "part": {
+        "mean": 0.752,
+        "p95": 2.428
+      }
+    },
+    "strum-bar-bezel": {
+      "part": {
+        "mean": 0.259,
+        "p95": 1.607
+      }
+    },
+    "switch-plate": {
+      "part": {
+        "mean": 0.712,
+        "p95": 1.831
+      }
+    },
+    "tuner-1": {
+      "part": {
+        "mean": 0.075,
+        "p95": 0.833
+      }
+    },
+    "tuner-2": {
+      "part": {
+        "mean": 0.075,
+        "p95": 0.833
+      }
+    },
+    "tuner-3": {
+      "part": {
+        "mean": 0.075,
+        "p95": 0.833
+      }
+    },
+    "tuner-4": {
+      "part": {
+        "mean": 0.075,
+        "p95": 0.833
+      }
+    },
+    "tuner-5": {
+      "part": {
+        "mean": 0.075,
+        "p95": 0.833
+      }
+    },
+    "tuner-6": {
+      "part": {
+        "mean": 0.075,
+        "p95": 0.833
+      }
+    },
+    "upper-button": {
+      "part": {
+        "mean": 0.002,
+        "p95": 0.005
+      }
+    },
+    "whammy-bar": {
+      "part": {
+        "mean": 0.001,
+        "p95": 0.003
+      }
+    },
+    "whammy-bezel": {
+      "part": {
+        "mean": 0.092,
+        "p95": 0.5
+      }
+    },
+    "whammy-core": {
+      "part": {
+        "mean": 0.255,
+        "p95": 2.361
+      }
+    },
+    "whammy-plate": {
+      "part": {
+        "mean": 1.711,
+        "p95": 6.99
+      }
+    },
+    "wing-left": {
+      "part": {
+        "mean": 0.038,
+        "p95": 0.105
+      }
+    },
+    "wing-right": {
+      "part": {
+        "mean": 0.031,
+        "p95": 0.093
+      }
+    }
+  },
+  "collisions": [
+    {
+      "a": "bottom-cap",
+      "b": "sleeve-lower",
+      "depth": 0.15,
+      "samples": 232
+    },
+    {
+      "a": "bottom-cap",
+      "b": "stratocaster-hollow-sleeve-lower",
+      "depth": 0.15,
+      "samples": 232
+    },
+    {
+      "a": "bottom-cap",
+      "b": "stratocaster-mini-frame",
+      "depth": 0.15,
+      "samples": 360
+    },
+    {
+      "a": "bottom-cap",
+      "b": "stratocaster-mini-hollow-frame",
+      "depth": 0.15,
+      "samples": 360
+    },
+    {
+      "a": "headstock",
+      "b": "tuner-4",
+      "depth": 0.21,
+      "samples": 8
+    },
+    {
+      "a": "les-paul-mini-front-left",
+      "b": "les-paul-mini-front-center",
+      "depth": 0.94,
+      "samples": 53
+    },
+    {
+      "a": "les-paul-mini-front-right",
+      "b": "les-paul-mini-front-center",
+      "depth": 1.38,
+      "samples": 40
+    },
+    {
+      "a": "marceline-front-right",
+      "b": "marceline-back-right",
+      "depth": 0.95,
+      "samples": 20
+    },
+    {
+      "a": "neck-back-frets",
+      "b": "neck-back-extension",
+      "depth": 0.17,
+      "samples": 201
+    },
+    {
+      "a": "neck-back-strum",
+      "b": "stratocaster-mini-frame",
+      "depth": 0.17,
+      "samples": 571
+    },
+    {
+      "a": "neck-back-strum",
+      "b": "stratocaster-mini-hollow-frame",
+      "depth": 0.17,
+      "samples": 571
+    },
+    {
+      "a": "neck-front-frets",
+      "b": "neck-front-extension",
+      "depth": 0.16,
+      "samples": 243
+    },
+    {
+      "a": "neck-front-strum",
+      "b": "stratocaster-mini-frame",
+      "depth": 0.24,
+      "samples": 75
+    },
+    {
+      "a": "neck-front-strum",
+      "b": "stratocaster-mini-hollow-frame",
+      "depth": 0.24,
+      "samples": 75
+    },
+    {
+      "a": "stratocaster-mini-front-left",
+      "b": "stratocaster-mini-front-center",
+      "depth": 1.79,
+      "samples": 46
+    },
+    {
+      "a": "stratocaster-mini-front-right",
+      "b": "stratocaster-mini-front-center",
+      "depth": 1.38,
+      "samples": 40
+    },
+    {
+      "a": "switch-plate",
+      "b": "sleeve-lower",
+      "depth": 0.23,
+      "samples": 193
+    },
+    {
+      "a": "switch-plate",
+      "b": "stratocaster-hollow-sleeve-lower",
+      "depth": 0.23,
+      "samples": 193
+    },
+    {
+      "a": "switch-plate",
+      "b": "stratocaster-mini-frame",
+      "depth": 0.25,
+      "samples": 430
+    },
+    {
+      "a": "switch-plate",
+      "b": "stratocaster-mini-hollow-frame",
+      "depth": 0.25,
+      "samples": 430
+    },
+    {
+      "a": "warlock-mini-front-left",
+      "b": "warlock-mini-front-center",
+      "depth": 1.14,
+      "samples": 176
+    },
+    {
+      "a": "warlock-mini-front-right",
+      "b": "warlock-mini-front-center",
+      "depth": 1.01,
+      "samples": 136
+    },
+    {
+      "a": "xplorer-headstock",
+      "b": "xplorer-tuner-3",
+      "depth": 0.16,
+      "samples": 6
+    },
+    {
+      "a": "xplorer-headstock",
+      "b": "xplorer-tuner-6",
+      "depth": 0.17,
+      "samples": 7
+    },
+    {
+      "a": "xplorer-mini-front-left",
+      "b": "xplorer-mini-front-center",
+      "depth": 1.75,
+      "samples": 38
+    },
+    {
+      "a": "xplorer-mini-front-right",
+      "b": "xplorer-mini-front-center",
+      "depth": 1.09,
+      "samples": 29
+    }
+  ],
+  "fits": {
+    "les-paul-back-left": {
+      "gap": 0.04,
+      "matchFraction": 0.57
+    },
+    "les-paul-back-right": {
+      "gap": 0.035,
+      "matchFraction": 0.59
+    },
+    "les-paul-front-left": {
+      "gap": 0.038,
+      "matchFraction": 0.46
+    },
+    "les-paul-front-right": {
+      "gap": 0.046,
+      "matchFraction": 0.47
+    },
+    "les-paul-headstock": {
+      "gap": 0.016,
+      "matchFraction": 0.41
+    },
+    "les-paul-headstock-cap": {
+      "gap": 0.019
+    },
+    "les-paul-hollow-sleeve-lower": {
+      "gap": 0.027
+    },
+    "les-paul-hollow-sleeve-upper": {
+      "gap": 0.027
+    },
+    "les-paul-hollow-wing-left": {
+      "gap": 0.051
+    },
+    "les-paul-hollow-wing-right": {
+      "gap": 0.064
+    },
+    "les-paul-mini-back": {
+      "gap": 0.04
+    },
+    "les-paul-mini-frame": {
+      "gap": 0.041
+    },
+    "les-paul-mini-front-center": {
+      "gap": 0.105
+    },
+    "les-paul-mini-front-left": {
+      "gap": 0.038
+    },
+    "les-paul-mini-front-right": {
+      "gap": 0.037
+    },
+    "les-paul-mini-hollow-frame": {
+      "gap": 0.067
+    },
+    "les-paul-sleeve-lower": {
+      "gap": 0.027,
+      "matchFraction": 0.82
+    },
+    "les-paul-sleeve-upper": {
+      "gap": 0.027,
+      "matchFraction": 0.53
+    },
+    "les-paul-tuner-1": {
+      "gap": 0.031
+    },
+    "les-paul-tuner-2": {
+      "gap": 0.028
+    },
+    "les-paul-tuner-3": {
+      "gap": 0.03
+    },
+    "les-paul-tuner-4": {
+      "gap": 0.03
+    },
+    "les-paul-tuner-5": {
+      "gap": 0.029
+    },
+    "les-paul-tuner-6": {
+      "gap": 0.031
+    },
+    "les-paul-whammy-bar": {
+      "gap": 0.012,
+      "matchFraction": 0.78
+    },
+    "les-paul-whammy-bezel": {
+      "gap": 0.03,
+      "matchFraction": 0.74
+    },
+    "les-paul-whammy-core": {
+      "gap": 0.013,
+      "matchFraction": 0.62
+    },
+    "les-paul-whammy-plate": {
+      "gap": 0.074,
+      "matchFraction": 0.84
+    },
+    "les-paul-wing-left": {
+      "gap": 0.033
+    },
+    "les-paul-wing-right": {
+      "gap": 0.041
+    },
+    "marceline-back-left": {
+      "gap": 0.035,
+      "matchFraction": 0.43
+    },
+    "marceline-back-right": {
+      "gap": 0.035,
+      "matchFraction": 0.42
+    },
+    "marceline-front-left": {
+      "gap": 0.046,
+      "matchFraction": 0.38
+    },
+    "marceline-front-right": {
+      "gap": 0.042,
+      "matchFraction": 0.32
+    },
+    "marceline-headstock": {
+      "gap": 0.017,
+      "matchFraction": 0.39
+    },
+    "marceline-headstock-cap": {
+      "gap": 0.016
+    },
+    "marceline-hollow-sleeve-lower": {
+      "gap": 0.021
+    },
+    "marceline-hollow-sleeve-upper": {
+      "gap": 0.045
+    },
+    "marceline-hollow-wing-left": {
+      "gap": 0.063
+    },
+    "marceline-hollow-wing-right": {
+      "gap": 0.073
+    },
+    "marceline-sleeve-lower": {
+      "gap": 0.021,
+      "matchFraction": 0.77
+    },
+    "marceline-sleeve-upper": {
+      "gap": 0.045,
+      "matchFraction": 0.0
+    },
+    "marceline-tuner-1": {
+      "gap": 0.031
+    },
+    "marceline-tuner-2": {
+      "gap": 0.03
+    },
+    "marceline-tuner-3": {
+      "gap": 0.029
+    },
+    "marceline-tuner-4": {
+      "gap": 0.028
+    },
+    "marceline-tuner-tab-1": {
+      "gap": 0.148
+    },
+    "marceline-tuner-tab-2": {
+      "gap": 0.11
+    },
+    "marceline-tuner-tab-3": {
+      "gap": 0.147
+    },
+    "marceline-tuner-tab-4": {
+      "gap": 0.112
+    },
+    "marceline-whammy-bar": {
+      "gap": 0.012,
+      "matchFraction": 0.12
+    },
+    "marceline-whammy-bezel": {
+      "gap": 0.03,
+      "matchFraction": 0.55
+    },
+    "marceline-whammy-core": {
+      "gap": 0.013,
+      "matchFraction": 0.4
+    },
+    "marceline-whammy-plate": {
+      "gap": 0.072,
+      "matchFraction": 0.76
+    },
+    "marceline-wing-left": {
+      "gap": 0.034
+    },
+    "marceline-wing-right": {
+      "gap": 0.03
+    },
+    "marceline-x": {
+      "gap": 0.014
+    },
+    "stratocaster-hollow-sleeve-lower": {
+      "gap": 0.026
+    },
+    "stratocaster-hollow-sleeve-upper": {
+      "gap": 0.029
+    },
+    "stratocaster-hollow-wing-left": {
+      "gap": 0.101
+    },
+    "stratocaster-hollow-wing-right": {
+      "gap": 0.086
+    },
+    "stratocaster-mini-back": {
+      "gap": 0.043
+    },
+    "stratocaster-mini-frame": {
+      "gap": 0.034
+    },
+    "stratocaster-mini-front-center": {
+      "gap": 0.098
+    },
+    "stratocaster-mini-front-left": {
+      "gap": 0.038
+    },
+    "stratocaster-mini-front-right": {
+      "gap": 0.043
+    },
+    "stratocaster-mini-hollow-frame": {
+      "gap": 0.063
+    },
+    "warlock-back-left": {
+      "gap": 0.026,
+      "matchFraction": 0.65
+    },
+    "warlock-back-right": {
+      "gap": 0.04,
+      "matchFraction": 0.56
+    },
+    "warlock-front-left": {
+      "gap": 0.034,
+      "matchFraction": 0.56
+    },
+    "warlock-front-right": {
+      "gap": 0.034,
+      "matchFraction": 0.42
+    },
+    "warlock-headstock": {
+      "gap": 0.016,
+      "matchFraction": 0.36
+    },
+    "warlock-headstock-cap": {
+      "gap": 0.018
+    },
+    "warlock-hollow-sleeve-lower": {
+      "gap": 0.023
+    },
+    "warlock-hollow-sleeve-upper": {
+      "gap": 0.033
+    },
+    "warlock-hollow-wing-left": {
+      "gap": 0.086
+    },
+    "warlock-hollow-wing-right": {
+      "gap": 0.076
+    },
+    "warlock-mini-back": {
+      "gap": 0.036
+    },
+    "warlock-mini-frame": {
+      "gap": 0.038
+    },
+    "warlock-mini-front-center": {
+      "gap": 0.055
+    },
+    "warlock-mini-front-left": {
+      "gap": 0.037
+    },
+    "warlock-mini-front-right": {
+      "gap": 0.041
+    },
+    "warlock-mini-hollow-frame": {
+      "gap": 0.06
+    },
+    "warlock-sleeve-lower": {
+      "gap": 0.023,
+      "matchFraction": 0.58
+    },
+    "warlock-sleeve-upper": {
+      "gap": 0.033,
+      "matchFraction": 0.08
+    },
+    "warlock-tuner-1": {
+      "gap": 0.031
+    },
+    "warlock-tuner-2": {
+      "gap": 0.03
+    },
+    "warlock-tuner-3": {
+      "gap": 0.029
+    },
+    "warlock-tuner-4": {
+      "gap": 0.03
+    },
+    "warlock-tuner-5": {
+      "gap": 0.03
+    },
+    "warlock-tuner-6": {
+      "gap": 0.03
+    },
+    "warlock-whammy-bar": {
+      "gap": 0.012,
+      "matchFraction": 0.71
+    },
+    "warlock-whammy-bezel": {
+      "gap": 0.03,
+      "matchFraction": 0.71
+    },
+    "warlock-whammy-core": {
+      "gap": 0.013,
+      "matchFraction": 0.57
+    },
+    "warlock-whammy-plate": {
+      "gap": 0.046,
+      "matchFraction": 0.83
+    },
+    "warlock-wing-left": {
+      "gap": 0.036
+    },
+    "warlock-wing-right": {
+      "gap": 0.034
+    },
+    "xplorer-back-left": {
+      "gap": 0.043,
+      "matchFraction": 0.51
+    },
+    "xplorer-back-right": {
+      "gap": 0.035,
+      "matchFraction": 0.56
+    },
+    "xplorer-front-left": {
+      "gap": 0.04,
+      "matchFraction": 0.4
+    },
+    "xplorer-front-right": {
+      "gap": 0.039,
+      "matchFraction": 0.4
+    },
+    "xplorer-headstock": {
+      "gap": 0.016,
+      "matchFraction": 0.36
+    },
+    "xplorer-headstock-cap": {
+      "gap": 0.015
+    },
+    "xplorer-hollow-sleeve-lower": {
+      "gap": 0.034
+    },
+    "xplorer-hollow-sleeve-upper": {
+      "gap": 0.035
+    },
+    "xplorer-hollow-wing-left": {
+      "gap": 0.099
+    },
+    "xplorer-hollow-wing-right": {
+      "gap": 0.09
+    },
+    "xplorer-mini-back": {
+      "gap": 0.036
+    },
+    "xplorer-mini-frame": {
+      "gap": 0.038
+    },
+    "xplorer-mini-front-center": {
+      "gap": 0.108
+    },
+    "xplorer-mini-front-left": {
+      "gap": 0.039
+    },
+    "xplorer-mini-front-right": {
+      "gap": 0.03
+    },
+    "xplorer-mini-hollow-frame": {
+      "gap": 0.068
+    },
+    "xplorer-sleeve-lower": {
+      "gap": 0.034,
+      "matchFraction": 0.8
+    },
+    "xplorer-sleeve-upper": {
+      "gap": 0.035,
+      "matchFraction": 0.52
+    },
+    "xplorer-tuner-1": {
+      "gap": 0.026
+    },
+    "xplorer-tuner-2": {
+      "gap": 0.028
+    },
+    "xplorer-tuner-3": {
+      "gap": 0.027
+    },
+    "xplorer-tuner-4": {
+      "gap": 0.025
+    },
+    "xplorer-tuner-5": {
+      "gap": 0.027
+    },
+    "xplorer-tuner-6": {
+      "gap": 0.026
+    },
+    "xplorer-whammy-bar": {
+      "gap": 0.012,
+      "matchFraction": 0.03
+    },
+    "xplorer-whammy-bezel": {
+      "gap": 0.03,
+      "matchFraction": 0.29
+    },
+    "xplorer-whammy-core": {
+      "gap": 0.013,
+      "matchFraction": 0.16
+    },
+    "xplorer-whammy-plate": {
+      "gap": 0.074,
+      "matchFraction": 0.54
+    },
+    "xplorer-wing-left": {
+      "gap": 0.042
+    },
+    "xplorer-wing-right": {
+      "gap": 0.031
+    }
+  }
+}

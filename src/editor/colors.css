@@ -1,0 +1,382 @@
+/* Colors, Name and Examples: drawings, states and micro-animations. */
+.editor-swatch-marker {
+  display: none;
+}
+.editor {
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+
+  /* Primary and secondary: a single plate that slides from one to the other. */
+  .editor-options-header .editor-targets {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .editor-targets::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(50% - 3px);
+    border-radius: 10px;
+    background: var(--veil);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    transition: transform 0.28s var(--ease-snap);
+  }
+  .editor-targets[data-base-color="secondary"]::before {
+    transform: translateX(calc(100% + 6px));
+  }
+  .editor-targets .editor-target {
+    position: relative;
+    padding: 0 15px 0 11px;
+  }
+  .editor-targets .editor-target[aria-pressed="true"] {
+    background: none;
+    box-shadow: none;
+  }
+  /* Reserves the width of the bold text, so switching doesn't push the neighbor. */
+  .editor-target > span[data-name]::after {
+    content: attr(data-name);
+    display: block;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 700;
+  }
+  .editor-base-preview {
+    flex: none;
+    width: 30px;
+    height: 36px;
+    overflow: visible;
+    transition: transform 0.18s var(--ease-smooth);
+  }
+  .editor-base-preview [class*="editor-hairline"] {
+    stroke-width: 1.25px;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+  }
+  .editor-base-preview .editor-hairline-wide {
+    stroke-width: 42;
+    vector-effect: none;
+  }
+  .editor-unpainted {
+    opacity: 0.2;
+    transition: opacity 0.18s;
+  }
+  .editor-strum-bar-gap {
+    fill: color-mix(in srgb, var(--ink) 20%, var(--background));
+  }
+  .editor-painted {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    transition: transform 0.18s var(--ease-smooth);
+  }
+  .editor-rising-paint {
+    animation: editor-rising-paint 0.36s var(--ease-smooth) backwards;
+  }
+  /* On hover, what isn't painted recedes and what is painted comes forward. */
+  .editor-target:focus-visible .editor-unpainted {
+    opacity: 0.09;
+  }
+  .editor-target:focus-visible .editor-painted {
+    transform: scale(1.07);
+  }
+  @media (hover: hover) {
+    .editor-target:hover .editor-unpainted {
+      opacity: 0.09;
+    }
+    .editor-target:hover .editor-painted {
+      transform: scale(1.07);
+    }
+  }
+  .editor-target:active .editor-base-preview {
+    transform: scale(0.9);
+    transition-duration: 0.08s;
+  }
+
+  /* A part's color outside the full customization: one of the guitar's two. */
+  .editor-two-colors {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 230px));
+    justify-content: center;
+    gap: 6px;
+  }
+  .editor-two-colors .editor-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 52px;
+    padding: 0 14px 0 8px;
+    text-align: left;
+    line-height: 1.2;
+  }
+  .editor-two-colors i {
+    flex: none;
+    width: 38px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--swatch-color);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 26%, transparent);
+  }
+  .editor-two-colors .editor-cutout {
+    flex: none;
+    width: 36px;
+    height: 36px;
+  }
+  .editor-two-colors small {
+    display: block;
+  }
+
+  /* Palette: the marker is a frame that slides underneath the swatches. */
+  .editor-swatches {
+    position: relative;
+  }
+  .editor-swatch-marker {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(100% / 16);
+    height: 100%;
+    pointer-events: none;
+    transform: translateX(calc(var(--selected-index) * 100%));
+    transition: transform 0.3s var(--ease-smooth);
+  }
+  .editor-swatch-marker[hidden] {
+    visibility: hidden;
+    transition: none;
+  }
+  .editor-swatch-marker::before {
+    content: "";
+    position: absolute;
+    inset: 2px 1px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    background: var(--background);
+  }
+  .editor-swatches .editor-swatch > i {
+    inset: 5px 4px;
+    border-radius: 8px;
+    transition:
+      transform 0.18s var(--ease-smooth),
+      background-color 0.18s;
+  }
+  .editor-swatches .editor-swatch[aria-pressed="true"] > i {
+    inset: 5px 4px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 26%, transparent);
+    transform: scale(0.88);
+    transition: transform 0.3s var(--ease-snap);
+  }
+  .editor-swatches .editor-swatch:not([aria-pressed="true"]):focus-visible > i {
+    transform: scale(1.1);
+  }
+  @media (hover: hover) {
+    .editor-swatches .editor-swatch:hover > i {
+      inset: 5px 4px;
+    }
+    .editor-swatches .editor-swatch:not([aria-pressed="true"]):hover > i {
+      transform: scale(1.1);
+    }
+  }
+  .editor-swatches .editor-swatch:active > i {
+    inset: 5px 4px;
+    border-radius: 8px;
+    transform: scale(0.78);
+    transition-duration: 0.08s;
+  }
+
+  /*
+   * In the Name step each color is a letter: the letter rises a little and the plate slides under
+   * it.
+   */
+  .editor-swatches[data-letters] .editor-swatch[aria-pressed="true"] {
+    background: none;
+    box-shadow: none;
+  }
+  .editor-swatches[data-letters] .editor-swatch-marker::before {
+    inset: 0;
+    border-width: 1.5px;
+    border-radius: 10px;
+    background: var(--veil);
+  }
+  .editor-swatches[data-letters] .editor-cutout {
+    transition: transform 0.18s var(--ease-smooth);
+  }
+  .editor-swatches[data-letters] .editor-swatch:focus-visible .editor-cutout {
+    transform: translateY(-3px);
+  }
+  @media (hover: hover) {
+    .editor-swatches[data-letters] .editor-swatch:hover .editor-cutout {
+      transform: translateY(-3px);
+    }
+  }
+  .editor-swatches[data-letters] .editor-swatch:active .editor-cutout {
+    transform: translateY(1px) scale(0.92);
+    transition-duration: 0.08s;
+  }
+
+  /* The name: the edge is the color itself darkened, so white and yellow stay readable on light. */
+  .editor-letters b {
+    --letter-edge: color-mix(in oklab, var(--letter-color) 48%, #000);
+    color: var(--letter-color);
+    text-shadow:
+      1px 0 var(--letter-edge),
+      -1px 0 var(--letter-edge),
+      0 1px var(--letter-edge),
+      0 -1px var(--letter-edge),
+      0.7px 0.7px var(--letter-edge),
+      -0.7px 0.7px var(--letter-edge),
+      0.7px -0.7px var(--letter-edge),
+      -0.7px -0.7px var(--letter-edge);
+    transform-origin: 50% 80%;
+    animation: editor-settle 0.22s var(--ease-snap);
+    transition:
+      color 0.18s calc(var(--i) * 18ms),
+      text-shadow 0.18s calc(var(--i) * 18ms);
+  }
+  .editor-name-field::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.24s var(--ease-smooth);
+    pointer-events: none;
+  }
+  .editor-name-field:focus-within::after {
+    transform: none;
+  }
+
+  /* Examples */
+  .editor-example .editor-thumbnail {
+    width: 100%;
+    overflow: visible;
+    transition: transform 0.2s var(--ease-smooth);
+  }
+  .editor-example .editor-minor {
+    display: none;
+  }
+  .editor-example:focus-visible .editor-thumbnail {
+    transform: rotate(-7deg) scale(1.05);
+  }
+  @media (hover: hover) {
+    .editor-example:hover .editor-thumbnail {
+      transform: rotate(-7deg) scale(1.05);
+    }
+  }
+  .editor-example:active .editor-thumbnail {
+    transform: scale(0.94);
+    transition-duration: 0.08s;
+  }
+  /* Chosen: the five frets press down in sequence, once. */
+  .editor-example[data-applied] .editor-mini-fret {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: editor-strum 0.26s var(--ease-smooth) backwards;
+  }
+  .editor-example > .editor-randomize-preview {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+  }
+  .editor-randomize-preview .editor-thumbnail :is(path, rect) {
+    transition: fill 0.26s;
+  }
+  .editor-randomize-preview i {
+    position: absolute;
+    bottom: -3px;
+    right: 20%;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--ink-inverse);
+    transition: rotate 0.36s var(--ease-snap);
+  }
+  .editor-randomize-preview .editor-icon {
+    width: 13px;
+    height: 13px;
+    stroke-width: 2.2;
+  }
+
+  /* Fifteen in one row; on phones they stay in two rows of eight. */
+  .editor-swatches.editor-swatches {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    .editor-swatch-marker {
+      width: calc(100% / 15);
+    }
+  }
+
+  @media (max-width: 899px),
+    (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-swatches.editor-swatches {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .editor-swatches .editor-swatch-marker.editor-swatch-marker {
+      width: 12.5%;
+      height: 50%;
+      transform: translate(calc(var(--selected-column) * 100%), calc(var(--selected-row) * 100%));
+    }
+    .editor-options-header .editor-targets {
+      width: max-content;
+      margin-inline: auto;
+    }
+  }
+}
+/* Without 3D, the thumbnail is the full-screen guitar. */
+.editor .editor-no-3d .editor-thumbnail {
+  max-height: none;
+}
+.editor-no-3d .editor-thumbnail .editor-hairline {
+  stroke-width: 12;
+}
+
+@keyframes editor-rising-paint {
+  from {
+    transform: translateY(440px);
+  }
+}
+@keyframes editor-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-0.28em) scale(1.12);
+  }
+}
+@keyframes editor-strum {
+  45% {
+    transform: scale(0.62);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor .editor-swatch:not([aria-pressed="true"]) > i,
+  .editor
+    :is(.editor-base-preview, .editor-painted, .editor-example .editor-thumbnail, .editor-cutout) {
+    transform: none !important;
+  }
+  .editor .editor-randomize-preview i {
+    rotate: none !important;
+  }
+}
+
+/* Many examples: on a wide screen the tray opens up, and each label still fits on its lines. */
+@media (min-width: 961px) and (min-height: 521px) {
+  .editor .editor-tray:has(.editor-examples > :nth-child(8)) {
+    width: min(1080px, 100% - 32px);
+  }
+}
+/* On phones, two rows that scroll sideways. */
+@media (max-width: 899px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .editor .editor-examples {
+    grid-auto-flow: column;
+    grid-template: repeat(2, minmax(0, 1fr)) / none;
+    grid-auto-columns: calc((100% - 8px) / 3);
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+}

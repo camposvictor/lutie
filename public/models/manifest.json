@@ -1,0 +1,3093 @@
+{
+  "version": 1,
+  "modelSets": {
+    "base": {
+      "file": "base.glb",
+      "bytes": 508860,
+      "triangles": 58687,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -19,
+          -89.48,
+          -29.89
+        ],
+        "max": [
+          19.06,
+          446.49,
+          13.7
+        ]
+      },
+      "meshes": [
+        {
+          "name": "neck-front-frets",
+          "group": "neckFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "neck-front-extension",
+          "group": "neckFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "neck-front-strum",
+          "group": "controlPlate",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "neck-back-frets",
+          "group": "neckBack",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "neck-back-extension",
+          "group": "neckBack",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "neck-back-strum",
+          "group": "neckBack",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "switch-plate",
+          "group": "neckBack",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "battery-plate",
+          "group": "neckBack",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "flat-plate-extension",
+          "group": "neckBack",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "flat-plate-frets",
+          "group": "neckBack",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "flat-cap",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            -1,
+            0
+          ],
+          "bedNormal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "bottom-cap",
+          "group": "bottomCap",
+          "printAxis": [
+            0,
+            1,
+            0
+          ],
+          "bedNormal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "name": "joystick-bezel",
+          "group": "joystickBezel",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "joystick",
+          "group": "controls",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "strum-bar-bezel",
+          "group": "strumBarBezel",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "strum-bar",
+          "group": "strumBar",
+          "printAxis": [
+            0,
+            1,
+            0
+          ],
+          "bedNormal": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "name": "button-bezel",
+          "group": "buttonBezel",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "upper-button",
+          "group": "controls",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "lower-button",
+          "group": "controls",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "fret-0",
+          "group": "frets",
+          "fret": 0,
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "fret-1",
+          "group": "frets",
+          "fret": 1,
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "fret-2",
+          "group": "frets",
+          "fret": 2,
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "fret-3",
+          "group": "frets",
+          "fret": 3,
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "fret-4",
+          "group": "frets",
+          "fret": 4,
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "body-stratocaster": {
+      "file": "body-stratocaster.glb",
+      "bytes": 201164,
+      "triangles": 22921,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -102.31,
+          -140,
+          -37.03
+        ],
+        "max": [
+          98.67,
+          144.56,
+          -5.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "body-front-left",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "body-front-right",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "body-back-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "body-back-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "headstock-stratocaster": {
+      "file": "headstock-stratocaster.glb",
+      "bytes": 140192,
+      "triangles": 15139,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -31.31,
+          438.74,
+          -29.89
+        ],
+        "max": [
+          39.58,
+          580.76,
+          5.6
+        ]
+      },
+      "meshes": [
+        {
+          "name": "headstock",
+          "group": "headstockFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "headstock-cap",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            -1,
+            0
+          ],
+          "bedNormal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "tuner-1",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "tuner-2",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "tuner-3",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "tuner-4",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "tuner-5",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "tuner-6",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "whammy": {
+      "file": "whammy.glb",
+      "bytes": 35576,
+      "triangles": 2965,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          36.01,
+          -103.53,
+          -31.84
+        ],
+        "max": [
+          67.5,
+          -22.59,
+          16.01
+        ]
+      },
+      "meshes": [
+        {
+          "name": "whammy-bezel",
+          "group": "whammyBezel",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "whammy-bar",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "whammy-core",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "no-whammy": {
+      "file": "no-whammy.glb",
+      "bytes": 10404,
+      "triangles": 993,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          36.01,
+          -103.52,
+          -15.03
+        ],
+        "max": [
+          67.5,
+          -50.76,
+          -3.53
+        ]
+      },
+      "meshes": [
+        {
+          "name": "whammy-plate",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "body-xplorer": {
+      "file": "body-xplorer.glb",
+      "bytes": 163012,
+      "triangles": 17987,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -133.59,
+          -169.08,
+          -37.03
+        ],
+        "max": [
+          98.79,
+          140.76,
+          -5.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "xplorer-front-left",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-front-right",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-back-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "xplorer-back-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "xplorer-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "xplorer-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "xplorer-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "xplorer-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "headstock-xplorer": {
+      "file": "headstock-xplorer.glb",
+      "bytes": 141692,
+      "triangles": 15592,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -36.5,
+          438.74,
+          -29.89
+        ],
+        "max": [
+          63.26,
+          565.33,
+          5.6
+        ]
+      },
+      "meshes": [
+        {
+          "name": "xplorer-headstock",
+          "group": "headstockFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-headstock-cap",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            -1,
+            0
+          ],
+          "bedNormal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "xplorer-tuner-1",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-tuner-2",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-tuner-3",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-tuner-4",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-tuner-5",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-tuner-6",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "body-les-paul": {
+      "file": "body-les-paul.glb",
+      "bytes": 211700,
+      "triangles": 24407,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -102.66,
+          -134.49,
+          -37.03
+        ],
+        "max": [
+          102.46,
+          125.59,
+          -5.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "les-paul-front-left",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-front-right",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-back-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "les-paul-back-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "les-paul-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "les-paul-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "les-paul-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "les-paul-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "headstock-les-paul": {
+      "file": "headstock-les-paul.glb",
+      "bytes": 139492,
+      "triangles": 14154,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -37.59,
+          438.74,
+          -29.89
+        ],
+        "max": [
+          37.59,
+          561.49,
+          5.6
+        ]
+      },
+      "meshes": [
+        {
+          "name": "les-paul-headstock",
+          "group": "headstockFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-headstock-cap",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            -1,
+            0
+          ],
+          "bedNormal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "les-paul-tuner-1",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-tuner-2",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-tuner-3",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-tuner-4",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-tuner-5",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-tuner-6",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "body-warlock": {
+      "file": "body-warlock.glb",
+      "bytes": 229304,
+      "triangles": 27483,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -99.99,
+          -186.79,
+          -37.03
+        ],
+        "max": [
+          105.94,
+          118.06,
+          -5.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "warlock-front-left",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-front-right",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-back-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "warlock-back-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "warlock-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "warlock-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "warlock-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "warlock-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "headstock-warlock": {
+      "file": "headstock-warlock.glb",
+      "bytes": 112908,
+      "triangles": 15238,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -33.79,
+          438.74,
+          -29.89
+        ],
+        "max": [
+          33.79,
+          569.58,
+          5.6
+        ]
+      },
+      "meshes": [
+        {
+          "name": "warlock-headstock",
+          "group": "headstockFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-headstock-cap",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            -1,
+            0
+          ],
+          "bedNormal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "warlock-tuner-1",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-tuner-2",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-tuner-3",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-tuner-4",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-tuner-5",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-tuner-6",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "body-marceline": {
+      "file": "body-marceline.glb",
+      "bytes": 218340,
+      "triangles": 25137,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -147.01,
+          -142.01,
+          -37.03
+        ],
+        "max": [
+          147,
+          58.04,
+          -5.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "marceline-front-left",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-front-right",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-back-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "marceline-back-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "marceline-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "marceline-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "marceline-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "marceline-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "headstock-marceline": {
+      "file": "headstock-marceline.glb",
+      "bytes": 193828,
+      "triangles": 22227,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -59.65,
+          438.74,
+          -29.89
+        ],
+        "max": [
+          59.66,
+          561.49,
+          5.6
+        ]
+      },
+      "meshes": [
+        {
+          "name": "marceline-headstock",
+          "group": "headstockFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-headstock-cap",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            -1,
+            0
+          ],
+          "bedNormal": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "name": "marceline-tuner-1",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-tuner-2",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-tuner-3",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-tuner-4",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-x",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-tuner-tab-1",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-tuner-tab-2",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-tuner-tab-3",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-tuner-tab-4",
+          "group": "tuners",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "whammy-xplorer": {
+      "file": "whammy-xplorer.glb",
+      "bytes": 35140,
+      "triangles": 2926,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          35.02,
+          -101.54,
+          -31.84
+        ],
+        "max": [
+          66.5,
+          -20.6,
+          16.01
+        ]
+      },
+      "meshes": [
+        {
+          "name": "xplorer-whammy-bezel",
+          "group": "whammyBezel",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-whammy-bar",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "xplorer-whammy-core",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "no-whammy-xplorer": {
+      "file": "no-whammy-xplorer.glb",
+      "bytes": 9584,
+      "triangles": 873,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          35.01,
+          -101.53,
+          -15.03
+        ],
+        "max": [
+          66.5,
+          -48.76,
+          -3.53
+        ]
+      },
+      "meshes": [
+        {
+          "name": "xplorer-whammy-plate",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "whammy-les-paul": {
+      "file": "whammy-les-paul.glb",
+      "bytes": 37164,
+      "triangles": 3162,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          36.01,
+          -103.78,
+          -31.84
+        ],
+        "max": [
+          67.5,
+          -22.84,
+          16.01
+        ]
+      },
+      "meshes": [
+        {
+          "name": "les-paul-whammy-bezel",
+          "group": "whammyBezel",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-whammy-bar",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "les-paul-whammy-core",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "no-whammy-les-paul": {
+      "file": "no-whammy-les-paul.glb",
+      "bytes": 10448,
+      "triangles": 1049,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          36.01,
+          -103.77,
+          -15.03
+        ],
+        "max": [
+          67.5,
+          -51.01,
+          -3.53
+        ]
+      },
+      "meshes": [
+        {
+          "name": "les-paul-whammy-plate",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "whammy-warlock": {
+      "file": "whammy-warlock.glb",
+      "bytes": 34368,
+      "triangles": 2873,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          36.11,
+          -103.91,
+          -31.84
+        ],
+        "max": [
+          67.59,
+          -22.97,
+          16.01
+        ]
+      },
+      "meshes": [
+        {
+          "name": "warlock-whammy-bezel",
+          "group": "whammyBezel",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-whammy-bar",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "warlock-whammy-core",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "no-whammy-warlock": {
+      "file": "no-whammy-warlock.glb",
+      "bytes": 10060,
+      "triangles": 953,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          36.1,
+          -103.9,
+          -15.03
+        ],
+        "max": [
+          67.58,
+          -51.14,
+          -3.53
+        ]
+      },
+      "meshes": [
+        {
+          "name": "warlock-whammy-plate",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "whammy-marceline": {
+      "file": "whammy-marceline.glb",
+      "bytes": 36932,
+      "triangles": 3114,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          36.01,
+          -100.68,
+          -32.59
+        ],
+        "max": [
+          67.5,
+          -19.74,
+          16.01
+        ]
+      },
+      "meshes": [
+        {
+          "name": "marceline-whammy-bezel",
+          "group": "whammyBezel",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "marceline-whammy-bar",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "marceline-whammy-core",
+          "group": "controls",
+          "printAxis": [
+            -1,
+            0,
+            0
+          ],
+          "bedNormal": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "no-whammy-marceline": {
+      "file": "no-whammy-marceline.glb",
+      "bytes": 10348,
+      "triangles": 1023,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          36.01,
+          -100.67,
+          -15.03
+        ],
+        "max": [
+          67.49,
+          -47.9,
+          -3.53
+        ]
+      },
+      "meshes": [
+        {
+          "name": "marceline-whammy-plate",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "body-stratocaster-hollow": {
+      "file": "body-stratocaster-hollow.glb",
+      "bytes": 136808,
+      "triangles": 16288,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -102.31,
+          -140,
+          -34.03
+        ],
+        "max": [
+          98.67,
+          144.56,
+          -8.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "stratocaster-hollow-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "stratocaster-hollow-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "stratocaster-hollow-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "stratocaster-hollow-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-xplorer-hollow": {
+      "file": "body-xplorer-hollow.glb",
+      "bytes": 116128,
+      "triangles": 13437,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -133.59,
+          -169.08,
+          -34.03
+        ],
+        "max": [
+          98.79,
+          140.76,
+          -8.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "xplorer-hollow-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "xplorer-hollow-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "xplorer-hollow-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "xplorer-hollow-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-les-paul-hollow": {
+      "file": "body-les-paul-hollow.glb",
+      "bytes": 143912,
+      "triangles": 16954,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -102.66,
+          -134.49,
+          -34.03
+        ],
+        "max": [
+          102.46,
+          125.59,
+          -8.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "les-paul-hollow-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "les-paul-hollow-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "les-paul-hollow-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "les-paul-hollow-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-warlock-hollow": {
+      "file": "body-warlock-hollow.glb",
+      "bytes": 162276,
+      "triangles": 20319,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -99.99,
+          -186.79,
+          -34.03
+        ],
+        "max": [
+          105.94,
+          118.06,
+          -8.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "warlock-hollow-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "warlock-hollow-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "warlock-hollow-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "warlock-hollow-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-marceline-hollow": {
+      "file": "body-marceline-hollow.glb",
+      "bytes": 162268,
+      "triangles": 19804,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -147.01,
+          -142.01,
+          -34.03
+        ],
+        "max": [
+          147,
+          58.04,
+          -8.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "marceline-hollow-wing-left",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "marceline-hollow-wing-right",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "marceline-hollow-sleeve-upper",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "marceline-hollow-sleeve-lower",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-stratocaster-mini": {
+      "file": "body-stratocaster-mini.glb",
+      "bytes": 125208,
+      "triangles": 14733,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -76.68,
+          -102.53,
+          -37.03
+        ],
+        "max": [
+          74.08,
+          114.3,
+          -5.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "stratocaster-mini-front-left",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "stratocaster-mini-front-right",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "stratocaster-mini-front-center",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "stratocaster-mini-back",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "stratocaster-mini-frame",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-xplorer-mini": {
+      "file": "body-xplorer-mini.glb",
+      "bytes": 101692,
+      "triangles": 11808,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -105.96,
+          -134.76,
+          -37.03
+        ],
+        "max": [
+          75.87,
+          102.29,
+          -5.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "xplorer-mini-front-left",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-mini-front-right",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-mini-front-center",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "xplorer-mini-back",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "xplorer-mini-frame",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-les-paul-mini": {
+      "file": "body-les-paul-mini.glb",
+      "bytes": 127744,
+      "triangles": 15075,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -82.69,
+          -103.32,
+          -37.03
+        ],
+        "max": [
+          78.42,
+          109.22,
+          -5.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "les-paul-mini-front-left",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-mini-front-right",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-mini-front-center",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "les-paul-mini-back",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "les-paul-mini-frame",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-warlock-mini": {
+      "file": "body-warlock-mini.glb",
+      "bytes": 153460,
+      "triangles": 19000,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -74.81,
+          -139.77,
+          -37.03
+        ],
+        "max": [
+          79.64,
+          84.7,
+          -5.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "warlock-mini-front-left",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-mini-front-right",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-mini-front-center",
+          "group": "bodyFront",
+          "printAxis": [
+            0,
+            0,
+            -1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "warlock-mini-back",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "name": "warlock-mini-frame",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-stratocaster-mini-hollow": {
+      "file": "body-stratocaster-mini-hollow.glb",
+      "bytes": 93732,
+      "triangles": 11759,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -76.68,
+          -102.53,
+          -34.03
+        ],
+        "max": [
+          74.08,
+          114.3,
+          -8.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "stratocaster-mini-hollow-frame",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-xplorer-mini-hollow": {
+      "file": "body-xplorer-mini-hollow.glb",
+      "bytes": 81640,
+      "triangles": 10384,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -105.96,
+          -134.76,
+          -34.03
+        ],
+        "max": [
+          75.87,
+          102.29,
+          -8.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "xplorer-mini-hollow-frame",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-les-paul-mini-hollow": {
+      "file": "body-les-paul-mini-hollow.glb",
+      "bytes": 93448,
+      "triangles": 11776,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -82.69,
+          -103.32,
+          -34.03
+        ],
+        "max": [
+          78.42,
+          109.22,
+          -8.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "les-paul-mini-hollow-frame",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    },
+    "body-warlock-mini-hollow": {
+      "file": "body-warlock-mini-hollow.glb",
+      "bytes": 112120,
+      "triangles": 14721,
+      "approximate": false,
+      "bounds": {
+        "min": [
+          -74.81,
+          -139.77,
+          -34.03
+        ],
+        "max": [
+          79.64,
+          84.7,
+          -8.03
+        ]
+      },
+      "meshes": [
+        {
+          "name": "warlock-mini-hollow-frame",
+          "group": "bodyOutline",
+          "printAxis": [
+            0,
+            0,
+            1
+          ],
+          "bedNormal": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ]
+    }
+  },
+  "engravedNameArea": {
+    "center": [
+      0,
+      169.05,
+      0.11
+    ],
+    "length": 173.7,
+    "width": 30
+  }
+}

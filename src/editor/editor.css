@@ -1,0 +1,915 @@
+@font-face {
+  font-family: "Editor Sans";
+  src: url("/fonts/editor/editor-sans-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+.editor {
+  --ink: #f3f4f6;
+  --ink-muted: #c3c7cd;
+  --ink-inverse: #17191c;
+  --background: #141518;
+  /* Interface veil over the background: darkens in the dark theme, lightens in the light one. */
+  --veil: rgb(10 11 13 / 0.46);
+  --opaque-panel: rgb(20 21 24 / 0.92);
+  --hairline: #a4a9b1;
+  --radius: 12px;
+  --side-padding: 28px;
+  /* Screen notch and gesture bar: only phones have them. */
+  --safe-top: 0px;
+  --safe-right: 0px;
+  --safe-bottom: 0px;
+  --safe-left: 0px;
+  /* Which hairlines of the drawings are visible; they swap on light surfaces. */
+  --hairline-on-dark: var(--hairline);
+  --hairline-on-light: none;
+  --ease-smooth: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1.5);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--ink);
+  color-scheme: dark;
+  font:
+    500 15px/1.35 "Editor Sans",
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+/*
+ * Light background: the text darkens. Only while building; the show and the summary are always
+ * dark.
+ */
+.editor[data-theme="light"][data-moment="building"] {
+  --ink: #17191c;
+  --ink-muted: #33373d;
+  --ink-inverse: #f6f7f8;
+  --background: #e9eaeb;
+  --veil: rgb(255 255 255 / 0.46);
+  --opaque-panel: rgb(240 241 242 / 0.94);
+  --hairline: #6d727a;
+  --hairline-on-dark: none;
+  --hairline-on-light: var(--hairline);
+  color-scheme: light;
+}
+.editor *,
+.editor *::before,
+.editor *::after {
+  box-sizing: border-box;
+}
+:where(.editor) :where(h1, h2, p, ul, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+.editor ul {
+  list-style: none;
+}
+:where(.editor) :where(button, input) {
+  font: inherit;
+  color: inherit;
+}
+:where(.editor) :where(button) {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.editor :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.editor h2:focus {
+  outline: none;
+}
+.editor-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.editor-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/*
+ * Stage: while building, the background is drawn in the scene; the one behind the canvas is for the
+ * finale.
+ */
+.editor-stage,
+.editor-background,
+.editor-spotlight,
+.editor-light,
+.editor-canvas {
+  position: absolute;
+  inset: 0;
+}
+.editor-stage {
+  isolation: isolate;
+}
+.editor-background {
+  overflow: hidden;
+  background: #17181a;
+}
+.editor[data-theme="light"][data-moment="building"] .editor-background {
+  background: #c9cacc;
+}
+
+/* The giant name behind the guitar only exists in the show and the summary. */
+.editor-stage-screen {
+  position: absolute;
+  inset: 74px 0 270px;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.5s ease;
+}
+.editor-stage-screen span {
+  white-space: nowrap;
+  font-weight: 750;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  padding: 0.12em 0.045em 0.2em 0;
+  margin-block: -0.12em -0.2em;
+  color: rgb(255 255 255 / 0.2);
+}
+.editor[data-moment="building"] .editor-stage-screen,
+.editor[data-light-mood="off"][data-moment] .editor-stage-screen {
+  opacity: 0;
+}
+@keyframes editor-appear {
+  from {
+    opacity: 0;
+  }
+}
+.editor-canvas {
+  transition: filter 0.45s ease-out;
+}
+.editor-canvas[data-light-mood="off"] {
+  filter: brightness(0);
+  transition-duration: 0.4s;
+}
+.editor-canvas[data-light-mood="backlight"] {
+  filter: brightness(0.06);
+  transition-duration: 0.16s;
+}
+/* The filter covers the whole background: when the shape changes, just a slight flicker. */
+.editor-canvas[data-light-mood="half"] {
+  filter: brightness(0.84);
+  transition-duration: 0.09s;
+}
+.editor-canvas canvas {
+  cursor: grab;
+}
+.editor-canvas canvas:active {
+  cursor: grabbing;
+}
+.editor-loading,
+.editor-failure,
+.editor-no-3d {
+  position: absolute;
+  inset: 76px 20px var(--toolbar-height, 210px);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.editor-failure {
+  inset: auto 0 calc(var(--toolbar-height, 210px) + 10px);
+}
+.editor-no-3d .editor-thumbnail {
+  width: min(80vw, 760px);
+  max-height: none;
+}
+
+/* Top */
+.editor-top-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 76px;
+  padding: 0 var(--side-padding);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  pointer-events: none;
+}
+.editor-top-bar > * {
+  pointer-events: auto;
+}
+.editor-top-bar h1 {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+.editor-tools {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+.editor-button,
+.editor-icon-button {
+  min-height: 44px;
+  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background 0.15s,
+    transform 0.12s;
+}
+.editor .editor-button {
+  padding: 0 14px;
+}
+.editor-icon-button {
+  width: 44px;
+}
+:is(.editor-button, .editor-icon-button):is(
+  :active,
+  [aria-expanded="true"],
+  [aria-pressed="true"]
+) {
+  background: var(--veil);
+}
+/* On touch, hover would stick after the finger lifts. */
+@media (hover: hover) {
+  :is(.editor-button, .editor-icon-button):hover {
+    background: var(--veil);
+  }
+}
+:is(.editor-button, .editor-icon-button):active {
+  transform: scale(0.96);
+}
+.editor-icon-button[aria-disabled="true"] {
+  cursor: default;
+  background: none;
+}
+.editor-icon-button[aria-disabled="true"] .editor-icon {
+  opacity: 0.45;
+}
+.editor-price {
+  text-align: right;
+  line-height: 1.2;
+}
+.editor-price strong {
+  display: block;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  animation: editor-number 0.35s var(--ease-smooth);
+}
+.editor-price span {
+  font-size: 13px;
+}
+@keyframes editor-number {
+  from {
+    transform: translateY(9px);
+    opacity: 0;
+  }
+}
+/* Bone over a light stage: the dark edge and wall draw the button. */
+.editor-top-bar > .key.editor-primary-button {
+  --edge: #55534d;
+  --wall: #6b6860;
+  --foot: #3a3833;
+}
+
+/* Title: in the free area above the guitar body, never behind it. */
+.editor-title {
+  position: absolute;
+  top: 88px;
+  left: var(--side-padding);
+  width: 44vw;
+  pointer-events: none;
+}
+.editor-title h2,
+.editor-name-field {
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  margin: 0 0 8px -0.04em;
+}
+.editor-title h2 {
+  width: max-content;
+  max-width: 100%;
+  animation: editor-swap 0.16s var(--ease-smooth);
+}
+.editor-title [data-size="long"] {
+  font-size: 40px;
+}
+.editor-title p {
+  max-width: 58ch;
+  font-size: 16px;
+}
+.editor-title b {
+  font-weight: 700;
+}
+@keyframes editor-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.editor-name-field {
+  position: relative;
+  width: min(440px, 100%);
+  letter-spacing: 0;
+  font-kerning: none;
+  font-stretch: 90%;
+  pointer-events: auto;
+}
+.editor-name-field[data-size] {
+  height: 62px;
+  line-height: 62px;
+}
+.editor-title .editor-name-field[data-size="medium"] {
+  font-size: 40px;
+}
+.editor-title .editor-name-field[data-size="long"] {
+  font-size: 32px;
+}
+.editor-letters {
+  position: absolute;
+  inset: 0;
+  white-space: pre;
+  pointer-events: none;
+  z-index: 1;
+}
+.editor-letters b {
+  display: inline-block;
+  font-weight: inherit;
+  white-space: pre;
+  animation: editor-drop 0.18s var(--ease-spring);
+}
+@keyframes editor-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.35em) rotate(-9deg) scale(1.25);
+  }
+}
+.editor .editor-name-field input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  border-radius: 0;
+  background: none;
+  color: transparent;
+  caret-color: var(--ink);
+  letter-spacing: 0;
+  outline: none;
+}
+.editor-name-field input::selection {
+  background: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.editor-name-field input::placeholder {
+  color: color-mix(in srgb, var(--ink) 66%, transparent);
+}
+
+/* Cutouts: the drawing of the part */
+.editor-cutout {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  overflow: visible;
+  transition: transform 0.16s var(--ease-spring);
+}
+.editor-letter {
+  font-size: 66px;
+  font-weight: 850;
+  font-stretch: 110%;
+  text-anchor: middle;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.editor-hairline {
+  stroke: var(--hairline);
+}
+.editor-hairline-on-dark {
+  stroke: var(--hairline-on-dark);
+}
+.editor-hairline-on-light {
+  stroke: var(--hairline-on-light);
+}
+/* Outline of the current part: no rule shows it. */
+.editor-ring,
+.editor-gap {
+  visibility: hidden;
+  stroke-linejoin: round;
+}
+.editor-ring {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.editor-gap {
+  fill: var(--background);
+  stroke: var(--background);
+}
+.editor-empty {
+  stroke: currentColor;
+  stroke-dasharray: 15 11;
+}
+.editor-letter.editor-empty {
+  stroke-dasharray: 4 4;
+}
+.editor-whammy {
+  transform-box: fill-box;
+  transform-origin: 50% 82%;
+  transition: transform 0.16s var(--ease-spring);
+}
+.editor-live-fret {
+  transition: transform 0.12s var(--ease-spring);
+  transition-delay: calc(var(--i) * 14ms);
+}
+@media (hover: hover) {
+  .editor button:hover > .editor-cutout {
+    transform: var(--gesture, scale(1.06));
+  }
+  .editor button:hover .editor-whammy {
+    transform: rotate(-17deg);
+  }
+}
+/* Under the finger the part presses in, the whammy rocks and the frets go down one by one. */
+.editor button:active > .editor-cutout {
+  transform: scale(var(--press-scale, 0.9));
+  transition-duration: 0.05s;
+}
+.editor button:active .editor-whammy {
+  transform: rotate(-24deg);
+}
+.editor button:active .editor-live-fret {
+  transform: translateY(5px);
+}
+
+/* Bottom bar: structure only. Appearance and measurements are in toolbar.css. */
+.editor-tray {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  animation: editor-rise 0.18s var(--ease-smooth);
+}
+@keyframes editor-rise {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+.editor-option small {
+  display: block;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.editor-row,
+.editor-fret-modes,
+.editor-examples {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.editor-model,
+.editor-example {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.editor-example span {
+  display: grid;
+}
+.editor-thumbnail {
+  width: 92%;
+}
+
+/* What is being painted and how to go back */
+.editor-target,
+.editor-open-part,
+.editor-back-to-parts {
+  display: flex;
+  align-items: center;
+}
+.editor-open-part .editor-cutout {
+  order: 1;
+}
+.editor-back-to-parts {
+  background: var(--veil);
+}
+.editor-back-to-parts .editor-icon {
+  transition: transform 0.16s var(--ease-spring);
+}
+@media (hover: hover) {
+  .editor-back-to-parts:hover .editor-icon {
+    transform: translateX(-4px);
+  }
+}
+.editor-custom-color-notice {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.editor .editor-link-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.editor-link-button i {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1.5px var(--hairline);
+}
+
+.editor-swatches {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+}
+.editor-swatch {
+  position: relative;
+  display: block;
+  min-width: 0;
+  cursor: pointer;
+}
+.editor-swatch > i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: var(--swatch-color, var(--veil));
+}
+.editor-swatches[data-letters] .editor-swatch {
+  display: grid;
+  align-items: center;
+}
+.editor-swatch:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+/* The disassembled guitar */
+.editor-part-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.editor-part-list + .editor-custom-color-notice {
+  justify-content: center;
+}
+.editor-part {
+  position: relative;
+  min-width: 0;
+  min-height: 44px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+/* A dot marks a part that doesn't follow the two main colors. */
+.editor-part[data-custom-color] > span::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 5px 2px 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Steps */
+.editor-steps {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.editor-step {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+}
+
+.editor-credits {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+.editor > .editor-credits {
+  position: absolute;
+  left: var(--side-padding);
+  bottom: 16px;
+  width: 260px;
+}
+.editor-credits a {
+  color: inherit;
+}
+
+/* From the back the diagonal is mirrored, and so is the free corner. */
+.editor[data-back-view] .editor-title {
+  left: auto;
+  right: var(--side-padding);
+  text-align: right;
+}
+.editor[data-back-view] .editor-title > * {
+  margin-left: auto;
+}
+
+/*
+ * When zoomed in, the whole guitar passes behind the interface. The interface is what adapts: each
+ * group gets its own plate, and the title shrinks.
+ */
+.editor[data-covers]
+  :is(
+    .editor-top-bar h1,
+    .editor-tools,
+    .editor-price,
+    .editor-tray,
+    .editor-title,
+    .editor-credits
+  ):not(.editor-summary *) {
+  background: var(--cover-plate, var(--opaque-panel));
+  border-radius: 6px;
+  box-shadow: 0 0 0 7px var(--cover-plate, var(--opaque-panel));
+}
+.editor[data-covers] .editor-title {
+  width: auto;
+  max-width: 44vw;
+}
+.editor[data-covers] .editor-title h2[data-size] {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.editor[data-covers] .editor-title p {
+  font-size: 13px;
+}
+
+/* Notices */
+.editor-notices {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 5;
+}
+.editor-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 18px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  animation: editor-rise 0.3s var(--ease-smooth);
+}
+.editor .editor-close {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.editor-dialog {
+  width: min(440px, calc(100vw - 32px));
+  border: 0;
+  border-radius: 18px;
+  padding: 24px;
+  background: var(--ink);
+  color: var(--ink-inverse);
+}
+.editor-dialog textarea {
+  width: 100%;
+  margin: 12px 0;
+  font: inherit;
+}
+.editor-dialog .editor-text-button {
+  min-height: 44px;
+  font-weight: 700;
+}
+.editor-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+/* Desktop with a short screen */
+@media (max-height: 799px) and (min-width: 961px),
+  (max-height: 799px) and (min-width: 900px) and (min-height: 521px) {
+  .editor-top-bar {
+    height: 62px;
+  }
+  .editor-title {
+    top: 68px;
+  }
+  .editor-title :is(h2, .editor-name-field)[data-size] {
+    font-size: 38px;
+  }
+  .editor-name-field[data-size] {
+    height: 50px;
+    line-height: 50px;
+  }
+  .editor-title p {
+    font-size: 15px;
+  }
+}
+@media (max-width: 1340px) {
+  .editor > .editor-credits {
+    width: 215px;
+  }
+}
+@media (max-width: 1260px) and (min-width: 900px) {
+  .editor > .editor-credits {
+    display: none;
+  }
+  .editor-part {
+    font-stretch: 88%;
+  }
+}
+
+/* On desktop, the pair is part of the row of tools. */
+.editor-history {
+  display: contents;
+}
+/* The drawing shown while loading is only for phones. */
+.editor-loading .editor-thumbnail {
+  display: none;
+}
+
+/* Phone */
+@media (max-width: 899px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .editor {
+    --side-padding: 12px;
+  }
+  /*
+   * As tall as the screen, so the tools can anchor to the bottom; only the buttons receive touches.
+   */
+  .editor-top-bar {
+    height: 100%;
+    padding-top: 8px;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .editor-top-bar h1 {
+    line-height: 44px;
+  }
+  .editor-brand {
+    margin-right: auto;
+  }
+  .editor-price strong {
+    font-size: 20px;
+  }
+  /* One row between the guitar and the options: nothing sits on top of the scene. */
+  .editor-tools {
+    position: absolute;
+    bottom: calc(var(--toolbar-height) - var(--tools-offset, 38px));
+    left: 8px;
+    right: 8px;
+    margin: 0;
+    gap: 0;
+  }
+  .editor .editor-tools > .editor-button {
+    padding: 0 9px;
+  }
+  .editor-flip {
+    margin-right: auto;
+  }
+  .editor-stage-screen {
+    top: 108px;
+    bottom: 292px;
+  }
+  .editor-title {
+    top: 62px;
+    left: 14px;
+    width: calc(100vw - 28px);
+  }
+  .editor-title :is(h2, .editor-name-field)[data-size] {
+    font-size: 28px;
+    margin-bottom: 4px;
+  }
+  .editor-title p {
+    font-size: 13px;
+    line-height: 1.3;
+    max-width: 25ch;
+  }
+  .editor .editor-name-field[data-size] {
+    width: 60vw;
+    height: 46px;
+    line-height: 46px;
+  }
+  .editor .editor-name-field[data-size="medium"] {
+    font-size: 23px;
+  }
+  .editor .editor-name-field[data-size="long"] {
+    font-size: 18px;
+  }
+  .editor-tray {
+    flex-direction: column;
+  }
+  .editor-row,
+  .editor-examples {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  .editor-examples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .editor-swatches {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .editor-swatches + .editor-custom-color-notice,
+  .editor-options-header > .editor-custom-color-notice {
+    order: 1;
+    justify-content: center;
+    font-size: 13px;
+    gap: 8px;
+  }
+  .editor-part-list {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  .editor-part-list + .editor-custom-color-notice {
+    font-size: 13px;
+  }
+  .editor-part {
+    font-stretch: 88%;
+  }
+  .editor[data-covers] .editor-title {
+    max-width: 60vw;
+  }
+  .editor-notices {
+    top: 64px;
+    width: max-content;
+    max-width: calc(100% - 24px);
+  }
+}
+
+/* Phone in landscape: guitar on the left, controls on the right */
+@media (min-width: 480px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .editor-top-bar {
+    padding-top: 5px;
+  }
+  .editor-tools {
+    position: static;
+    display: flex;
+    margin-right: auto;
+    order: 1;
+  }
+  .editor-brand {
+    margin-right: 0;
+  }
+  :is(.editor-price, .editor-top-bar > .editor-primary-button) {
+    order: 2;
+  }
+  .editor-title {
+    top: 54px;
+    width: 46vw;
+  }
+  .editor-title p {
+    display: none;
+  }
+  .editor .editor-name-field[data-size] {
+    width: 31vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor,
+  .editor *,
+  .editor *::before,
+  .editor *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .editor
+    :is(button, .editor-option):is(:hover, :active)
+    :is(.editor-cutout, .editor-whammy, .editor-live-fret) {
+    transform: none;
+  }
+}

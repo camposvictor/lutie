@@ -1,0 +1,477 @@
+/*
+ * Phone, portrait and landscape. Comes last. Nothing here applies to desktop. Same breakpoints as
+ * NARROW_QUERY and LANDSCAPE_QUERY in Editor.tsx.
+ */
+@media (max-width: 899px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  /* Camera notch and gesture bar. Editor.tsx reads this padding to frame the guitar. */
+  .editor {
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /*
+   * Two fingers zoom the guitar, never the page: if the page is zoomed by accident, the guitar
+   * fills the screen and there is nowhere to touch to undo it. In the summary, which is text, the
+   * page does zoom.
+   */
+  .editor[data-moment="building"] {
+    touch-action: pan-x pan-y;
+  }
+  /* Loading: the guitar's drawing in its place, until the real one lights up over it. */
+  .editor .editor-loading {
+    top: calc(136px + var(--safe-top));
+    gap: 10px;
+    .editor-thumbnail {
+      display: block;
+      width: min(50vw, 220px);
+      max-height: 70px;
+    }
+  }
+  /* The scene only appears with the guitar lit: it used to cover everything in black meanwhile. */
+  .editor .editor-canvas {
+    transition: opacity 0.3s ease-out;
+  }
+  .editor[data-act="editing"] .editor-canvas[data-light-mood="off"] {
+    filter: none;
+    opacity: 0;
+  }
+
+  /*
+   * Undo and redo: in the corner the guitar's diagonal leaves free, and only when there is something
+   * to undo. From the back the diagonal is mirrored, and so are they.
+   */
+  .editor-history {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 2px);
+    display: flex;
+    border-radius: var(--radius);
+    &:not(:has([aria-disabled="false"])) {
+      visibility: hidden;
+    }
+  }
+  .editor[data-back-view] .editor-history {
+    right: auto;
+    left: 0;
+  }
+  .editor[data-covers] .editor-history[data-covered] {
+    background: var(--opaque-panel);
+  }
+  .editor-summary {
+    overscroll-behavior: contain;
+  }
+  /* Long-pressing an option doesn't select its text. */
+  .editor :is(button, .editor-swatch, .editor-top-bar, .editor-steps, .editor-title h2) {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  /* Below 16px, iPhone zooms the page on focus. */
+  .editor-dialog textarea {
+    font-size: 16px;
+  }
+
+  .editor > .editor-top-bar {
+    padding: calc(8px + var(--safe-top)) calc(var(--side-padding) + var(--safe-right)) 0
+      calc(var(--side-padding) + var(--safe-left));
+  }
+  .editor-price span {
+    white-space: nowrap;
+  }
+  /* When the device's text size is increased, the brand gives way, not the finish button. */
+  .editor > .editor-top-bar > :is(.editor-price, .editor-primary-button) {
+    flex: none;
+  }
+  .editor > .editor-top-bar > .editor-brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    > span {
+      max-width: 100%;
+    }
+  }
+  .editor > .editor-title {
+    top: calc(62px + var(--safe-top));
+    left: calc(14px + var(--safe-left));
+  }
+  .editor > .editor-notices {
+    top: calc(64px + var(--safe-top));
+  }
+  .editor .editor-close {
+    flex: none;
+  }
+
+  .editor {
+    .editor-tray,
+    .editor-tray:has(.editor-part-list) {
+      bottom: calc(74px + var(--safe-bottom));
+    }
+    .editor-steps {
+      bottom: calc(6px + var(--safe-bottom));
+    }
+    /* "Headstock" has to fit in a fifth of the width, or a sixth with the parts. */
+    .editor-step {
+      font-stretch: 88%;
+    }
+    /* The line that appears below the palette must not move it out from under the finger. */
+    .editor-tray:has(> .editor-swatches:not([data-letters])) {
+      justify-content: flex-start;
+    }
+
+    /*
+     * Fifteen parts: three full rows of five. With the name there are sixteen, and it goes back to
+     * six columns.
+     */
+    .editor-part-list:not(:has(> :nth-child(16))) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    /*
+     * The custom-color dot stays next to the drawing, without pushing the label onto another line.
+     */
+    .editor-part[data-custom-color] > span::before {
+      position: absolute;
+      top: 5px;
+      left: calc(50% + 20px);
+      margin: 0;
+    }
+
+    /*
+     * Dark letters are already readable on the light backdrop: the outline only made them thicker.
+     */
+    &[data-theme="light"] .editor-letters[data-dark] b {
+      text-shadow: none;
+    }
+
+    /*
+     * When zoomed in, the guitar passes behind the options: a single sheet, edge to edge, instead
+     * of one plate per group.
+     */
+    --cover-plate: transparent;
+    &[data-covers] .editor-top-bar {
+      /* Keeps the sheet between the guitar and the buttons. */
+      isolation: isolate;
+    }
+    &[data-covers]:has(:is(.editor-tools, .editor-tray, .editor-steps)[data-covered])
+      .editor-top-bar::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: auto 0 0;
+      height: calc(var(--toolbar-height) + 8px);
+      border-radius: 18px 18px 0 0;
+      background: var(--opaque-panel);
+    }
+    &[data-covers] .editor-steps {
+      background: var(--veil);
+    }
+    /* Only pinch-zooming takes the guitar behind the title. */
+    &[data-covers][data-free-camera] .editor-top-bar::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 0 auto;
+      height: calc(60px + var(--safe-top));
+      background: var(--opaque-panel);
+    }
+    &[data-covers][data-free-camera] .editor-title {
+      --cover-plate: var(--opaque-panel);
+      top: calc(72px + var(--safe-top));
+    }
+    &[data-covers]:not([data-free-camera]) .editor-title {
+      width: calc(100vw - 28px);
+      max-width: none;
+      h2[data-size] {
+        max-width: none;
+        white-space: nowrap;
+        font-size: 28px;
+        letter-spacing: -0.045em;
+        margin: 0 0 4px -0.04em;
+      }
+    }
+
+    /* Keyboard open on a short screen: only the name and the guitar it appears on remain. */
+    &[data-typing] :is(.editor-tray, .editor-steps, .editor-tools) {
+      display: none;
+    }
+  }
+}
+
+/*
+ * Phone with a very short screen: the supporting text would land on the guitar. In the Name step it
+ * counts the letters, so it stays.
+ */
+@media (max-width: 899px) and (max-height: 600px) {
+  .editor-title:not(:has(.editor-name-field)) p {
+    display: none;
+  }
+}
+
+/* Narrow phone */
+@media (max-width: 379px) {
+  .editor > .editor-top-bar {
+    gap: 8px;
+  }
+  .editor-price span {
+    font-size: 12px;
+  }
+  .editor {
+    .editor-row .editor-model > span {
+      font-stretch: 84%;
+    }
+    .editor-step {
+      font-stretch: 78%;
+    }
+    .editor-fret-modes .editor-model {
+      font-stretch: 78%;
+    }
+  }
+}
+@media (max-width: 349px) {
+  .editor {
+    --side-padding: 8px;
+  }
+  .editor-top-bar .editor-brand > span {
+    width: 84px;
+  }
+  .editor {
+    .editor-steps {
+      left: 2px;
+      right: 2px;
+      padding-inline: 1px;
+    }
+    .editor-step {
+      font-size: 12px;
+    }
+    .editor-tools > .editor-button {
+      padding: 0 6px;
+      gap: 6px;
+    }
+    .editor-tools > .editor-theme-picker {
+      padding: 0 5px;
+      gap: 5px;
+    }
+    .editor-fret-modes .editor-model {
+      gap: 5px;
+    }
+    .editor-fret-modes .editor-fret-drawing {
+      width: 40px;
+    }
+    .editor-part > span {
+      font-size: 11.5px;
+      letter-spacing: -0.02em;
+    }
+  }
+}
+
+/* Very short screen in portrait: the toolbar shrinks 40 px (TINY_SAVING, in Editor.tsx). */
+@media (max-width: 899px) and (max-height: 500px) and (orientation: portrait) {
+  .editor {
+    .editor-steps {
+      bottom: calc(3px + var(--safe-bottom));
+      height: 54px;
+    }
+    .editor-tray,
+    .editor-tray:has(.editor-part-list) {
+      bottom: calc(62px + var(--safe-bottom));
+      height: 158px;
+    }
+    &[data-part-list-open] .editor-tray:has(.editor-part-list) {
+      height: 206px;
+    }
+    .editor-row {
+      height: 154px;
+    }
+    .editor-row .editor-model .editor-cutout {
+      height: 48px;
+    }
+    .editor-examples {
+      height: 154px;
+    }
+    .editor-part-list .editor-part > .editor-cutout {
+      height: 29px;
+    }
+    .editor-part-list:has(+ .editor-custom-color-notice) .editor-part > .editor-cutout {
+      height: 20px;
+    }
+    .editor-swatches[data-letters] {
+      height: 100px;
+    }
+    .editor-fret-panel {
+      height: 62px;
+    }
+    .editor-fret-panel .editor-swatches {
+      height: 62px;
+    }
+    .editor-loading .editor-thumbnail {
+      display: none;
+    }
+    .editor-title:has(.editor-name-field) p {
+      max-width: none;
+      white-space: nowrap;
+    }
+    /* The list already marks the chosen body; the title stays for screen readers. */
+    .editor-title:has(.editor-sizes) h2 {
+      position: absolute;
+      clip-path: inset(50%);
+    }
+    .editor-title .editor-sizes {
+      margin-top: 0;
+    }
+  }
+}
+
+/* Landscape: guitar on the left, everything else on the right. */
+@media (min-width: 480px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .editor > .editor-top-bar {
+    padding-top: calc(5px + var(--safe-top));
+  }
+  .editor > .editor-title {
+    top: calc(54px + var(--safe-top));
+  }
+  /* From the back the headstock goes left, and the title to the right of the guitar's half. */
+  .editor[data-back-view] > .editor-title {
+    right: calc(100% - var(--split-x) + 14px);
+    left: auto;
+  }
+  .editor > .editor-top-bar .editor-history {
+    position: fixed;
+    right: calc(100% - var(--split-x) + 8px);
+    bottom: calc(8px + var(--safe-bottom));
+  }
+  .editor[data-back-view] > .editor-top-bar .editor-history {
+    right: auto;
+    left: calc(8px + var(--safe-left));
+  }
+  .editor .editor-loading {
+    top: calc(170px + var(--safe-top));
+    right: calc(100% - var(--split-x) + 8px);
+    bottom: 20px;
+  }
+  .editor {
+    --split-x: 51%;
+    .editor-tray.editor-tray,
+    .editor-tray:has(.editor-part-list),
+    &[data-part-list-open] .editor-tray:has(.editor-part-list) {
+      left: var(--split-x);
+      right: calc(8px + var(--safe-right));
+      bottom: calc(68px + var(--safe-bottom));
+      height: calc(100% - 124px - var(--safe-top) - var(--safe-bottom));
+    }
+    .editor-steps {
+      left: var(--split-x);
+      right: calc(6px + var(--safe-right));
+    }
+    .editor-step {
+      font-stretch: 90%;
+    }
+    .editor-fret-modes .editor-model {
+      gap: 6px;
+    }
+    .editor-fret-modes .editor-fret-drawing {
+      width: 44px;
+    }
+    /* Three rows of parts plus the notice, in 196px. */
+    .editor-part-list:has(+ .editor-custom-color-notice) .editor-part {
+      padding-top: 2px;
+      gap: 2px;
+      line-height: 1.1;
+      > .editor-cutout {
+        height: 18px;
+      }
+    }
+    &[data-covers] .editor-top-bar::before {
+      left: calc(var(--split-x) - 8px);
+      height: calc(
+        min(100% - 124px - var(--safe-top) - var(--safe-bottom), 236px) + 76px + var(--safe-bottom)
+      );
+      border-radius: 18px 0 0;
+    }
+  }
+}
+/* Small landscape: name-only tools (icon only up to 640 px) and more width for the options. */
+@media (min-width: 480px) and (max-width: 740px) and (max-height: 520px) and (orientation: landscape) {
+  .editor > .editor-top-bar {
+    gap: 8px;
+  }
+  .editor-tools > :is(.editor-button, .editor-theme-picker) > .editor-icon {
+    display: none;
+  }
+  .editor .editor-name-field[data-size] {
+    width: 25vw;
+  }
+  .editor .editor-title h2[data-size][data-size] {
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  .editor .editor-tools > :is(.editor-button, .editor-theme-picker) {
+    min-width: 44px;
+    padding: 0 7px;
+  }
+  .editor {
+    --split-x: 43%;
+    .editor-step {
+      font-stretch: 84%;
+    }
+    .editor-row .editor-model > span,
+    .editor-fret-modes .editor-model {
+      font-stretch: 80%;
+    }
+  }
+}
+@media (min-width: 480px) and (max-width: 640px) and (max-height: 520px) and (orientation: landscape) {
+  .editor-tools > :is(.editor-button, .editor-theme-picker) {
+    justify-content: center;
+    > .editor-icon {
+      display: block;
+    }
+    > :is(.editor-label, .editor-theme-label) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+/* Landscape and extremely short: options tighten, and what does not fit scrolls in the tray. */
+@media (min-width: 480px) and (max-width: 960px) and (max-height: 310px) and (orientation: landscape) {
+  .editor .editor-loading .editor-thumbnail {
+    display: none;
+  }
+  .editor {
+    .editor-fret-modes .editor-model {
+      gap: 5px;
+    }
+    .editor-fret-modes .editor-fret-drawing {
+      width: 36px;
+    }
+    .editor-row {
+      height: 100%;
+    }
+    .editor-row .editor-model .editor-cutout {
+      height: 40px;
+    }
+    .editor-part-list {
+      grid-auto-rows: 54px;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+    }
+    .editor-tray[data-step="frets"] {
+      justify-content: flex-start;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+    }
+    .editor-fret-panel {
+      height: 56px;
+    }
+  }
+}
+/* Logo, price and the finish button on the same line. */
+@media (max-width: 479px) {
+  .editor-top-bar > .editor-primary-button > .face {
+    padding: 0 10px;
+  }
+}

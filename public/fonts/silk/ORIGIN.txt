@@ -1,0 +1,8 @@
+silk-poster-black-latin.woff2 ("Silk Poster")
+
+Modified version of Londrina Solid Black 1.002, by Marcelo Magalhães (Tipos Pereira):
+https://github.com/marcelommp/Londrina-Typeface
+
+Changes: reduced to 198 Latin glyphs, converted to WOFF2 and renamed, because "Londrina Solid" is a
+Reserved Font Name and the license does not allow modified versions to use it. The outlines are
+unchanged. Same license as the original: OFL-LondrinaSolid.txt.

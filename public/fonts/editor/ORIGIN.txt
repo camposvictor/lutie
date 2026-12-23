@@ -1,0 +1,8 @@
+editor-sans-latin.woff2 ("Editor Sans")
+
+Modified version of Mona Sans 2.000, by the Mona Sans Project Authors:
+https://github.com/github/mona-sans
+
+Changes: reduced to Latin glyphs, converted to WOFF2 and renamed, because "Mona" is a Reserved Font
+Name and the license does not allow modified versions to use it. The outlines are unchanged. Same
+license as the original: OFL-MonaSans.txt.

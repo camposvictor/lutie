@@ -1,0 +1,26 @@
+# Read by Cloudflare, not published as a file.
+# For paths with no Cache-Control below, Cloudflare sends "public, max-age=0, must-revalidate" with an
+# ETag: just what index.html, the manifest and the models need, since they change together and have
+# no hash in their names.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: noindex, nofollow
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), clipboard-write=(self), web-share=(self)
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/icon.svg
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# Cloudflare only compresses the types on its list, and model/gltf-binary is not there. The app reads
+# the bytes and ignores the type; this is the list's generic binary type.
+/models/*.glb
+  ! Content-Type
+  Content-Type: application/x-protobuf

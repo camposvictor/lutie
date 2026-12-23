@@ -1,0 +1,376 @@
+/* Body, Headstock and Parts: drawings, states and micro-animations. */
+/*
+ * Guitar or cavaquinho, solid or hollow. On wide screens it sits beside the body list; on the
+ * others, where the list takes the full width, below the title.
+ */
+.editor-tray .editor-body-kind {
+  position: absolute;
+  right: calc(100% + 14px);
+  bottom: 4px;
+}
+@media (min-width: 1180px) {
+  .editor-title .editor-body-kind {
+    display: none;
+  }
+}
+@media (max-width: 1179px) {
+  .editor-tray .editor-body-kind {
+    display: none;
+  }
+}
+.editor-body-kind {
+  display: grid;
+  gap: 8px;
+  width: max-content;
+  margin-top: 12px;
+  pointer-events: auto;
+}
+.editor-sizes {
+  display: flex;
+  gap: 4px;
+}
+/* No room for the drawing: beside the list, or before reaching the guitar's headstock. */
+@media (max-width: 899px), (min-width: 1180px) and (max-width: 1399px) {
+  .editor-sizes svg {
+    display: none;
+  }
+}
+/* Short screen in portrait: names only, to fit between the title and the body. */
+@media (max-width: 899px) and (max-height: 700px) and (orientation: portrait) {
+  .editor .editor-sizes small {
+    display: none;
+  }
+}
+/* The same body, drawn with and without the front. */
+.editor-fills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.editor .editor-fill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 4px 12px 4px 8px;
+  text-align: left;
+}
+.editor-fill b {
+  display: block;
+  font-weight: inherit;
+}
+.editor-fill b::first-letter {
+  text-transform: uppercase;
+}
+.editor-fill small {
+  font-size: 13px;
+  font-weight: 450;
+}
+.editor .editor-fill .editor-cutout {
+  flex: none;
+  width: 36px;
+  height: 48px;
+}
+/* Beside the list, in a window with little room to spare. */
+@media (min-width: 1180px) and (max-width: 1399px) {
+  .editor .editor-fill {
+    gap: 5px;
+    padding: 4px 7px 4px 4px;
+  }
+  .editor .editor-fill .editor-cutout {
+    width: 26px;
+  }
+}
+.editor-sizes .editor-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 12px;
+  font-size: 14px;
+  text-align: left;
+}
+.editor-sizes small {
+  font-size: 13px;
+  font-weight: 450;
+  white-space: nowrap;
+}
+.editor-sizes svg {
+  width: 34px;
+  height: 12px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.editor .editor-flip-guitar {
+  padding-inline: 20px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  align-self: center;
+  margin: auto;
+}
+@media (max-width: 899px) {
+  .editor-body-kind {
+    margin-top: 8px;
+    gap: 2px;
+  }
+  .editor .editor-fill {
+    min-height: 48px;
+    padding: 3px 10px 3px 6px;
+  }
+  .editor .editor-fill .editor-cutout {
+    width: 30px;
+    height: 42px;
+  }
+  .editor-sizes .editor-option {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 899px) and (max-height: 700px) and (orientation: portrait) {
+  .editor-title:has(.editor-body-kind) p {
+    display: none;
+  }
+}
+/* Short phone, upright or on its side: "Vazado" stops before the neck. */
+@media (max-width: 960px) and (max-height: 700px) {
+  .editor .editor-fill {
+    gap: 4px;
+    padding: 3px 7px 3px 3px;
+    font-stretch: 88%;
+  }
+  .editor .editor-fill .editor-cutout {
+    width: 25px;
+  }
+}
+/* Very short phone: a single line of names, above the guitar. */
+@media (max-width: 899px) and (max-height: 600px) and (orientation: portrait) {
+  .editor-title .editor-body-kind {
+    display: flex;
+  }
+  .editor .editor-body-kind .editor-option {
+    min-height: 36px;
+    padding: 0 6px;
+    font-size: 12.5px;
+    font-stretch: 84%;
+  }
+  .editor-fills {
+    gap: 0;
+  }
+  .editor .editor-fill :is(.editor-cutout, small) {
+    display: none;
+  }
+}
+/* Tall phone: a narrow column, which even an upright guitar in the middle leaves free. */
+@media (max-width: 899px) and (min-height: 701px) {
+  .editor-title:has(.editor-body-kind) p {
+    max-width: 136px;
+  }
+  .editor-title .editor-body-kind {
+    gap: 0;
+  }
+  .editor-sizes {
+    flex-direction: column;
+    gap: 0;
+  }
+  .editor-fills {
+    grid-template-columns: none;
+    gap: 0;
+  }
+}
+.editor-neighbor {
+  fill: currentColor;
+  opacity: 0.2;
+}
+
+.editor {
+  /* The drawing grows inside the same card. */
+  .editor-row .editor-model {
+    gap: 5px;
+    padding-block: 6px;
+  }
+  .editor-row .editor-model .editor-cutout {
+    height: 68px;
+  }
+  .editor-part-list .editor-part > .editor-cutout {
+    height: 46px;
+  }
+  .editor-part-list:has(+ .editor-custom-color-notice) .editor-part > .editor-cutout {
+    height: 36px;
+  }
+  .editor-open-part .editor-cutout {
+    width: 64px;
+    height: 44px;
+  }
+
+  /* Color applied to the part. */
+  :is(.editor-row, .editor-part-list, .editor-open-part) .editor-cutout path {
+    transition:
+      fill 0.24s ease-out,
+      stroke 0.24s ease-out;
+  }
+
+  @media (max-height: 799px) and (min-width: 961px),
+    (max-height: 799px) and (min-width: 900px) and (min-height: 521px) {
+    .editor-row .editor-model .editor-cutout {
+      height: 61px;
+    }
+    .editor-part-list .editor-part > .editor-cutout {
+      height: 44px;
+    }
+  }
+  @media (max-width: 899px),
+    (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-row .editor-model {
+      gap: 4px;
+      padding-block: 4px;
+    }
+    .editor-row .editor-model .editor-cutout {
+      height: 57px;
+    }
+    .editor-part-list .editor-part > .editor-cutout {
+      height: 38px;
+    }
+    .editor-part-list:has(+ .editor-custom-color-notice) .editor-part > .editor-cutout {
+      height: 27px;
+    }
+  }
+  @media (min-width: 480px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-part-list .editor-part > .editor-cutout {
+      height: 24px;
+    }
+  }
+
+  /* The hovered part, here or in 3D, stays fully opaque; the others recede. */
+  .editor-part-list:has(.editor-part:is([data-hovered], :focus-visible))
+    .editor-part:not([data-hovered], :focus-visible)
+    > .editor-cutout {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editor {
+    .editor-whammy,
+    .editor-joint,
+    .editor-cap {
+      transform-box: fill-box;
+      transition: transform 0.2s var(--ease-smooth);
+    }
+    /* Rotates on its axis, inside the bezel. */
+    .editor-model .editor-cutout .editor-whammy {
+      transform-origin: 50% 84%;
+      transform: rotate(8deg);
+    }
+    .editor-part-list .editor-part > .editor-cutout {
+      transition:
+        transform 0.2s var(--ease-smooth),
+        opacity 0.2s ease-out;
+    }
+
+    /*
+     * Body: the guitar lifts off its rest. Headstock and cap: come loose from the neck.
+     */
+    .editor-bodies {
+      --gesture: translateY(-3px) scale(1.03);
+    }
+    .editor-headstocks {
+      --gesture: none;
+    }
+    .editor-part-list .editor-part:is([data-hovered], :focus-visible) > .editor-cutout {
+      transform: translateY(-2px) scale(1.14);
+    }
+    .editor-bodies .editor-model:focus-visible > .editor-cutout {
+      transform: var(--gesture);
+    }
+    .editor-headstocks .editor-model:focus-visible {
+      .editor-joint {
+        transform: translateY(-9px);
+      }
+      .editor-cap {
+        transform: translateY(-8px);
+      }
+      .editor-whammy {
+        transform: rotate(-14deg);
+      }
+    }
+    @media (hover: hover) {
+      .editor-headstocks .editor-model:hover {
+        .editor-joint {
+          transform: translateY(-9px);
+        }
+        .editor-cap {
+          transform: translateY(-8px);
+        }
+        .editor-whammy {
+          transform: rotate(-14deg);
+        }
+      }
+    }
+    .editor-model:active :is(.editor-joint, .editor-cap) {
+      transform: none;
+      transition-duration: 0.09s;
+    }
+
+    /* On choosing, once. No final keyframe: it ends in whatever state the button is in. */
+    .editor-bodies [data-recent] > .editor-cutout {
+      animation: model-settle 0.36s var(--ease-smooth);
+    }
+    .editor-headstocks [data-recent] .editor-joint {
+      animation: model-snap 0.34s;
+    }
+    [data-recent] .editor-cap {
+      animation: model-close 0.34s;
+    }
+
+    /* Between the list and the open part only the drawing travels; the rest appears around it. */
+    .editor-tray:has(.editor-open-part, [data-returned]) {
+      animation: none;
+    }
+    .editor-options-header:has(.editor-open-part) + .editor-swatches,
+    .editor-open-part .editor-back-to-parts,
+    [data-returned] .editor-part > span {
+      animation: editor-appear 0.2s ease-out;
+    }
+  }
+}
+@keyframes model-settle {
+  0% {
+    transform: translateY(-9px) rotate(-4deg) scale(1.08);
+  }
+  55% {
+    transform: translateY(1.5px) rotate(0.8deg) scale(0.98);
+  }
+}
+@keyframes model-snap {
+  0% {
+    transform: translateY(-26px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  55% {
+    transform: translateY(2px);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes model-close {
+  0% {
+    transform: translateY(-34px);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  30% {
+    opacity: 1;
+  }
+  60% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  78% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: none;
+  }
+}

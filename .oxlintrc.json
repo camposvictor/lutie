@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "unicorn", "oxc", "import"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/refs": "warn",
+    "react/static-components": "warn",
+    "import/no-cycle": "error"
+  },
+  "overrides": [
+    {
+      // React Compiler rules. The scene mutates three.js objects on purpose and the compiler is off.
+      "files": ["src/scene/**"],
+      "rules": { "react/immutability": "off", "react/use-memo": "off" }
+    }
+  ]
+}

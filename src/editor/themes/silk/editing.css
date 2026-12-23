@@ -1,0 +1,429 @@
+/*
+ * Editing in Silk. Stage, sizes and places are those of the Original: only ink, borders and lettering
+ * change here. The repeated attribute beats the Original's rules without rewriting them.
+ */
+.editor[data-visual="silk"][data-visual][data-visual] {
+  --ink: var(--silk-ink);
+  --ink-muted: var(--silk-ink-muted);
+  --ink-inverse: var(--silk-cream);
+  --hairline: #2b2d31;
+  --hairline-on-dark: none;
+  --hairline-on-light: var(--hairline);
+  --radius: var(--silk-corner);
+  --cover-plate: transparent;
+
+  /* Flat ink with cream lettering: the current step and the summary. */
+  :is(.editor-step[aria-current], .editor-summary) {
+    --hairline: #b8b3a9;
+    --hairline-on-dark: var(--hairline);
+    --hairline-on-light: none;
+    color: var(--silk-cream);
+  }
+  .editor-summary {
+    --ink: var(--silk-cream);
+    --ink-muted: var(--silk-cream-muted);
+    --ink-inverse: var(--silk-ink);
+    --background: var(--silk-ink);
+    --veil: rgb(244 238 225 / 0.14);
+    color-scheme: dark;
+  }
+
+  /* Top */
+  .editor-price strong {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  /* Disabled: struck through, besides faded. */
+  .editor-icon-button[aria-disabled="true"] {
+    background: linear-gradient(
+        to top right,
+        transparent 48.5%,
+        currentColor 48.5% 51.5%,
+        transparent 51.5%
+      )
+      center / 22px 22px no-repeat;
+    opacity: 0.45;
+  }
+  .editor-icon-button[aria-disabled="true"] .editor-icon {
+    opacity: 1;
+  }
+  :is(.editor-button, .editor-theme-picker select) {
+    font-family: var(--silk-poster-font);
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+  }
+  .editor-examples-toggle[aria-expanded="true"] {
+    border: 0 solid;
+    border-image: var(--plate-black) var(--silk-plate);
+    background: none;
+    color: var(--silk-cream);
+  }
+
+  /* Keys (actions.css): two plates off register; pressing lines them up. */
+  .key {
+    padding: 0 2px 3px 0;
+    transform: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--silk-cream);
+  }
+  .key::before,
+  .key::after,
+  .key > .face::before,
+  .key > .face::after {
+    content: none;
+  }
+  .key > .face {
+    min-height: 58px;
+    border: 0 solid;
+    border-image: var(--plate-black) var(--silk-plate);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+    font-family: var(--silk-poster-font);
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+  }
+  .key.small > .face {
+    min-height: 44px;
+    font-size: 19px;
+  }
+  .key:is(:active, [aria-disabled="true"]) > .face {
+    border-image-source: var(--plate-black-pressed);
+    padding-top: 4px;
+  }
+  .key.primary {
+    color: var(--silk-ink);
+  }
+  .key.primary > .face {
+    border-image-source: var(--plate-cream);
+  }
+  .key.primary:is(:active, [aria-disabled="true"]) > .face {
+    border-image-source: var(--plate-cream-pressed);
+  }
+  @media (hover: hover) {
+    .key:hover:not(:active, [aria-disabled="true"]) > .face {
+      border-image-source: var(--plate-black-hover);
+      padding-bottom: 2px;
+    }
+    .key.primary:hover:not(:active, [aria-disabled="true"]) > .face {
+      border-image-source: var(--plate-cream-hover);
+    }
+  }
+
+  /* Title: poster lettering, with the ink off register. */
+  .editor-title h2 {
+    margin-left: 0;
+    font-family: var(--silk-poster-font);
+    font-weight: 900;
+    font-stretch: 100%;
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+    text-shadow: 0.032em 0.04em 0 var(--silk-accent);
+    /* The narrow lettering grows in place: nothing below it moves. */
+    scale: 1.16;
+    transform-origin: 0 90%;
+  }
+  &[data-back-view] .editor-title h2 {
+    margin-left: auto;
+    transform-origin: 100% 90%;
+  }
+  &[data-covers] .editor-title h2[data-size] {
+    font-size: 28px;
+    letter-spacing: 0.012em;
+    scale: 1;
+  }
+  .editor-name-field input {
+    border-bottom: 3px solid var(--ink);
+  }
+
+  /* Options: the chosen one is the cream plate with the check stamp, always in the top right corner. */
+  .editor-option {
+    position: relative;
+    border-radius: 0;
+  }
+  :is(
+    .editor-option[aria-pressed="true"],
+    .editor-swatches[data-letters] .editor-swatch[aria-pressed="true"]
+  ) {
+    border: 0 solid;
+    border-image: var(--plate-cream) var(--silk-plate);
+    background: none;
+    box-shadow: none;
+  }
+  .editor-option[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 18px;
+    height: 18px;
+    background: var(--check-stamp) center / 100% no-repeat;
+  }
+  /* Room for the stamp is reserved: choosing does not push the text. */
+  .editor-sizes .editor-option {
+    padding-right: 32px;
+  }
+  .editor-targets .editor-target {
+    padding-right: 32px;
+  }
+  .editor-targets::before {
+    border: 0 solid;
+    border-image: var(--plate-cream) var(--silk-plate);
+    background: none;
+    box-shadow: none;
+  }
+  .editor-targets .editor-target[aria-pressed="true"] {
+    border-image: none;
+  }
+  :is(.editor-part, .editor-fret-panel, .editor-fret-switch) {
+    border-radius: 0;
+  }
+  :is(.editor-back-to-parts, .editor-flip-guitar) {
+    border: 0 solid;
+    border-image: var(--plate-black) var(--silk-plate);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--silk-cream);
+    font-family: var(--silk-poster-font);
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+  }
+
+  .editor-fret-panel {
+    background: none;
+  }
+  .editor-fret-switch i,
+  .editor-fret-switch i::after {
+    border-radius: 0;
+  }
+  .editor-fret-switch[aria-checked="true"] i::after {
+    background: var(--silk-accent);
+  }
+
+  /* Swatches: flat color with a hairline that holds even the black one. */
+  .editor-swatches .editor-swatch > i {
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1.5px rgb(18 18 20 / 0.55);
+  }
+  .editor-swatch-marker::before {
+    border-width: 2.5px;
+    border-radius: 5px;
+  }
+  .editor-swatches[data-letters] .editor-swatch-marker::before {
+    border-width: var(--silk-border);
+    border-radius: var(--silk-corner);
+  }
+  .editor-color-wheel b {
+    border-radius: 2px;
+  }
+
+  /* Labels: poster lettering. Prices and captions keep the text font. */
+  :is(.editor-step, .editor-part) > span,
+  .editor-model > span,
+  .editor-example > span:last-child,
+  .editor-target > span,
+  .editor-sizes .editor-option > span,
+  .editor-fill b {
+    font-family: var(--silk-poster-font);
+    font-size: 17px;
+    font-stretch: 100%;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.012em;
+    text-transform: uppercase;
+  }
+  .editor-part > span {
+    font-size: 15px;
+  }
+  .editor-option small {
+    font-family: "Editor Sans", sans-serif;
+    font-stretch: 100%;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* Steps: the current one is the same plate, in black. */
+  .editor-steps {
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .editor-step > span {
+    font-size: 18px;
+  }
+  .step-marker {
+    border: 0 solid;
+    border-image: var(--plate-black) var(--silk-plate);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /* The guitar went behind: a sheet of paper, only on the group it covers (useCoverage.ts). */
+  &[data-covers] .editor-steps {
+    background: none;
+  }
+  &[data-covers] [data-covered] {
+    border: 0 solid;
+    border-image: var(--plate-paper) 22 fill / 22px / 13px;
+  }
+  &[data-covers] :is(.editor-theme-picker, .editor-steps)[data-covered] {
+    border-image-outset: 6px;
+  }
+
+  /* Notices */
+  .editor-notice {
+    border: 0 solid;
+    border-image: var(--plate-black) var(--silk-plate);
+    border-radius: 0;
+    background: none;
+    color: var(--silk-cream);
+    box-shadow: none;
+  }
+  .editor-notice .editor-close:focus-visible {
+    outline-color: var(--silk-cream);
+    outline-offset: -4px;
+  }
+  .editor-dialog {
+    border-radius: 0;
+    background: var(--silk-cream);
+    color: var(--silk-ink);
+  }
+
+  @media (min-width: 961px), (min-width: 900px) and (min-height: 521px) {
+    .editor-tray {
+      translate: -50% -8px;
+    }
+    /* The stamps widen these options: closer to the list, they keep off the edge of the screen. */
+    .editor-tray .editor-body-kind {
+      right: calc(100% - 6px);
+    }
+  }
+  @media (max-width: 899px),
+    (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .key.editor-primary-button > .face {
+      padding: 0 10px;
+      font-size: 18px;
+    }
+    .editor-model > span {
+      font-size: 16px;
+    }
+    .editor-step > span {
+      font-size: 15px;
+    }
+    .editor-steps:has(> .editor-step:nth-of-type(6)) .editor-step > span {
+      font-size: 12.5px;
+      letter-spacing: 0;
+    }
+    .editor-theme-label {
+      font-family: var(--silk-poster-font);
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.012em;
+      text-transform: uppercase;
+    }
+    .editor-loading > span {
+      font-family: var(--silk-poster-font);
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 0.012em;
+      text-transform: uppercase;
+    }
+    /* Tools, options and steps share a single sheet that bleeds off the edge. */
+    &[data-covers] {
+      .editor-top-bar:is(::before, ::after) {
+        content: none;
+      }
+      &:has(:is(.editor-tools, .editor-tray, .editor-steps)[data-covered]) .editor-top-bar::before {
+        content: "";
+        right: -4px;
+        left: -4px;
+        border: 0 solid;
+        border-image: var(--plate-paper) var(--silk-plate);
+        border-radius: 0;
+        background: none;
+      }
+      :is(.editor-tools, .editor-tray, .editor-steps)[data-covered] {
+        border-image: none;
+      }
+      /* As wide as the text: its sheet does not cross the screen. */
+      &:not([data-free-camera]) .editor-title {
+        width: fit-content;
+      }
+    }
+  }
+  @media (min-width: 480px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-title h2 {
+      scale: 1;
+      white-space: nowrap;
+    }
+    &[data-covers] {
+      .editor-tools[data-covered] {
+        border-image: var(--plate-paper) 22 fill / 22px / 6px;
+      }
+      &:not(:has(:is(.editor-tray, .editor-steps)[data-covered])) .editor-top-bar::before {
+        content: none;
+      }
+      .editor-top-bar::before {
+        right: -4px;
+        left: calc(var(--split-x) - 8px);
+      }
+    }
+  }
+  @media (max-width: 379px) {
+    .editor-model > span {
+      font-size: 15px;
+    }
+    .editor-fret-modes .editor-model > span,
+    .editor-step > span {
+      font-size: 14px;
+    }
+    .editor-part > span {
+      font-size: 13.5px;
+      letter-spacing: 0;
+    }
+  }
+  /* No room for the stamp beside the list or the neck: the plate alone marks the chosen one. */
+  @media (min-width: 1180px) and (max-width: 1399px),
+    (min-width: 480px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-body-kind .editor-option {
+      padding-right: 10px;
+    }
+    .editor-body-kind .editor-option::after {
+      content: none;
+    }
+  }
+  /* A single line of names above the guitar, also without the stamp. */
+  @media (max-width: 899px) and (max-height: 600px) and (orientation: portrait) {
+    .editor-body-kind .editor-option {
+      padding: 0 6px;
+    }
+    .editor-body-kind .editor-option::after {
+      content: none;
+    }
+    .editor-body-kind .editor-option :is(span, b) {
+      font-size: 13.5px;
+      letter-spacing: 0;
+    }
+  }
+  @media (max-width: 349px) {
+    :is(.editor-tools .editor-button, .editor-theme-label) {
+      font-size: 17px;
+    }
+    .editor-part > span {
+      font-size: 12.5px;
+    }
+  }
+}

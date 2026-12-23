@@ -1,0 +1,29 @@
+{
+  "reason": "Ajuste nosso: o braço é 48,2 mm mais longo que o oficial. Incerteza de 1 mm por trecho e 2 mm no total.",
+  "total": 48.2,
+  "spans": {
+    "neck-front-extension": {
+      "from": 210,
+      "to": 222.5,
+      "stretch": 28.7
+    },
+    "neck-back-extension": {
+      "from": 210,
+      "to": 222.5,
+      "stretch": 28.7
+    },
+    "neck-front-frets": {
+      "from": 244,
+      "to": 251,
+      "stretch": 19.5,
+      "shiftBefore": 28.7
+    },
+    "neck-back-frets": {
+      "from": 251.5,
+      "to": 262,
+      "stretch": 19.5,
+      "shiftBefore": 28.7
+    }
+  },
+  "shiftedParts": ["fret-0", "fret-1", "fret-2", "fret-3", "fret-4", "flat-plate-frets", "flat-cap"]
+}

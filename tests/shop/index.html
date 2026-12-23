@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <!-- Always used: requested here, without waiting for the code. vite.config.ts adds the scene code at build time. -->
+    <link rel="preload" as="fetch" href="./models/manifest.json" crossorigin />
+    <link rel="preload" as="fetch" href="./models/base.glb" crossorigin fetchpriority="low" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="./fonts/editor/editor-sans-latin.woff2"
+      crossorigin
+    />
+    <!-- Until the code arrives: the studio background and the same sentence as .editor-loading, in the same place. -->
+    <style>
+      html {
+        background: #c9cacc;
+      }
+      .boot-message {
+        position: fixed;
+        inset: 76px 20px 300px;
+        display: grid;
+        place-content: center;
+        margin: 0;
+        font:
+          500 15px/1.35 "Editor Sans",
+          system-ui,
+          sans-serif;
+        color: #17191c;
+      }
+      @media (min-width: 900px) {
+        .boot-message {
+          bottom: 206px;
+        }
+      }
+      @media (min-width: 900px) and (max-height: 799px) {
+        .boot-message {
+          bottom: 176px;
+        }
+      }
+    </style>
+    <title>Loja de Teste</title>
+  </head>
+  <body>
+    <div id="root"><p class="boot-message" role="status">Preparando a sua guitarra</p></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

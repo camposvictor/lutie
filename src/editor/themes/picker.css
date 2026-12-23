@@ -1,0 +1,68 @@
+/* The control that switches themes, the same in both. On desktop it closes the row of tools. */
+.editor-theme-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.editor-theme-picker .editor-icon {
+  position: absolute;
+  left: 11px;
+  pointer-events: none;
+}
+.editor-theme-picker select {
+  height: 100%;
+  padding: 0 12px 0 41px;
+  border: 0;
+  border-radius: inherit;
+  appearance: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.editor-theme-picker option {
+  background: #fff;
+  color: #17191c;
+}
+@media (hover: hover) {
+  .editor-theme-picker:hover {
+    background: var(--veil);
+  }
+}
+.editor-theme-label {
+  display: none;
+}
+/* Phone: in the row of tools, named after what it changes; the device lists the options. */
+@media (max-width: 899px), (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .editor-theme-picker {
+    flex: none;
+    gap: 7px;
+    padding: 0 9px;
+  }
+  .editor-theme-picker .editor-icon {
+    position: static;
+  }
+  .editor-theme-label {
+    display: inline;
+  }
+  .editor-theme-picker select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    /* Below 16px, iPhone zooms the page on focus. */
+    font-size: 16px;
+    color: transparent;
+  }
+}
+/* The row of a phone has no room for the names of both lists: next to the globe, only icons. */
+.editor .editor-tools > .editor-language-picker ~ .editor-theme-picker > .editor-theme-label {
+  display: none;
+}
+.editor .editor-tools > .editor-language-picker ~ .editor-theme-picker > .editor-icon,
+.editor .editor-tools > .editor-language-picker > .editor-icon {
+  display: block;
+}

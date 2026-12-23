@@ -1,0 +1,1675 @@
+{
+  "templateOrigin": [-1855.7825, 86.6188, 308.1844],
+  "parts": {
+    "neck-front-frets": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [138.0002, 473.2931, 420.109],
+      "meanDeviation": 0.034,
+      "deviationP50": 0.0,
+      "deviationP95": 0.047
+    },
+    "neck-front-extension": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [39.9985, -58.14, 322.0669],
+      "meanDeviation": 0.003,
+      "deviationP50": 0.001,
+      "deviationP95": 0.014
+    },
+    "neck-front-strum": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-78.9998, -88.0911, 919.0664],
+      "meanDeviation": 0.112,
+      "deviationP50": 0.001,
+      "deviationP95": 0.159
+    },
+    "neck-back-frets": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [194.0005, 341.7937, 705.1154],
+      "meanDeviation": 0.215,
+      "deviationP50": 0.007,
+      "deviationP95": 1.672
+    },
+    "neck-back-extension": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [99.9992, 30.0183, 175.1138],
+      "meanDeviation": 0.013,
+      "deviationP50": 0.002,
+      "deviationP95": 0.045
+    },
+    "neck-back-strum": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-18.9989, -102.3813, 675.1125],
+      "meanDeviation": 0.067,
+      "deviationP50": 0.002,
+      "deviationP95": 0.288
+    },
+    "switch-plate": {
+      "rotation": [
+        [-0.0, 1.0, 0.0],
+        [-1.0, -0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-70.0032, -87.387, -87.4499],
+      "meanDeviation": 0.607,
+      "deviationP50": 0.311,
+      "deviationP95": 1.971
+    },
+    "battery-plate": {
+      "rotation": [
+        [1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [111.6947, 84.8125, -329.95],
+      "meanDeviation": 0.255,
+      "deviationP50": 0.197,
+      "deviationP95": 0.656
+    },
+    "flat-plate-extension": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-54.9968, 239.8864, 412.5501],
+      "meanDeviation": 0.224,
+      "deviationP50": 0.108,
+      "deviationP95": 0.443
+    },
+    "flat-plate-frets": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-54.9968, 396.7664, 412.5501],
+      "meanDeviation": 0.224,
+      "deviationP50": 0.107,
+      "deviationP95": 0.443
+    },
+    "flat-cap": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-18.941, 361.5435, 430.6088],
+      "meanDeviation": 0.647,
+      "deviationP50": 0.002,
+      "deviationP95": 5.219
+    },
+    "bottom-cap": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [0.0, 0.0, 1.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [19.0005, 447.2673, 651.6105],
+      "meanDeviation": 0.119,
+      "deviationP50": 0.0,
+      "deviationP95": 1.04
+    },
+    "joystick-bezel": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-55.9999, 35.2502, 530.6086],
+      "meanDeviation": 0.002,
+      "deviationP50": 0.0,
+      "deviationP95": 0.005
+    },
+    "joystick": {
+      "rotation": [
+        [1.0, 0.0, 0.0],
+        [0.0, -1.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-16.1996, 124.6429, 9.6086],
+      "meanDeviation": 0.04,
+      "deviationP50": 0.0,
+      "deviationP95": 0.268
+    },
+    "strum-bar-bezel": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [55.9979, 87.3819, 1256.1062],
+      "meanDeviation": 0.263,
+      "deviationP50": 0.002,
+      "deviationP95": 1.595
+    },
+    "strum-bar": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0]
+      ],
+      "translation": [55.9535, -57.2268, 47.0506],
+      "meanDeviation": 0.75,
+      "deviationP50": 0.441,
+      "deviationP95": 2.433
+    },
+    "button-bezel": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-56.0, -87.3834, 531.1084],
+      "meanDeviation": 0.002,
+      "deviationP50": 0.0,
+      "deviationP95": 0.006
+    },
+    "upper-button": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-9.661, -134.192, 220.9626],
+      "meanDeviation": 0.003,
+      "deviationP50": 0.002,
+      "deviationP95": 0.005
+    },
+    "lower-button": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [0.338, -146.8265, 220.9626],
+      "meanDeviation": 0.003,
+      "deviationP50": 0.002,
+      "deviationP95": 0.005
+    },
+    "fret-0": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-94.9868, 628.6793, -213.7602],
+      "meanDeviation": 0.921,
+      "deviationP50": 0.054,
+      "deviationP95": 4.879
+    },
+    "fret-1": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-94.9869, 604.6793, -213.7601],
+      "meanDeviation": 0.921,
+      "deviationP50": 0.054,
+      "deviationP95": 4.879
+    },
+    "fret-2": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-94.9868, 580.6793, -213.7602],
+      "meanDeviation": 0.921,
+      "deviationP50": 0.054,
+      "deviationP95": 4.879
+    },
+    "fret-3": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-94.9868, 556.6793, -213.7602],
+      "meanDeviation": 0.921,
+      "deviationP50": 0.054,
+      "deviationP95": 4.879
+    },
+    "fret-4": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-94.9868, 532.6793, -213.7602],
+      "meanDeviation": 0.921,
+      "deviationP50": 0.054,
+      "deviationP95": 4.879
+    },
+    "body-front-left": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [464.1438, 566.3111, -187.6199],
+      "meanDeviation": 0.151,
+      "deviationP50": 0.002,
+      "deviationP95": 1.593
+    },
+    "body-front-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-10.8095, -2658.0512, 298.3668],
+      "meanDeviation": 0.169,
+      "deviationP50": 0.002,
+      "deviationP95": 1.743
+    },
+    "body-back-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [280.9932, 566.3083, -287.0291],
+      "meanDeviation": 0.172,
+      "deviationP50": 0.003,
+      "deviationP95": 1.893
+    },
+    "body-back-right": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [963.6665, -2658.0501, 194.9829],
+      "meanDeviation": 0.16,
+      "deviationP50": 0.003,
+      "deviationP95": 1.653
+    },
+    "wing-left": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [963.6732, -2658.0548, -26.0197],
+      "meanDeviation": 0.026,
+      "deviationP50": 0.014,
+      "deviationP95": 0.091
+    },
+    "wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [280.982, 566.3112, -37.0328],
+      "meanDeviation": 0.023,
+      "deviationP50": 0.014,
+      "deviationP95": 0.089
+    },
+    "sleeve-upper": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [280.9997, -213.6829, -387.0323],
+      "meanDeviation": 0.008,
+      "deviationP50": 0.0,
+      "deviationP95": 0.009
+    },
+    "sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [281.0, -223.6842, -387.0324],
+      "meanDeviation": 1.724,
+      "deviationP50": 0.0,
+      "deviationP95": 16.252
+    },
+    "headstock": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-131.0002, -709.459, 0.1083],
+      "meanDeviation": 0.002,
+      "deviationP50": 0.0,
+      "deviationP95": 0.005
+    },
+    "headstock-cap": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-18.9413, 430.5416, 430.608],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.005
+    },
+    "tuner-1": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-7.3243, -126.52, 289.5974],
+      "meanDeviation": 0.078,
+      "deviationP50": 0.006,
+      "deviationP95": 0.946
+    },
+    "tuner-2": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [2.8087, -90.7729, 289.5974],
+      "meanDeviation": 0.078,
+      "deviationP50": 0.006,
+      "deviationP95": 0.946
+    },
+    "tuner-3": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [3.2346, -52.6465, 289.5974],
+      "meanDeviation": 0.078,
+      "deviationP50": 0.006,
+      "deviationP95": 0.946
+    },
+    "tuner-4": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [25.694, -75.8413, 289.5974],
+      "meanDeviation": 0.078,
+      "deviationP50": 0.006,
+      "deviationP95": 0.946
+    },
+    "tuner-5": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [27.1707, -41.4113, 289.5974],
+      "meanDeviation": 0.078,
+      "deviationP50": 0.006,
+      "deviationP95": 0.946
+    },
+    "tuner-6": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [31.8626, -116.5225, 289.5974],
+      "meanDeviation": 0.078,
+      "deviationP50": 0.006,
+      "deviationP95": 0.946
+    },
+    "whammy-bezel": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [128.7456, 1090.8663, 650.8822],
+      "meanDeviation": 0.092,
+      "deviationP50": 0.001,
+      "deviationP95": 0.5
+    },
+    "whammy-bar": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [140.3752, 632.1681, -325.1576],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.003
+    },
+    "whammy-core": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [106.1499, 953.4172, 77.0168],
+      "meanDeviation": 0.265,
+      "deviationP50": 0.001,
+      "deviationP95": 2.382
+    },
+    "whammy-plate": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [47.7531, -1916.3156, 150.8841],
+      "meanDeviation": 1.676,
+      "deviationP50": 0.214,
+      "deviationP95": 6.803
+    },
+    "xplorer-front-left": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [101.486, 568.3024, -187.62],
+      "matchScore": 0.947,
+      "deviationP50": 0.0
+    },
+    "xplorer-front-right": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [334.4189, -508.4843, 188.2364],
+      "matchScore": 0.711,
+      "deviationP50": 0.0
+    },
+    "xplorer-back-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-144.0066, 568.3024, -287.0291],
+      "matchScore": 0.987,
+      "deviationP50": 0.0
+    },
+    "xplorer-back-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-236.0141, -508.4843, 106.2417],
+      "matchScore": 0.983,
+      "deviationP50": 0.0
+    },
+    "xplorer-sleeve-upper": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-144.0003, 568.2879, -387.0328],
+      "matchScore": 0.496,
+      "deviationP50": 0.074
+    },
+    "xplorer-sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-143.9999, 543.2946, -387.0331],
+      "matchScore": 0.782,
+      "deviationP50": 0.001
+    },
+    "xplorer-headstock": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-55.9313, -470.4168, 48.4684],
+      "matchScore": 0.71,
+      "deviationP50": 0.006
+    },
+    "les-paul-front-left": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [818.1429, 708.51, -48.62],
+      "matchScore": 0.957,
+      "deviationP50": 0.0
+    },
+    "les-paul-front-right": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [1025.7601, 708.5165, 449.3795],
+      "matchScore": 0.954,
+      "deviationP50": 0.0
+    },
+    "les-paul-back-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1030.9938, 708.51, -458.0291],
+      "matchScore": 0.982,
+      "deviationP50": 0.0
+    },
+    "les-paul-back-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1031.0112, 708.5167, 93.9705],
+      "matchScore": 0.982,
+      "deviationP50": 0.0
+    },
+    "les-paul-sleeve-upper": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1030.376, 1050.7626, -274.2177],
+      "matchScore": 0.692,
+      "deviationP50": 0.0
+    },
+    "les-paul-sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1030.3761, 803.6893, -274.2181],
+      "matchScore": 0.763,
+      "deviationP50": 0.001
+    },
+    "les-paul-headstock": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [19.0, -509.458, 0.1079],
+      "matchScore": 0.492,
+      "deviationP50": 0.074
+    },
+    "warlock-front-left": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [761.7685, 566.9296, 941.9668],
+      "matchScore": 0.738,
+      "deviationP50": 0.001
+    },
+    "warlock-front-right": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [966.515, 566.9319, 1026.9689],
+      "matchScore": 0.486,
+      "deviationP50": 0.073
+    },
+    "warlock-back-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [524.9916, 566.9296, 51.9708],
+      "matchScore": 0.89,
+      "deviationP50": 0.0
+    },
+    "warlock-back-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0103, 566.9319, -37.0295],
+      "matchScore": 0.67,
+      "deviationP50": 0.0
+    },
+    "warlock-sleeve-upper": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-525.0004, -467.9724, -37.0326],
+      "matchScore": 0.663,
+      "deviationP50": 0.0
+    },
+    "warlock-sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0004, 565.966, -37.0329],
+      "matchScore": 0.469,
+      "deviationP50": 0.266
+    },
+    "warlock-headstock": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [862.6897, 862.4178, 1038.5686],
+      "matchScore": 0.498,
+      "deviationP50": 0.062
+    },
+    "marceline-front-left": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [821.4809, 1466.0571, 26.9661],
+      "matchScore": 0.658,
+      "deviationP50": 0.001
+    },
+    "marceline-front-right": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [997.015, 1466.0661, 26.9651],
+      "matchScore": 0.491,
+      "deviationP50": 0.072
+    },
+    "marceline-back-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [524.9902, 1466.0571, -22.0291],
+      "matchScore": 0.76,
+      "deviationP50": 0.0
+    },
+    "marceline-back-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.012, 1466.0661, -37.0296],
+      "matchScore": 0.729,
+      "deviationP50": 0.0
+    },
+    "marceline-sleeve-upper": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1724.3765, 1250.6891, -274.2176],
+      "matchScore": 0.392,
+      "deviationP50": 1.088
+    },
+    "marceline-sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1724.3762, 1003.6893, -274.2182],
+      "matchScore": 0.457,
+      "deviationP50": 0.886
+    },
+    "marceline-headstock": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [874.6103, 1617.7759, 60.1074],
+      "matchScore": 0.523,
+      "deviationP50": 0.005
+    },
+    "xplorer-wing-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-144.0143, 568.3015, -37.03],
+      "matchScore": 0.201,
+      "deviationP50": 0.1
+    },
+    "xplorer-wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-236.0033, -508.477, -58.8871],
+      "matchScore": 0.232,
+      "deviationP50": 0.104
+    },
+    "les-paul-wing-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [743.1424, 1077.1731, 40.9701],
+      "matchScore": 0.204,
+      "deviationP50": 0.096
+    },
+    "les-paul-wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1031.0138, 408.5181, -37.03],
+      "matchScore": 0.209,
+      "deviationP50": 0.101
+    },
+    "warlock-wing-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [524.9785, 566.9114, -37.03],
+      "matchScore": 0.216,
+      "deviationP50": 0.107
+    },
+    "warlock-wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [524.961, 566.9717, -37.03],
+      "matchScore": 0.241,
+      "deviationP50": 0.075
+    },
+    "marceline-wing-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [524.9886, 1466.0579, -37.03],
+      "matchScore": 0.242,
+      "deviationP50": 0.349
+    },
+    "marceline-wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0094, 1466.0655, -37.03],
+      "matchScore": 0.267,
+      "deviationP50": 0.347
+    },
+    "xplorer-whammy-bezel": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [127.7481, 1092.8611, 650.8822],
+      "meanDeviation": 0.092,
+      "deviationP50": 0.001,
+      "deviationP95": 0.5
+    },
+    "xplorer-whammy-bar": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [139.3777, 634.1629, -325.1576],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.003
+    },
+    "xplorer-whammy-core": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [105.1524, 955.412, 77.0168],
+      "meanDeviation": 0.265,
+      "deviationP50": 0.001,
+      "deviationP95": 2.382
+    },
+    "xplorer-whammy-plate": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [46.7556, -1914.3208, 150.8841],
+      "meanDeviation": 1.676,
+      "deviationP50": 0.214,
+      "deviationP95": 6.803
+    },
+    "les-paul-whammy-bezel": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [128.7469, 1090.6171, 650.8822],
+      "meanDeviation": 0.092,
+      "deviationP50": 0.001,
+      "deviationP95": 0.5
+    },
+    "les-paul-whammy-bar": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [140.3765, 631.9189, -325.1576],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.003
+    },
+    "les-paul-whammy-core": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [106.1512, 953.168, 77.0168],
+      "meanDeviation": 0.265,
+      "deviationP50": 0.001,
+      "deviationP95": 2.382
+    },
+    "les-paul-whammy-plate": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [47.7544, -1916.5648, 150.8841],
+      "meanDeviation": 1.676,
+      "deviationP50": 0.214,
+      "deviationP95": 6.803
+    },
+    "warlock-whammy-bezel": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [128.8392, 1091.5855, 650.8822],
+      "meanDeviation": 0.092,
+      "deviationP50": 0.001,
+      "deviationP95": 0.5
+    },
+    "warlock-whammy-bar": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [140.4688, 632.8873, -325.1576],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.003
+    },
+    "warlock-whammy-core": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [106.2435, 954.1364, 77.0168],
+      "meanDeviation": 0.265,
+      "deviationP50": 0.001,
+      "deviationP95": 2.382
+    },
+    "warlock-whammy-plate": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [47.8467, -1915.5964, 150.8841],
+      "meanDeviation": 1.676,
+      "deviationP50": 0.214,
+      "deviationP95": 6.803
+    },
+    "marceline-whammy-bezel": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [128.7466, 1105.7206, 650.8822],
+      "meanDeviation": 0.092,
+      "deviationP50": 0.001,
+      "deviationP95": 0.5
+    },
+    "marceline-whammy-bar": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [140.3762, 647.0224, -325.1576],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.003
+    },
+    "marceline-whammy-core": {
+      "rotation": [
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0]
+      ],
+      "translation": [106.1509, 968.2715, 77.0168],
+      "meanDeviation": 0.265,
+      "deviationP50": 0.001,
+      "deviationP95": 2.382
+    },
+    "marceline-whammy-plate": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [47.7541, -1901.4613, 150.8841],
+      "meanDeviation": 1.676,
+      "deviationP50": 0.214,
+      "deviationP95": 6.803
+    },
+    "xplorer-headstock-cap": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-18.9413, 430.5416, 430.608],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.005
+    },
+    "xplorer-tuner-1": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-12.1919, -128.5574, 289.5995]
+    },
+    "xplorer-tuner-2": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-1.5419, -114.2974, 289.5995]
+    },
+    "xplorer-tuner-3": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [9.0981, -100.0274, 289.5995]
+    },
+    "xplorer-tuner-4": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [19.7481, -85.7574, 289.5995]
+    },
+    "xplorer-tuner-5": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [30.3981, -71.4974, 289.5995]
+    },
+    "xplorer-tuner-6": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [41.0481, -57.2374, 289.5995]
+    },
+    "les-paul-headstock-cap": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-18.9413, 430.5416, 430.608],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.005
+    },
+    "les-paul-tuner-1": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-12.5219, -75.1674, 289.5995]
+    },
+    "les-paul-tuner-2": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-7.2719, -102.3874, 289.5995]
+    },
+    "les-paul-tuner-3": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-10.1019, -129.9474, 289.5995]
+    },
+    "les-paul-tuner-4": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [28.4781, -75.1674, 289.5995]
+    },
+    "les-paul-tuner-5": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [23.2281, -102.3874, 289.5995]
+    },
+    "les-paul-tuner-6": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [26.0581, -129.9474, 289.5995]
+    },
+    "warlock-headstock-cap": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-18.9413, 430.5416, 430.608],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.005
+    },
+    "warlock-tuner-1": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-3.0219, -78.3874, 289.5995]
+    },
+    "warlock-tuner-2": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-3.0219, -102.3874, 289.5995]
+    },
+    "warlock-tuner-3": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-8.0219, -125.3874, 289.5995]
+    },
+    "warlock-tuner-4": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [18.9781, -78.3874, 289.5995]
+    },
+    "warlock-tuner-5": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [18.9781, -102.3874, 289.5995]
+    },
+    "warlock-tuner-6": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [23.9781, -125.3874, 289.5995]
+    },
+    "marceline-headstock-cap": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [0.0, 0.0, -1.0],
+        [-1.0, 0.0, 0.0]
+      ],
+      "translation": [-18.9413, 430.5416, 430.608],
+      "meanDeviation": 0.001,
+      "deviationP50": 0.0,
+      "deviationP95": 0.005
+    },
+    "marceline-tuner-1": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-5.5419, -79.3374, 289.5995]
+    },
+    "marceline-tuner-2": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-13.5419, -118.3374, 289.5995]
+    },
+    "marceline-tuner-3": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [21.4981, -79.3374, 289.5995]
+    },
+    "marceline-tuner-4": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [29.4981, -118.3374, 289.5995]
+    },
+    "marceline-x": {
+      "rotation": [
+        [1.0, 0.0, 0.0],
+        [0.0, -1.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-1198.9612, 1282.81, 76.1096]
+    },
+    "marceline-tuner-tab-1": {
+      "rotation": [
+        [0.258819, 0.965926, 0.0],
+        [0.965926, -0.258819, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [235.2673, -573.9548, 36.1096]
+    },
+    "marceline-tuner-tab-2": {
+      "rotation": [
+        [0.258819, 0.965926, 0.0],
+        [0.965926, -0.258819, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [227.2773, -613.0148, 36.1096]
+    },
+    "marceline-tuner-tab-3": {
+      "rotation": [
+        [0.258819, -0.965926, 0.0],
+        [-0.965926, -0.258819, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-728.0866, 1265.2722, 36.1096]
+    },
+    "marceline-tuner-tab-4": {
+      "rotation": [
+        [0.258819, -0.965926, 0.0],
+        [-0.965926, -0.258819, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-720.0966, 1226.2122, 36.1096]
+    },
+    "stratocaster-hollow-wing-left": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [963.6732, -2658.0548, -26.0197],
+      "meanDeviation": 0.026,
+      "deviationP50": 0.014,
+      "deviationP95": 0.091
+    },
+    "stratocaster-hollow-wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [280.982, 566.3112, -37.0328],
+      "meanDeviation": 0.023,
+      "deviationP50": 0.014,
+      "deviationP95": 0.089
+    },
+    "stratocaster-hollow-sleeve-upper": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [280.9997, -213.6829, -387.0323],
+      "meanDeviation": 0.008,
+      "deviationP50": 0.0,
+      "deviationP95": 0.009
+    },
+    "stratocaster-hollow-sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [281.0, -223.6842, -387.0324],
+      "meanDeviation": 1.724,
+      "deviationP50": 0.0,
+      "deviationP95": 16.252
+    },
+    "xplorer-hollow-wing-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-144.0143, 568.3015, -37.03],
+      "matchScore": 0.201,
+      "deviationP50": 0.1
+    },
+    "xplorer-hollow-wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-236.0033, -508.477, -58.8871],
+      "matchScore": 0.232,
+      "deviationP50": 0.104
+    },
+    "xplorer-hollow-sleeve-upper": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-144.0003, 568.2879, -387.0328],
+      "matchScore": 0.496,
+      "deviationP50": 0.074
+    },
+    "xplorer-hollow-sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-143.9999, 543.2946, -387.0331],
+      "matchScore": 0.782,
+      "deviationP50": 0.001
+    },
+    "les-paul-hollow-wing-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [743.1424, 1077.1731, 40.9701],
+      "matchScore": 0.204,
+      "deviationP50": 0.096
+    },
+    "les-paul-hollow-wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1031.0138, 408.5181, -37.03],
+      "matchScore": 0.209,
+      "deviationP50": 0.101
+    },
+    "les-paul-hollow-sleeve-upper": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1030.376, 1050.7626, -274.2177],
+      "matchScore": 0.692,
+      "deviationP50": 0.0
+    },
+    "les-paul-hollow-sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1030.3761, 803.6893, -274.2181],
+      "matchScore": 0.763,
+      "deviationP50": 0.001
+    },
+    "warlock-hollow-wing-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [524.9785, 566.9114, -37.03],
+      "matchScore": 0.216,
+      "deviationP50": 0.107
+    },
+    "warlock-hollow-wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [524.961, 566.9717, -37.03],
+      "matchScore": 0.241,
+      "deviationP50": 0.075
+    },
+    "warlock-hollow-sleeve-upper": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-525.0004, -467.9724, -37.0326],
+      "matchScore": 0.663,
+      "deviationP50": 0.0
+    },
+    "warlock-hollow-sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0004, 565.966, -37.0329],
+      "matchScore": 0.469,
+      "deviationP50": 0.266
+    },
+    "marceline-hollow-wing-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [524.9886, 1466.0579, -37.03],
+      "matchScore": 0.242,
+      "deviationP50": 0.349
+    },
+    "marceline-hollow-wing-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0094, 1466.0655, -37.03],
+      "matchScore": 0.267,
+      "deviationP50": 0.347
+    },
+    "marceline-hollow-sleeve-upper": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1724.3765, 1250.6891, -274.2176],
+      "matchScore": 0.392,
+      "deviationP50": 1.088
+    },
+    "marceline-hollow-sleeve-lower": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1724.3762, 1003.6893, -274.2182],
+      "matchScore": 0.457,
+      "deviationP50": 0.886
+    },
+    "xplorer-mini-frame": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [20.2829, -733.2639, -39.8217],
+      "meanDeviation": 0.518
+    },
+    "xplorer-mini-back": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [-143.966, 142.3809, -287.03],
+      "meanDeviation": 2.209
+    },
+    "xplorer-mini-front-left": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [102.0269, 142.3787, -212.6159],
+      "meanDeviation": 0.028
+    },
+    "xplorer-mini-front-right": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [186.1411, 142.3936, 76.3841],
+      "meanDeviation": 0.035
+    },
+    "stratocaster-mini-frame": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [883.4373, -1133.1336, -96.8103],
+      "meanDeviation": 0.414
+    },
+    "stratocaster-mini-back": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [281.0616, 130.6939, -287.0301],
+      "meanDeviation": 2.302
+    },
+    "stratocaster-mini-front-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [-130.5642, -1133.2463, -302.8356],
+      "meanDeviation": 0.035
+    },
+    "stratocaster-mini-front-right": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [664.7511, 130.7088, -212.6159],
+      "meanDeviation": 0.032
+    },
+    "les-paul-mini-frame": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1030.3358, -223.4768, -17.93],
+      "meanDeviation": 0.381
+    },
+    "les-paul-mini-back": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [831.0427, 159.9386, -287.03],
+      "meanDeviation": 2.288
+    },
+    "les-paul-mini-front-left": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [1015.3538, 159.9252, -212.616],
+      "meanDeviation": 0.027
+    },
+    "les-paul-mini-front-right": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, -1.0]
+      ],
+      "translation": [1218.858, 159.9264, -530.03],
+      "meanDeviation": 0.029
+    },
+    "warlock-mini-frame": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0258, 172.9299, -37.03],
+      "meanDeviation": 0.362
+    },
+    "warlock-mini-back": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0251, 172.9304, -37.0301],
+      "meanDeviation": 2.153
+    },
+    "warlock-mini-front-left": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0234, 172.9277, -37.0301],
+      "meanDeviation": 0.025
+    },
+    "warlock-mini-front-right": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0301, 172.9204, -37.0301],
+      "meanDeviation": 0.028
+    },
+    "stratocaster-mini-hollow-frame": {
+      "rotation": [
+        [0.0, -1.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [883.4373, -1133.1336, -96.8103],
+      "meanDeviation": 0.414
+    },
+    "xplorer-mini-hollow-frame": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [20.2829, -733.2639, -39.8217],
+      "meanDeviation": 0.518
+    },
+    "les-paul-mini-hollow-frame": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [1030.3358, -223.4768, -17.93],
+      "meanDeviation": 0.381
+    },
+    "warlock-mini-hollow-frame": {
+      "rotation": [
+        [0.0, 1.0, 0.0],
+        [-1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0]
+      ],
+      "translation": [525.0258, 172.9299, -37.03],
+      "meanDeviation": 0.362
+    }
+  },
+  "whammyWindows": {
+    "xplorer": [-0.998, 1.995, -0.0],
+    "les-paul": [0.001, -0.249, -0.0],
+    "warlock": [0.094, 0.719, 0.004],
+    "marceline": [0.001, 14.854, 0.0]
+  }
+}

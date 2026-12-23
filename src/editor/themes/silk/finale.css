@@ -1,0 +1,152 @@
+/*
+ * Finale in Silk: the poster (posterCanvas.ts) behind the guitar and, below, the summary on plain
+ * black paper, the same black as the poster's floor. `--poster-field` is the ink taken from the
+ * guitar.
+ */
+.editor[data-visual="silk"][data-visual][data-visual] {
+  /* Without the poster, the flat ink. */
+  &[data-moment]:not([data-moment="building"]) .editor-background {
+    background: var(--poster-field);
+  }
+  :is(.editor-spotlight, .editor-grain) {
+    display: none;
+  }
+  &[data-moment="final"] .editor-background::after {
+    opacity: 0;
+  }
+  /* On the way back, the ink goes dark along with the guitar. */
+  &:not([data-act="editing"]) .editor-stage {
+    background: #050506;
+  }
+  &[data-act="returning"] .editor-show-stage {
+    opacity: 0;
+    transition: opacity 0.42s ease-in;
+  }
+
+  .editor-stage-screen span {
+    padding-right: 0.06em;
+    background: none;
+    color: var(--silk-cream);
+    font-family: var(--silk-poster-font);
+    font-stretch: 100% !important;
+    font-weight: 900;
+    letter-spacing: 0.004em;
+    text-shadow: 0.034em 0.042em 0 var(--silk-black);
+    text-transform: uppercase;
+  }
+  /* Wider than the Original's lettering: this way the first letter does not vanish behind the body. */
+  @media (min-width: 961px), (min-width: 900px) and (min-height: 521px) {
+    .editor-stage-screen span {
+      scale: 0.88;
+      transform-origin: 100% 100%;
+    }
+  }
+
+  .editor-skip {
+    border-radius: 0;
+    background: var(--silk-black);
+    box-shadow: inset 0 0 0 2px var(--silk-cream);
+    color: var(--silk-cream);
+  }
+  .editor-summary {
+    --box: var(--silk-black);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 300px;
+    padding: 24px 48px 28px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .editor-summary h2 {
+    font-family: var(--silk-poster-font);
+    font-weight: 900;
+    font-stretch: 100%;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .editor-summary[data-view="action"] .editor-summary-specs {
+    border-color: #5f5a51;
+    border-style: solid;
+    border-width: 0 2px 0 0;
+  }
+  /* The same plates, with the poster ink underneath. */
+  .key:is(.editor-summary *, .editor-back-to-editing) {
+    > .face {
+      border-image-source: var(--finale-black);
+    }
+    &:is(:active, [aria-disabled="true"]) > .face {
+      border-image-source: var(--finale-black-pressed);
+    }
+  }
+  .editor-summary .key.primary {
+    > .face {
+      min-height: 60px;
+      border-image-source: var(--finale-cream);
+      font-size: 25px;
+    }
+    &:is(:active, [aria-disabled="true"]) > .face {
+      border-image-source: var(--finale-cream-pressed);
+    }
+  }
+  @media (hover: hover) {
+    .key:is(.editor-summary *, .editor-back-to-editing):hover:not(:active, [aria-disabled="true"])
+      > .face {
+      border-image-source: var(--finale-black-hover);
+    }
+    .editor-summary .key.primary:hover:not(:active, [aria-disabled="true"]) > .face {
+      border-image-source: var(--finale-cream-hover);
+    }
+  }
+
+  @media (max-height: 799px) and (min-width: 900px) and ((min-width: 961px) or (min-height: 521px)) {
+    .editor-summary {
+      height: 274px;
+      padding: 18px 34px 20px;
+    }
+  }
+  @media (max-width: 899px),
+    (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-summary {
+      height: calc(406px + var(--safe-bottom));
+      padding: 16px 16px calc(12px + var(--safe-bottom));
+    }
+    .editor-summary[data-view="action"] {
+      height: auto;
+    }
+    @media (max-height: 700px) and (orientation: portrait) {
+      .editor-summary[data-view="details"] {
+        height: calc(366px + var(--safe-bottom));
+      }
+    }
+    @media (max-height: 600px) and (orientation: portrait) {
+      .editor-summary[data-view="details"] {
+        height: calc(min(340px, 71%) + var(--safe-bottom));
+      }
+    }
+    .editor-summary-prices {
+      border-top-color: #5f5a51;
+    }
+    .editor-summary[data-view="action"] .editor-summary-specs {
+      border-width: 0 0 2px;
+    }
+    .editor-summary .key.primary > .face {
+      min-height: 48px;
+      font-size: 23px;
+    }
+  }
+  @media (max-width: 899px) and (max-height: 600px) and (orientation: portrait),
+    (min-width: 480px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-summary[data-view="action"] {
+      padding-top: 10px;
+      padding-bottom: calc(8px + var(--safe-bottom));
+    }
+  }
+  @media (min-width: 480px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-summary {
+      left: 50%;
+      height: auto;
+      padding-right: calc(16px + var(--safe-right));
+    }
+  }
+}

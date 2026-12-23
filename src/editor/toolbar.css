@@ -1,0 +1,382 @@
+/* Bottom bar: small, loose options over the backdrop, steps on a single plate. */
+.editor {
+  /* Options and steps share the same central column. */
+  --column-width: 744px;
+
+  /* The chosen option gets a hairline around it. */
+  .editor-option {
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 1.2;
+    transition: background 0.12s;
+  }
+  @media (hover: hover) {
+    .editor-option:hover {
+      background: var(--veil);
+    }
+  }
+  .editor-option[aria-pressed="true"] {
+    background: var(--veil);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+    font-weight: 700;
+  }
+  .editor-option small {
+    font-size: 12.5px;
+  }
+
+  .editor-tray {
+    bottom: 90px;
+    width: var(--column-width);
+    height: 104px;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .editor-row,
+  .editor-examples {
+    height: 100%;
+    gap: 6px;
+  }
+  .editor-model,
+  .editor-example {
+    gap: 7px;
+  }
+  .editor-model {
+    padding: 7px 2px;
+  }
+  /* In bold, "Stratocaster" touched the hairline. */
+  .editor-row .editor-model > span {
+    font-stretch: 92%;
+  }
+  .editor-model .editor-cutout {
+    height: 62px;
+  }
+  .editor-fret-modes {
+    gap: 6px;
+  }
+  .editor-fret-modes .editor-model {
+    height: 48px;
+    flex-direction: row;
+    gap: 10px;
+    padding: 0 8px;
+    text-align: left;
+    white-space: nowrap;
+    font-stretch: 90%;
+  }
+  .editor-fret-modes .editor-cutout {
+    flex: none;
+    width: 50px;
+    height: 18px;
+  }
+  .editor-thumbnail {
+    max-height: 50px;
+  }
+
+  /*
+   * What is being painted, above the palette, with the notice about custom-color parts beside it.
+   */
+  .editor-options-header {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .editor-targets {
+    display: flex;
+    gap: 6px;
+  }
+  .editor-target {
+    height: 44px;
+    gap: 9px;
+    padding: 0 16px 0 12px;
+  }
+  .editor-target .editor-cutout {
+    width: 24px;
+    height: 30px;
+  }
+  .editor-open-part {
+    gap: 14px;
+  }
+  .editor-open-part .editor-cutout {
+    width: 60px;
+    height: 40px;
+  }
+  .editor-back-to-parts {
+    min-height: 44px;
+    padding: 0 16px 0 12px;
+    gap: 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .editor-swatches {
+    flex: none;
+    height: 48px;
+    margin-inline: -3px;
+  }
+  .editor-swatch > i {
+    inset: 5px 4px;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 26%, transparent);
+    transition:
+      inset 0.12s var(--ease-smooth),
+      box-shadow 0.12s;
+  }
+  @media (hover: hover) {
+    .editor-swatch:hover > i {
+      inset: 2px;
+    }
+  }
+  .editor-swatch:is(:active, [aria-pressed="true"]) > i {
+    inset: 8px 7px;
+    border-radius: 6px;
+  }
+  .editor-swatch[aria-pressed="true"] > i {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--ink) 26%, transparent),
+      0 0 0 3px var(--background),
+      0 0 0 5px var(--ink);
+  }
+  .editor-swatches[data-letters] .editor-swatch {
+    border-radius: 10px;
+  }
+  .editor-swatches[data-letters] .editor-cutout {
+    height: 30px;
+  }
+  .editor-swatches[data-letters] .editor-swatch[aria-pressed="true"] {
+    background: var(--veil);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+
+  /* There are many parts: the row is wider than the column. */
+  .editor-tray:has(.editor-part-list) {
+    width: min(1180px, 100% - 2 * var(--side-padding));
+    gap: 0;
+  }
+  .editor-tray:has(.editor-part-list + .editor-custom-color-notice) {
+    height: 124px;
+  }
+  .editor-part-list {
+    gap: 4px;
+  }
+  .editor-part {
+    gap: 6px;
+    padding: 6px 2px 2px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.15;
+  }
+  .editor-part > .editor-cutout {
+    height: 36px;
+  }
+  .editor-part > span {
+    min-height: 2.3em;
+  }
+  .editor-part:is(:active, [data-hovered]) {
+    background: var(--veil);
+  }
+  @media (hover: hover) {
+    .editor-part:hover {
+      background: var(--veil);
+    }
+  }
+
+  /* A single plate, so the steps aren't confused with the loose options above. */
+  .editor-steps {
+    bottom: 14px;
+    width: var(--column-width);
+    height: 64px;
+    padding: 4px;
+    gap: 2px;
+    border-radius: 14px;
+    background: var(--veil);
+  }
+  .editor-step {
+    grid-template-rows: 28px auto;
+    align-content: center;
+    gap: 4px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 550;
+    line-height: 1.2;
+    transition: background 0.14s;
+  }
+  /* Same box for all; each drawing fills it along its longest dimension. */
+  .editor-step > .editor-cutout {
+    width: 32px;
+    height: 28px;
+  }
+  @media (hover: hover) {
+    .editor-step:not([aria-current]):hover {
+      background: color-mix(in srgb, var(--ink) 8%, transparent);
+    }
+  }
+  .editor-step[aria-current] {
+    background: color-mix(in srgb, var(--ink) 18%, transparent);
+    font-weight: 750;
+  }
+  &[data-covers] .editor-steps {
+    background: var(--opaque-panel);
+  }
+
+  @media (max-height: 799px) and (min-width: 961px),
+    (max-height: 799px) and (min-width: 900px) and (min-height: 521px) {
+    .editor-steps {
+      bottom: 8px;
+      height: 58px;
+    }
+    .editor-step {
+      gap: 2px;
+    }
+    .editor-tray {
+      bottom: 74px;
+      height: 96px;
+      gap: 4px;
+    }
+    .editor-model .editor-cutout {
+      height: 54px;
+    }
+    .editor-fret-modes .editor-cutout {
+      height: 18px;
+    }
+  }
+  @media (max-width: 1260px) and (min-width: 900px) {
+    .editor-part {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 899px),
+    (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    .editor-tray,
+    .editor-tray:has(.editor-part-list) {
+      left: 8px;
+      right: 8px;
+      translate: none;
+      width: auto;
+      bottom: 74px;
+      height: 186px;
+      justify-content: center;
+      gap: 4px;
+    }
+    &[data-part-list-open] .editor-tray:has(.editor-part-list) {
+      left: 4px;
+      right: 4px;
+      height: 236px;
+    }
+    .editor-row {
+      flex: none;
+      height: 172px;
+      gap: 4px;
+    }
+    .editor-option {
+      font-size: 13px;
+    }
+    .editor-option small {
+      font-size: 12px;
+    }
+    .editor-model {
+      padding: 5px 2px;
+      gap: 5px;
+    }
+    .editor-model .editor-cutout {
+      height: 52px;
+    }
+    .editor-fret-modes {
+      grid-auto-flow: row;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .editor-fret-modes .editor-model {
+      height: 46px;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 5px 4px;
+      font-stretch: 84%;
+    }
+    .editor-fret-modes .editor-cutout {
+      height: 18px;
+    }
+    .editor-examples {
+      height: 180px;
+      gap: 4px;
+    }
+    .editor-example {
+      gap: 4px;
+    }
+    .editor-thumbnail {
+      max-height: 42px;
+    }
+    .editor-options-header {
+      display: contents;
+    }
+    .editor-targets {
+      justify-content: center;
+    }
+    .editor-swatches {
+      height: 90px;
+      margin: 0 -2px;
+    }
+    .editor-swatches[data-letters] {
+      height: 112px;
+    }
+    .editor-swatches[data-letters] .editor-cutout {
+      height: 36px;
+    }
+    .editor-part-list {
+      flex: 1;
+      min-height: 0;
+      gap: 2px;
+    }
+    .editor-part {
+      padding: 4px 0 0;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .editor-part > .editor-cutout {
+      height: 30px;
+      width: 80%;
+    }
+    .editor-part-list:has(+ .editor-custom-color-notice) .editor-cutout {
+      height: 25px;
+    }
+    .editor-steps {
+      left: 6px;
+      right: 6px;
+      translate: none;
+      width: auto;
+      height: 60px;
+      bottom: 6px;
+      padding: 3px;
+      gap: 0;
+    }
+    .editor-step {
+      grid-template-rows: 26px auto;
+    }
+    .editor-step > .editor-cutout {
+      width: 30px;
+      height: 26px;
+    }
+  }
+  @media (min-width: 480px) and (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+    /* Doubled: the build raises the portrait rule above to the same weight. */
+    .editor-tray.editor-tray,
+    .editor-tray:has(.editor-part-list),
+    &[data-part-list-open] .editor-tray:has(.editor-part-list) {
+      left: 51%;
+      bottom: 68px;
+      height: calc(100% - 124px);
+      max-height: 236px;
+    }
+    .editor-part-list .editor-part > .editor-cutout {
+      height: 22px;
+    }
+    .editor-steps {
+      left: 51%;
+      height: 56px;
+    }
+  }
+}

@@ -1,0 +1,15 @@
+Modelos 3D desta pasta / 3D models in this folder
+
+Autor / author: Three Pieces Controllers
+Polybar System: https://www.printables.com/model/277183-polybar-system-3d-printed-guitar-controllers
+Vampire Frame:  https://www.printables.com/model/1465931-vampire-frame-polybar-system
+
+Licença / license: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Modificados neste projeto: convertidos para GLB, posicionados, recortados, simplificados e
+comprimidos; algumas peças foram alongadas ou deslocadas. Não servem para imprimir.
+Modified in this project: converted to GLB, placed, cut, simplified and compressed; some parts were
+stretched or moved. Not meant for printing.
+
+Sem vínculo com o autor nem aprovação dele. / Not affiliated with or endorsed by the author.

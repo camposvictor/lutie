@@ -1,0 +1,327 @@
+/*
+ * Shared actions: keys, links and form fields, for the editor and for the shop's final action. The
+ * colors are those of the five frets and mean what they mean in the game menus: green confirms, red
+ * goes back.
+ */
+:root {
+  --note-green: #2fd071;
+  --note-red: #ff4b3e;
+  --note-yellow: #ffd21f;
+  --note-blue: #4a9dff;
+  --note-orange: #ff8a2b;
+  /* Color of the chosen key and of the waiting ring: neutral until the page gives the guitar's. */
+  --light: #cfe0f5;
+}
+[data-note="green"] {
+  --note: var(--note-green);
+}
+[data-note="red"] {
+  --note: var(--note-red);
+}
+[data-note="yellow"] {
+  --note: var(--note-yellow);
+}
+[data-note="blue"] {
+  --note: var(--note-blue);
+}
+[data-note="orange"] {
+  --note: var(--note-orange);
+}
+/*
+ * Key: matte plastic lit from above. Only the face moves, a little, so the click area stays still.
+ *
+ * Bone is the primary action; gray, the others. The gray sits in the narrow range that gives 3:1
+ * against the panel and still 4.5:1 with white text: lighter or darker breaks one of the two.
+ */
+@property --turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.key {
+  --travel: 7px;
+  --radius: 11px;
+  --drop: 0px;
+  --top: #8b8d94;
+  --high: #72747a;
+  --low: #5f6167;
+  --edge: #92949b;
+  --wall: #44464c;
+  --foot: #26272b;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  padding: 0 0 var(--travel);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.6),
+    0 5px 9px -2px rgb(0 0 0 / 0.55);
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+/* The front wall, with the same corners as the face. */
+.key::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 50% 0 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: linear-gradient(var(--wall) calc(100% - var(--travel)), var(--foot));
+}
+/* The waiting ring, outside the key. */
+.key::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -3px;
+  border-radius: calc(var(--radius) + 3px);
+  pointer-events: none;
+}
+.face {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 49px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  background: linear-gradient(var(--top), var(--high) 30%, var(--low));
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    inset 0 2px 1px rgb(255 255 255 / 0.22),
+    inset 0 -3px 3px -1px rgb(0 0 0 / 0.16),
+    0 1px 1px rgb(0 0 0 / 0.5);
+  transform: translateY(var(--drop));
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform 0.14s ease-out;
+}
+/* Pressed, the face darkens a little. */
+.face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(0 0 0 / 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s;
+}
+.key:is(:active, [aria-disabled="true"]) {
+  --drop: 3px;
+}
+.key:active > .face {
+  transition: transform 0.045s ease-out;
+}
+.key:active > .face::after {
+  opacity: 1;
+  transition-duration: 0.045s;
+}
+
+.key.primary {
+  --radius: 12px;
+  --top: #fff;
+  --high: #f3f1ec;
+  --low: #dbd8cf;
+  --edge: #fbfaf7;
+  --wall: #aba79c;
+  --foot: #757167;
+  color: #111316;
+}
+.key.primary > .face {
+  min-height: 57px;
+  padding: 0 26px;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.key.small {
+  --travel: 5px;
+  --radius: 9px;
+}
+.key.small > .face {
+  min-height: 39px;
+  padding: 0 14px;
+  gap: 8px;
+  font-size: 15px;
+}
+
+/* Busy: the key stays down, and a stroke runs around it. */
+.key[aria-disabled="true"],
+[data-searching] .key {
+  --drop: 3px;
+  cursor: progress;
+}
+.key[aria-disabled="true"]::after,
+[data-searching] .key::after {
+  background: conic-gradient(from var(--turn), transparent 60%, var(--light) 60%);
+  animation: action-spin 1.1s linear infinite;
+}
+@keyframes action-spin {
+  to {
+    --turn: 360deg;
+  }
+}
+@media (hover: hover) {
+  .key:hover:not(:active, [aria-disabled="true"], :has(:checked), [data-searching] *) {
+    --top: #999ba2;
+    --high: #797b81;
+    --low: #686a70;
+    --edge: #b3b5ba;
+  }
+  .key.primary:hover:not(:active, [aria-disabled="true"]) {
+    --top: #fff;
+    --high: #fff;
+    --low: #f3f1ec;
+    --edge: #fff;
+  }
+  .key:hover > .face > .icon:last-child:not(:only-child) {
+    transform: translateX(3px);
+  }
+}
+.icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.16s ease-out;
+}
+
+/* Link: the stroke runs under the text. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 13px) / 0 2px no-repeat;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-size 0.25s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.link .icon {
+  width: 18px;
+  height: 18px;
+}
+.link.underlined {
+  background-size: 100% 2px;
+}
+@media (hover: hover) {
+  .link:hover {
+    background-size: 100% 2px;
+  }
+  .link.underlined:hover {
+    background-size: 0 2px;
+    background-position-x: 100%;
+  }
+}
+
+/* Field: icon on the left, state on the right. */
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-radius: 12px;
+  background: #0b0c0e;
+  box-shadow:
+    inset 0 0 0 1.5px #5b616a,
+    inset 0 3px 6px rgb(0 0 0 / 0.5);
+  color: #f3f4f6;
+  transition: box-shadow 0.15s;
+}
+.field > .icon {
+  position: absolute;
+  left: 16px;
+  color: #a4a9b1;
+  pointer-events: none;
+}
+.field > input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: inherit;
+  padding: 0 44px 0 50px;
+  border: 0;
+  border-radius: inherit;
+  outline: none;
+  background: none;
+  color: inherit;
+  color-scheme: dark;
+  /* Below 16px, iPhone zooms the page on focus. */
+  font: inherit;
+  font-size: 17px;
+}
+@media (hover: hover) {
+  .field:hover {
+    box-shadow:
+      inset 0 0 0 1.5px #8b9098,
+      inset 0 3px 6px rgb(0 0 0 / 0.5);
+  }
+}
+.field:focus-within {
+  box-shadow:
+    inset 0 0 0 2px var(--note-blue),
+    0 0 0 4px rgb(74 157 255 / 0.28);
+}
+.field:focus-within > .icon {
+  color: #f3f4f6;
+}
+.field:has([aria-invalid="true"]) {
+  box-shadow:
+    inset 0 0 0 2px var(--note-red),
+    0 0 0 4px rgb(255 75 62 / 0.22);
+}
+.field:has(input:-webkit-autofill) > input {
+  -webkit-text-fill-color: #f3f4f6;
+  box-shadow: inset 0 0 0 99px #0b0c0e;
+  clip-path: inset(2px round 10px);
+}
+/* Valid: the green fret lights up at the end of the field. */
+.field[data-valid]::after {
+  content: "";
+  position: absolute;
+  right: 17px;
+  width: 11px;
+  height: 15px;
+  border-radius: 4px;
+  background: var(--note-green);
+  animation: action-light-up 0.25s ease-out;
+}
+@keyframes action-light-up {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .face,
+  .face::after,
+  .key::after,
+  .icon,
+  .link,
+  .field::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
